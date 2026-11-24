@@ -2,10 +2,10 @@
 
 namespace App\Console\Commands;
 
-use App\Enums\TicketPriority;
 use App\Enums\TicketStatus;
 use App\Models\Ticket;
 use App\Models\User;
+use App\Services\TicketEscalationService;
 use App\Notifications\TicketUpdated;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -25,55 +25,52 @@ class EscalateOverdueTickets extends Command
      *
      * @var string
      */
-    protected $description = 'Identifica chamados com SLA vencido e realiza o escalonamento automático.';
+    protected $description = 'Identifica chamados elegíveis e realiza o escalonamento automático.';
 
     /**
      * Execute the console command.
      */
-    public function handle()
+    public function handle(TicketEscalationService $escalationService): int
     {
-        $this->processOverdueTickets();
+        $this->processOverdueTickets($escalationService);
         $this->processSlaWarnings();
+        return self::SUCCESS;
     }
 
     /**
      * Processa chamados que já venceram o SLA
      */
-    private function processOverdueTickets()
+    private function processOverdueTickets(TicketEscalationService $escalationService)
     {
-        $overdueTickets = Ticket::query()
+        $candidates = Ticket::query()
             ->whereIn('status', TicketStatus::openStatuses())
-            ->whereNotNull('sla_due_at')
-            ->where('sla_due_at', '<', now())
-            ->where(function ($query) {
-                $query->where('is_escalated', false)
-                    ->orWhere('priority', '!=', TicketPriority::HIGH);
-            })
+            ->where('is_escalated', false)
             ->get();
+        $overdueTickets = $candidates->filter(fn (Ticket $ticket) => $escalationService->shouldEscalate($ticket));
 
         if ($overdueTickets->isEmpty()) {
-            $this->info('Nenhum chamado recém-vencido encontrado.');
+            $this->info('Nenhum chamado elegível para escalação encontrado.');
             return;
         }
 
-        $this->info("Escalonando {$overdueTickets->count()} chamados vencidos...");
+        $this->info("Escalonando {$overdueTickets->count()} chamados...");
 
         foreach ($overdueTickets as $ticket) {
-            DB::transaction(function () use ($ticket) {
-                $oldPriority = $ticket->priority->label();
-                
-                $ticket->update([
-                    'is_escalated' => true,
-                    'priority' => TicketPriority::HIGH,
-                ]);
+            DB::transaction(function () use ($ticket, $escalationService) {
+                $rule = $escalationService->findRule($ticket);
+                $escalationService->escalate($ticket, $rule);
+                $target = $rule?->target_role === 'master' ? 'Segurança' : 'equipe administrativa';
 
                 $ticket->messages()->create([
                     'user_id' => null,
                     'is_internal' => true,
-                    'message' => "🚨 **SISTEMA**: SLA violado em {$ticket->sla_due_at->format('d/m/Y H:i')}. Chamado escalonado automaticamente para Segurança."
+                    'message' => "🚨 **SISTEMA**: Regra de escalonamento aplicada. Chamado encaminhado para {$target}.",
                 ]);
 
-                Notification::send(User::admins()->get(), new TicketUpdated($ticket, 'sla_breached'));
+                $notifiables = $rule?->target_role === 'master'
+                    ? User::where('role', 'master')->get()
+                    : User::admins()->get();
+                Notification::send($notifiables, new TicketUpdated($ticket, 'sla_breached'));
             });
             $this->line("- Chamado #{$ticket->id} escalonado.");
         }

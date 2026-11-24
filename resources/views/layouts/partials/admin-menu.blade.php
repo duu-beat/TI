@@ -24,6 +24,12 @@
         📋 Quadro Kanban
     </a>
 
+    {{-- Escalonamento configurável --}}
+    <a href="{{ route('admin.regras-escalonamento.index') }}"
+       class="block rounded-xl px-4 py-2.5 text-sm {{ request()->routeIs('admin.regras-escalonamento.*') ? $activeClass : $inactiveClass }}">
+        🚨 Regras de Escalonamento
+    </a>
+
     {{-- Respostas Prontas --}}
     <a href="{{ route('admin.respostas-prontas.index') }}"
        class="block rounded-xl px-4 py-2.5 text-sm {{ request()->routeIs('admin.respostas-prontas.*') ? $activeClass : $inactiveClass }}">

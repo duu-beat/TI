@@ -30,6 +30,7 @@ class Ticket extends Model
         'rating_comment',
         'nps_score', // ✅ ADICIONADO: Score NPS
         'is_escalated',
+        'escalation_rule_id',
         'assigned_to', // ✅ ADICIONADO: Necessário para a atribuição funcionar
         'sla_due_at',
         'sla_warning_sent',
@@ -59,6 +60,11 @@ class Ticket extends Model
     public function getSlaRemainingAttribute()
     {
         return app(\App\Services\SlaService::class)->getSlaTimeRemaining($this);
+    }
+
+    public function escalationRule(): BelongsTo
+    {
+        return $this->belongsTo(TicketEscalationRule::class, 'escalation_rule_id');
     }
 
     public function user(): BelongsTo

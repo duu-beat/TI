@@ -200,6 +200,10 @@ Route::middleware(['auth', 'verified', \App\Http\Middleware\MasterMiddleware::cl
 
 // Rotas Extras (Admin)
 Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('regras-escalonamento', \App\Http\Controllers\Admin\TicketEscalationRuleController::class)
+        ->parameters(['regras-escalonamento' => 'ticketEscalationRule'])
+        ->only(['index', 'store', 'update', 'destroy']);
+
     Route::resource('tags', \App\Http\Controllers\Admin\TagController::class)
         ->only(['index', 'store', 'update', 'destroy']);
 
