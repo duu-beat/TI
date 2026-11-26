@@ -13,11 +13,13 @@ class TicketUpdated extends Notification implements ShouldQueue // Implementar i
 
     public $ticket;
     public $type;
+    public $targetRole;
 
-    public function __construct($ticket, $type)
+    public function __construct($ticket, $type, $targetRole = null)
     {
         $this->ticket = $ticket;
         $this->type = $type;
+        $this->targetRole = $targetRole;
     }
 
     public function via($notifiable)
@@ -32,7 +34,7 @@ class TicketUpdated extends Notification implements ShouldQueue // Implementar i
             'replied' => "Nova Resposta no Chamado #{$this->ticket->id}",
             'status_updated' => "Status Atualizado: Chamado #{$this->ticket->id}",
             'sla_warning' => "⚠️ URGENTE: Chamado #{$this->ticket->id} próximo do vencimento",
-            'sla_breached' => "🚨 CRÍTICO: SLA Violado no Chamado #{$this->ticket->id}",
+            'sla_breached' => "🚨 CRÍTICO: Chamado #{$this->ticket->id} escalado",
             default => "Atualização no Chamado #{$this->ticket->id}",
         };
 
@@ -46,8 +48,12 @@ class TicketUpdated extends Notification implements ShouldQueue // Implementar i
             $message->line("O chamado **#{$this->ticket->id}** está com 80% do tempo de SLA consumido.")
                     ->line("Prazo limite: **{$this->ticket->sla_due_at->format('d/m/Y H:i')}**");
         } elseif ($this->type === 'sla_breached') {
+            $target = ($this->targetRole ?? ($notifiable->role === 'master' ? 'master' : 'admin')) === 'master'
+                ? 'Segurança / Master'
+                : 'Administradores';
             $message->line("O SLA do chamado **#{$this->ticket->id}** foi violado.")
-                    ->line("O chamado foi escalonado automaticamente para a equipe de Segurança.");
+                    ->line("O chamado foi escalonado automaticamente para **{$target}**.")
+                    ->line('O responsável atual também foi notificado, quando definido.');
         } else {
             $message->line("Houve uma atualização no chamado: {$this->ticket->subject}");
         }

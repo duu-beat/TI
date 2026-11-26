@@ -67,10 +67,8 @@ class EscalateOverdueTickets extends Command
                     'message' => "🚨 **SISTEMA**: Regra de escalonamento aplicada. Chamado encaminhado para {$target}.",
                 ]);
 
-                $notifiables = $rule?->target_role === 'master'
-                    ? User::where('role', 'master')->get()
-                    : User::admins()->get();
-                Notification::send($notifiables, new TicketUpdated($ticket, 'sla_breached'));
+                $notifiables = $escalationService->recipientsFor($ticket->fresh(['assignee']), $rule);
+                Notification::send($notifiables, new TicketUpdated($ticket, 'sla_breached', $rule?->target_role));
             });
             $this->line("- Chamado #{$ticket->id} escalonado.");
         }

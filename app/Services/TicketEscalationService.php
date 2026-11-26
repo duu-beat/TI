@@ -5,7 +5,9 @@ namespace App\Services;
 use App\Enums\TicketStatus;
 use App\Models\Ticket;
 use App\Models\TicketEscalationRule;
+use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 
 class TicketEscalationService
 {
@@ -35,6 +37,25 @@ class TicketEscalationService
         }
 
         return (bool) ($ticket->sla_due_at && $now->greaterThan($ticket->sla_due_at));
+    }
+
+    public function recipientsFor(Ticket $ticket, ?TicketEscalationRule $rule): Collection
+    {
+        $targetRole = $rule?->target_role ?? User::ROLE_ADMIN;
+        $recipients = User::query()
+            ->where('role', $targetRole)
+            ->get();
+
+        if ($ticket->assigned_to && $ticket->relationLoaded('assignee') && $ticket->assignee) {
+            $recipients = $recipients->push($ticket->assignee);
+        } elseif ($ticket->assigned_to) {
+            $assignee = User::find($ticket->assigned_to);
+            if ($assignee) {
+                $recipients = $recipients->push($assignee);
+            }
+        }
+
+        return $recipients->unique('id')->values();
     }
 
     public function escalate(Ticket $ticket, ?TicketEscalationRule $rule = null): void

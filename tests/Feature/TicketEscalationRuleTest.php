@@ -78,4 +78,18 @@ class TicketEscalationRuleTest extends TestCase
         $this->artisan('tickets:escalate-overdue')->assertSuccessful();
         $this->assertDatabaseCount('ticket_messages', 1);
     }
+
+    public function test_escalation_recipients_include_only_target_profile_and_assignee(): void
+    {
+        $master = User::factory()->create(['role' => User::ROLE_MASTER]);
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $otherAdmin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $rule = TicketEscalationRule::create(['priority' => TicketPriority::HIGH, 'category' => '', 'escalate_after_minutes' => 60, 'target_role' => 'master', 'is_active' => true]);
+        $ticket = Ticket::factory()->create(['priority' => TicketPriority::HIGH, 'assigned_to' => $admin->id]);
+
+        $recipients = app(TicketEscalationService::class)->recipientsFor($ticket->fresh(['assignee']), $rule);
+
+        $this->assertEqualsCanonicalizing([$master->id, $admin->id], $recipients->pluck('id')->all());
+        $this->assertNotContains($otherAdmin->id, $recipients->pluck('id')->all());
+    }
 }
