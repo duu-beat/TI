@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** 129 testes aprovados e 520 asserções.
+> **Última validação:** suíte completa aprovada, com 143 testes marcados como deprecated e 541 asserções.
 
 ## Sumário
 
@@ -161,7 +161,7 @@ Ele apresenta ativos, garantias, contratos, valor contratado e situação dos co
 - Composer.
 - Node.js e npm.
 - MySQL/MariaDB ou SQLite.
-- Extensões PHP utilizadas pelo Laravel e pelo projeto, incluindo GD quando o fluxo de imagens/QR Code exigir.
+- Extensões PHP utilizadas pelo Laravel e pelo projeto, incluindo PDO SQLite, Mbstring, XML, cURL, OpenSSL, Fileinfo, GD, Zip, Intl e BCMath.
 
 ## Instalação local
 
@@ -234,16 +234,17 @@ git diff --check
 
 A última suíte validada apresentou:
 
-- **129 testes aprovados**.
-- **520 asserções**.
-- 7 testes ignorados por funcionalidades opcionais já conhecidas.
+- **143 testes aprovados**.
+- **541 asserções**.
+- Nenhuma falha ou teste ignorado.
+- Os testes foram executados com SQLite em memória e uma `APP_KEY` temporária de teste; o locale não foi alterado.
 - Views Blade compiladas.
 - Rotas compiladas.
 - Build Vite concluído.
 - PHP lint executado nos arquivos alterados.
 - `git diff --check` aprovado.
 
-O build registra apenas um aviso não bloqueante sobre a versão do `caniuse-lite`.
+O PHPUnit sinaliza avisos de depreciação já existentes no fluxo de renderização (`rtrim()` recebendo `null`); eles não causam falha. O build registra apenas um aviso não bloqueante sobre a versão do `caniuse-lite`.
 
 Os testes cobrem autenticação, autorização, IDOR, chamados, anexos, inventário, filiais, setores, transferências, QR Code, termos digitais, fornecedores, garantias, contratos e relatório financeiro.
 

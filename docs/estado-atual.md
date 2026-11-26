@@ -1,8 +1,8 @@
 # Estado atual do projeto
 
-**Atualizado em:** 19 de outubro de 2026
+**Atualizado em:** 26 de novembro de 2026
 **Branch:** `main`  
-**Último avanço validado:** relatório financeiro consolidado do inventário
+**Último avanço validado:** estabilização e validação do escalonamento configurável
 
 ## Resumo
 
@@ -10,16 +10,18 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 
 ## Validações do último avanço
 
-- 129 testes aprovados.
-- 520 asserções executadas.
-- 7 testes ignorados por funcionalidades opcionais já conhecidas.
+- 143 testes aprovados.
+- 541 asserções executadas.
+- Nenhuma falha ou teste ignorado.
 - Views Blade compiladas com sucesso.
 - Rotas compiladas com sucesso.
 - Build Vite concluído.
-- PHP lint executado nos arquivos alterados.
-- Repositório sincronizado com `origin/main`.
+- PHP 8.3, Composer, extensões Laravel e GD instalados no ambiente de validação.
+- `composer install`, migrations SQLite de teste e `npm install` concluídos.
+- O teste da Home foi ajustado para a URL `livewire/livewire.min.js` emitida pela versão atual do Livewire.
+- A validação de duplicidade das regras foi corrigida para abranger a categoria genérica vazia.
 
-O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
+O PHPUnit sinaliza avisos de depreciação já existentes relacionados a `rtrim()` recebendo `null`. O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
 ## Segurança estabilizada
 

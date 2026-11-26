@@ -3,8 +3,10 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\TicketPriority;
+use App\Models\TicketEscalationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class TicketEscalationRuleRequest extends FormRequest
 {
@@ -33,5 +35,28 @@ class TicketEscalationRuleRequest extends FormRequest
             'target_role' => ['required', Rule::in(['admin', 'master'])],
             'is_active' => ['boolean'],
         ];
+    }
+
+    public function withValidator(Validator $validator): void
+    {
+        $validator->after(function (Validator $validator): void {
+            if ($validator->errors()->isNotEmpty()) {
+                return;
+            }
+
+            $rule = $this->route('ticketEscalationRule');
+            $ruleId = is_object($rule) ? $rule->getKey() : $rule;
+            $category = trim((string) $this->input('category', ''));
+
+            $duplicate = TicketEscalationRule::query()
+                ->where('priority', $this->input('priority'))
+                ->where('category', $category)
+                ->when($ruleId, fn ($query) => $query->whereKeyNot($ruleId))
+                ->exists();
+
+            if ($duplicate) {
+                $validator->errors()->add('category', 'Já existe uma regra para esta prioridade e categoria.');
+            }
+        });
     }
 }
