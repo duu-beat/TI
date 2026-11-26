@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** 136 testes aprovados, 7 ignorados por funcionalidades opcionais e 541 asserções, sem depreciações.
+> **Última validação:** 140 testes aprovados, 7 ignorados por funcionalidades opcionais e 560 asserções, sem depreciações.
 
 ## Sumário
 
@@ -38,6 +38,7 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - Avaliação de atendimento e NPS.
 - Base de Conhecimento/Wiki com artigos publicados.
 - Sugestões de artigos durante a abertura de chamados.
+- Página pública de contato com formulário responsivo e canais diretos.
 - Perfil, senha, sessões e autenticação em dois fatores quando aplicável.
 
 ### Atendimento administrativo
@@ -234,8 +235,8 @@ git diff --check
 
 A última suíte validada apresentou:
 
-- **136 testes aprovados**.
-- **541 asserções**.
+- **140 testes aprovados**.
+- **560 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.

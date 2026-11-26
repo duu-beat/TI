@@ -10,8 +10,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 
 ## Validações do último avanço
 
-- 136 testes aprovados.
-- 541 asserções executadas.
+- 140 testes aprovados.
+- 560 asserções executadas.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação.
 - Views Blade compiladas com sucesso.
@@ -23,6 +23,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - A validação de duplicidade das regras foi corrigida para abranger a categoria genérica vazia.
 - `config/filesystems.php` passou a usar uma URL padrão segura quando `APP_URL` não está definida.
 - O ambiente local de testes utiliza `.env` ignorado pelo Git, sem alterar o locale.
+- A view pública de contato foi reorganizada com layout responsivo, cards de contato acionáveis, formulário acessível, estados de sucesso/erro e ícones SVG.
+- Foram adicionados testes de renderização, validação, envio público e bloqueio do formulário para administradores.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 

@@ -1,186 +1,142 @@
 @extends('layouts.site')
 
-{{-- Define o Título da Aba --}}
 @section('title', __('messages.seo.contact_title'))
 @section('meta_description', __('messages.seo.contact_description'))
 
 @section('content')
-{{-- ✅ WRAPPER ALPINE ADICIONADO --}}
-<div class="relative py-20 min-h-screen flex items-center" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 400)">
-    
-    {{-- Background --}}
-    <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none hidden lg:block"></div>
+<div class="relative isolate overflow-hidden py-16 sm:py-20 lg:py-28">
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-indigo-600/15 blur-3xl"></div>
+        <div class="absolute -bottom-48 -left-32 h-[28rem] w-[28rem] rounded-full bg-cyan-500/10 blur-3xl"></div>
+        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent"></div>
+    </div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
-        
-        {{-- 💀 SKELETON LOADER --}}
-        <div x-show="!loaded" class="grid lg:grid-cols-2 gap-16 items-start animate-pulse">
-            <div class="space-y-8">
-                <div class="space-y-4">
-                    <div class="h-12 w-3/4 bg-white/5 rounded-xl"></div>
-                    <div class="h-12 w-1/2 bg-white/5 rounded-xl"></div>
-                </div>
-                <div class="h-24 w-full bg-white/5 rounded-xl"></div>
-                <div class="space-y-4">
-                    @for($i=0; $i<3; $i++)
-                    <div class="h-20 w-full bg-white/5 rounded-2xl border border-white/5"></div>
-                    @endfor
-                </div>
-            </div>
-            <div class="h-[500px] w-full bg-slate-900/50 rounded-[2.5rem] border border-white/5"></div>
-        </div>
-
-        {{-- ✅ CONTEÚDO REAL --}}
-        <div x-show="loaded" style="display: none;" 
-             class="grid lg:grid-cols-2 gap-16 items-start"
-             x-transition:enter="transition ease-out duration-500"
-             x-transition:enter-start="opacity-0 translate-y-4"
-             x-transition:enter-end="opacity-100 translate-y-0">
-            
-            {{-- Lado Esquerdo: Infos --}}
-            <div class="space-y-8">
-                <div>
-                    <h1 class="text-4xl md:text-5xl font-black text-white tracking-tight mb-6">
-                        {{ __('messages.public.contact_title') }}<br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">{{ __('messages.public.contact_title_highlight') }}</span>
-                    </h1>
-                    <p class="text-lg text-slate-400 leading-relaxed">
-                        {{ __('messages.public.contact_description') }}
-                    </p>
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="grid items-start gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
+            <section class="lg:sticky lg:top-28" aria-labelledby="contact-title">
+                <div class="mb-8 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">
+                    <span class="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(103,232,249,0.9)]"></span>
+                    {{ __('messages.public.contact_team') }}
                 </div>
 
-                <div class="space-y-4">
-                    {{-- Cards de Contato --}}
-                    <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-white/10 transition">
-                        <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center text-indigo-400 text-xl">📧</div>
-                        <div>
-                            <div class="text-xs font-bold text-slate-500 uppercase">{{ __('messages.public.email_label') }}</div>
-                            <div class="text-white font-medium">contato@suporteti.com</div>
-                        </div>
-                    </div>
+                <h1 id="contact-title" class="max-w-xl text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
+                    {{ __('messages.public.contact_title') }}
+                    <span class="block bg-gradient-to-r from-indigo-300 via-cyan-300 to-cyan-400 bg-clip-text text-transparent">
+                        {{ __('messages.public.contact_title_highlight') }}
+                    </span>
+                </h1>
 
-                    <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-white/10 transition">
-                        <div class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center text-green-400 text-xl">📱</div>
-                        <div>
-                            <div class="text-xs font-bold text-slate-500 uppercase">{{ __('messages.public.phone_label') }}</div>
-                            <div class="text-white font-medium">(21) 99999-9999</div>
-                        </div>
-                    </div>
+                <p class="mt-6 max-w-xl text-base leading-8 text-slate-400 sm:text-lg">
+                    {{ __('messages.public.contact_description') }}
+                </p>
 
-                    <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-white/10 transition">
-                        <div class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400 text-xl">📍</div>
-                        <div>
-                            <div class="text-xs font-bold text-slate-500 uppercase">{{ __('messages.public.location_label') }}</div>
-                            <div class="text-white font-medium">Seropédica, RJ</div>
-                        </div>
+                <div class="mt-10 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+                    <a href="mailto:contato@suporteti.com" class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition hover:-translate-y-0.5 hover:border-indigo-400/40 hover:bg-indigo-400/[0.08] focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:ring-offset-2 focus:ring-offset-slate-950">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-300 ring-1 ring-inset ring-indigo-400/20">
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8.25 12 14l9-5.75M4.5 19.5h15A1.5 1.5 0 0 0 21 18V6a1.5 1.5 0 0 0-1.5-1.5h-15A1.5 1.5 0 0 0 3 6v12a1.5 1.5 0 0 0 1.5 1.5Z" /></svg>
+                        </span>
+                        <span class="min-w-0"><span class="block text-[11px] font-bold uppercase tracking-widest text-slate-500">{{ __('messages.public.email_label') }}</span><span class="mt-1 block truncate text-sm font-semibold text-white group-hover:text-cyan-200">contato@suporteti.com</span></span>
+                    </a>
+
+                    <a href="https://wa.me/5521999999999" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition hover:-translate-y-0.5 hover:border-emerald-400/40 hover:bg-emerald-400/[0.08] focus:outline-none focus:ring-2 focus:ring-emerald-300 focus:ring-offset-2 focus:ring-offset-slate-950">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-300 ring-1 ring-inset ring-emerald-400/20">
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.5 10.5c.5 2 2.5 4 4.5 4.5l1.2-1.2a1 1 0 0 1 1-.22l2 .67a1 1 0 0 1 .68.95v1.3a1 1 0 0 1-1.1 1A11.5 11.5 0 0 1 6.5 6.1a1 1 0 0 1 1-1.1h1.3a1 1 0 0 1 .95.68l.67 2a1 1 0 0 1-.22 1L8.5 10.5Z" /></svg>
+                        </span>
+                        <span><span class="block text-[11px] font-bold uppercase tracking-widest text-slate-500">{{ __('messages.public.phone_label') }}</span><span class="mt-1 block text-sm font-semibold text-white group-hover:text-emerald-200">(21) 99999-9999</span></span>
+                    </a>
+
+                    <div class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-300 ring-1 ring-inset ring-cyan-400/20">
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11Z" /><circle cx="12" cy="10" r="2" stroke-width="1.8" /></svg>
+                        </span>
+                        <span><span class="block text-[11px] font-bold uppercase tracking-widest text-slate-500">{{ __('messages.public.location_label') }}</span><span class="mt-1 block text-sm font-semibold text-white">Seropédica, RJ</span></span>
                     </div>
                 </div>
-            </div>
 
-            {{-- Lado Direito: Lógica de Exibição --}}
-            <div class="bg-slate-900/80 border border-white/10 rounded-[2.5rem] p-8 shadow-2xl backdrop-blur-xl relative">
-                {{-- Decorative border glow --}}
-                <div class="absolute inset-0 rounded-[2.5rem] border border-white/10 pointer-events-none"></div>
+                <div class="mt-8 rounded-2xl border border-white/10 bg-slate-900/45 p-5">
+                    <div class="flex items-start gap-3">
+                        <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-300"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l2.5 1.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg></span>
+                        <div><p class="text-sm font-bold text-white">Atendimento com contexto</p><p class="mt-1 text-sm leading-6 text-slate-400">Envie os detalhes do que está acontecendo. Assim conseguimos direcionar sua solicitação com mais agilidade.</p></div>
+                    </div>
+                </div>
+            </section>
 
-                @auth
-                    {{-- 🛡️ VISÃO DO MASTER (SEGURANÇA) --}}
-                    @if(auth()->user()->isMaster())
-                        <div class="flex flex-col items-center justify-center text-center h-full min-h-[400px] space-y-6">
-                            <div class="w-20 h-20 rounded-full bg-red-500/10 flex items-center justify-center border border-red-500/30 shadow-[0_0_30px_rgba(220,38,38,0.2)]">
-                                <svg class="w-10 h-10 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                                </svg>
+            <section class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-900/80 p-6 shadow-2xl shadow-slate-950/40 backdrop-blur-xl sm:p-8 lg:p-10" aria-labelledby="contact-form-title">
+                <div class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-indigo-500/10 blur-3xl" aria-hidden="true"></div>
+                <div class="relative">
+                    @auth
+                        @if(auth()->user()->isMaster())
+                            <div class="flex min-h-[440px] flex-col items-center justify-center text-center">
+                                <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-red-400/20 bg-red-500/10 text-red-300"><svg class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2Zm10-10V7a4 4 0 0 0-8 0v4h8Z" /></svg></div>
+                                <h2 class="mt-6 text-2xl font-bold text-white">{{ __('messages.public.security_panel') }}</h2>
+                                <p class="mt-3 max-w-sm text-sm leading-6 text-slate-400">{{ __('messages.public.security_panel_text') }}</p>
+                                <a href="{{ route('master.dashboard') }}" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-red-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-red-400 focus:outline-none focus:ring-2 focus:ring-red-300 focus:ring-offset-2 focus:ring-offset-slate-900">Acessar Dashboard <span aria-hidden="true">→</span></a>
                             </div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white mb-2">{{ __('messages.public.security_panel') }}</h3>
-                                <p class="text-slate-400 max-w-xs mx-auto text-sm">
-                                    {{ __('messages.public.security_panel_text') }}
-                                </p>
+                        @elseif(auth()->user()->isAdmin())
+                            <div class="flex min-h-[440px] flex-col items-center justify-center text-center">
+                                <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-indigo-400/20 bg-indigo-500/10 text-indigo-300"><svg class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.1a1.8 1.8 0 1 1-3.6 0v-.1a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.1a1.8 1.8 0 1 1 0-3h.1a1.8 1.8 0 0 0 .9-3l-.1-.1A1.8 1.8 0 1 1 7.3 3.4l.1.1a1.8 1.8 0 0 0 3-.9v-.1a1.8 1.8 0 1 1 3.6 0v.1a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.1a1.8 1.8 0 1 1 0 3h-.1a1.8 1.8 0 0 0-.9 3Z" /></svg></div>
+                                <h2 class="mt-6 text-2xl font-bold text-white">{{ __('messages.public.admin_panel') }}</h2>
+                                <p class="mt-3 max-w-sm text-sm leading-6 text-slate-400">{{ __('messages.public.admin_panel_text') }}</p>
+                                <a href="{{ route('admin.dashboard') }}" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:ring-offset-2 focus:ring-offset-slate-900">Ir para Dashboard <span aria-hidden="true">→</span></a>
                             </div>
-                            <a href="{{ route('master.dashboard') }}" class="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold transition shadow-lg shadow-red-500/20 flex items-center gap-2">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" /></svg>
-                                Acessar Dashboard
-                            </a>
-                        </div>
-
-                    {{-- 📊 VISÃO DO ADMIN --}}
-                    @elseif(auth()->user()->isAdmin())
-                        <div class="flex flex-col items-center justify-center text-center h-full min-h-[400px] space-y-6">
-                            <div class="w-20 h-20 rounded-full bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20">
-                                <svg class="w-10 h-10 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        @else
+                            <div class="flex min-h-[440px] flex-col items-center justify-center text-center">
+                                <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-500/10 text-cyan-300"><svg class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m5 12 4 4L19 6" /></svg></div>
+                                <h2 class="mt-6 text-2xl font-bold text-white">{{ __('messages.public.already_client') }}</h2>
+                                <p class="mt-3 max-w-sm text-sm leading-6 text-slate-400">{{ __('messages.public.client_contact_text') }}</p>
+                                <a href="{{ route('client.tickets.create') }}" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-500/10 transition hover:-translate-y-0.5 hover:shadow-cyan-500/20 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-900">Abrir chamado no portal <span aria-hidden="true">→</span></a>
                             </div>
-                            <div>
-                                <h3 class="text-xl font-bold text-white mb-2">{{ __('messages.public.admin_panel') }}</h3>
-                                <p class="text-slate-400 max-w-xs mx-auto text-sm">
-                                    {{ __('messages.public.admin_panel_text') }}
-                                </p>
-                            </div>
-                            <a href="{{ route('admin.dashboard') }}" class="px-6 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold transition shadow-lg shadow-indigo-500/20">
-                                Ir para Dashboard
-                            </a>
-                        </div>
-
-                    {{-- 👤 VISÃO DO CLIENTE --}}
+                        @endif
                     @else
-                        <div class="flex flex-col items-center justify-center text-center h-full min-h-[400px] space-y-6">
-                            <div class="w-20 h-20 rounded-full bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20">
-                                <svg class="w-10 h-10 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" /></svg>
+                        <div class="mb-8">
+                            <p class="text-sm font-semibold text-cyan-300">Envie sua mensagem</p>
+                            <h2 id="contact-form-title" class="mt-2 text-2xl font-bold text-white sm:text-3xl">Conte como podemos ajudar</h2>
+                            <p class="mt-3 text-sm leading-6 text-slate-400">Preencha os campos abaixo e nossa equipe retornará pelos dados informados.</p>
+                        </div>
+
+                        @if(session('success'))
+                            <div class="mb-6 flex items-start gap-3 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 p-4 text-sm text-emerald-200" role="status"><svg class="mt-0.5 h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m5 12 4 4L19 6" /></svg><span>{{ session('success') }}</span></div>
+                        @endif
+
+                        @if($errors->any())
+                            <div class="mb-6 rounded-2xl border border-red-400/20 bg-red-500/10 p-4 text-sm text-red-200" role="alert" aria-labelledby="contact-errors-title">
+                                <p id="contact-errors-title" class="font-bold">Revise os campos destacados:</p>
+                                <ul class="mt-2 list-disc space-y-1 pl-5 text-red-200/90">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
                             </div>
+                        @endif
+
+                        <form action="{{ route('contact.submit') }}" method="POST" class="space-y-5">
+                            @csrf
+                            <div class="grid gap-5 sm:grid-cols-2">
+                                <div>
+                                    <label for="contact-name" class="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-400">{{ __('messages.public.name_label') }}</label>
+                                    <input id="contact-name" type="text" name="name" value="{{ old('name') }}" autocomplete="name" required @error('name') aria-invalid="true" aria-describedby="contact-name-error" @enderror class="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 outline-none transition focus:border-cyan-400/60 focus:ring-4 focus:ring-cyan-400/10" placeholder="Seu nome">
+                                    @error('name') <p id="contact-name-error" class="mt-2 text-xs text-red-300">{{ $message }}</p> @enderror
+                                </div>
+                                <div>
+                                    <label for="contact-phone" class="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-400">{{ __('messages.public.phone_label_short') }}</label>
+                                    <input id="contact-phone" type="tel" name="phone" value="{{ old('phone') }}" autocomplete="tel" @error('phone') aria-invalid="true" aria-describedby="contact-phone-error" @enderror class="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 outline-none transition focus:border-cyan-400/60 focus:ring-4 focus:ring-cyan-400/10" placeholder="(21) 99999-9999">
+                                    @error('phone') <p id="contact-phone-error" class="mt-2 text-xs text-red-300">{{ $message }}</p> @enderror
+                                </div>
+                            </div>
+
                             <div>
-                                <h3 class="text-xl font-bold text-white mb-2">{{ __('messages.public.already_client') }}</h3>
-                                <p class="text-slate-400 max-w-xs mx-auto text-sm">
-                                    {{ __('messages.public.client_contact_text') }}
-                                </p>
+                                <label for="contact-email" class="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-400">{{ __('messages.public.email_label') }}</label>
+                                <input id="contact-email" type="email" name="email" value="{{ old('email') }}" autocomplete="email" required @error('email') aria-invalid="true" aria-describedby="contact-email-error" @enderror class="w-full rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-600 outline-none transition focus:border-cyan-400/60 focus:ring-4 focus:ring-cyan-400/10" placeholder="voce@empresa.com">
+                                @error('email') <p id="contact-email-error" class="mt-2 text-xs text-red-300">{{ $message }}</p> @enderror
                             </div>
-                            <a href="{{ route('client.tickets.create') }}" class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white font-bold transition hover:scale-105 shadow-lg shadow-cyan-500/20">
-                                Abrir Chamado no Portal
-                            </a>
-                        </div>
-                    @endif
 
-                @else
-                    {{-- 🌍 VISÃO DO VISITANTE (Formulário) --}}
-                    
-                    @if(session('success'))
-                        <div class="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-3 text-emerald-400 animate-fade-in">
-                            <svg class="w-6 h-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                            <span class="font-bold">{{ session('success') }}</span>
-                        </div>
-                    @endif
-
-                    <form action="{{ route('contact.submit') }}" method="POST" class="space-y-5 relative z-10">
-                        @csrf
-                        <div class="grid md:grid-cols-2 gap-5">
-                            <div class="space-y-1">
-                                <label class="text-xs font-bold text-slate-400 uppercase ml-1">{{ __('messages.public.name_label') }}</label>
-                                <input type="text" name="name" value="{{ old('name') }}" class="w-full rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3 text-slate-100 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none transition" placeholder="{{ __('auth.ui.name') }}" required>
-                                @error('name') <span class="text-xs text-red-400 ml-1">{{ $message }}</span> @enderror
+                            <div>
+                                <label for="contact-message" class="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-400">{{ __('messages.public.message_label') }}</label>
+                                <textarea id="contact-message" name="message" rows="6" minlength="10" required @error('message') aria-invalid="true" aria-describedby="contact-message-error" @enderror class="w-full resize-y rounded-xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm leading-6 text-slate-100 placeholder:text-slate-600 outline-none transition focus:border-cyan-400/60 focus:ring-4 focus:ring-cyan-400/10" placeholder="{{ __('messages.public.message_placeholder') }}">{{ old('message') }}</textarea>
+                                @error('message') <p id="contact-message-error" class="mt-2 text-xs text-red-300">{{ $message }}</p> @enderror
                             </div>
-                            <div class="space-y-1">
-                                <label class="text-xs font-bold text-slate-400 uppercase ml-1">{{ __('messages.public.phone_label_short') }}</label>
-                                <input type="text" name="phone" value="{{ old('phone') }}" class="w-full rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3 text-slate-100 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none transition" placeholder="(00) 00000-0000">
-                            </div>
-                        </div>
 
-                        <div class="space-y-1">
-                            <label class="text-xs font-bold text-slate-400 uppercase ml-1">E-mail</label>
-                            <input type="email" name="email" value="{{ old('email') }}" class="w-full rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3 text-slate-100 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none transition" placeholder="seu@email.com" required>
-                            @error('email') <span class="text-xs text-red-400 ml-1">{{ $message }}</span> @enderror
-                        </div>
-
-                        <div class="space-y-1">
-                            <label class="text-xs font-bold text-slate-400 uppercase ml-1">{{ __('messages.public.message_label') }}</label>
-                            <textarea name="message" rows="4" class="w-full rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3 text-slate-100 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none transition resize-none" placeholder="{{ __('messages.public.message_placeholder') }}" required>{{ old('message') }}</textarea>
-                            @error('message') <span class="text-xs text-red-400 ml-1">{{ $message }}</span> @enderror
-                        </div>
-
-                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white font-bold shadow-lg shadow-cyan-500/20 hover:scale-[1.02] transition">
-                            {{ __('messages.public.send_message') }}
-                        </button>
-                    </form>
-                @endauth
-            </div>
-
+                            <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/10 transition hover:-translate-y-0.5 hover:shadow-cyan-500/20 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-900">{{ __('messages.public.send_message') }} <span aria-hidden="true">→</span></button>
+                        </form>
+                    @endauth
+                </div>
+            </section>
         </div>
     </div>
 </div>
