@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** suíte completa aprovada, com 143 testes marcados como deprecated e 541 asserções.
+> **Última validação:** 136 testes aprovados, 7 ignorados por funcionalidades opcionais e 541 asserções, sem depreciações.
 
 ## Sumário
 
@@ -234,17 +234,18 @@ git diff --check
 
 A última suíte validada apresentou:
 
-- **143 testes aprovados**.
+- **136 testes aprovados**.
 - **541 asserções**.
-- Nenhuma falha ou teste ignorado.
-- Os testes foram executados com SQLite em memória e uma `APP_KEY` temporária de teste; o locale não foi alterado.
+- 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
+- Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
+- O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.
 - Views Blade compiladas.
 - Rotas compiladas.
 - Build Vite concluído.
 - PHP lint executado nos arquivos alterados.
 - `git diff --check` aprovado.
 
-O PHPUnit sinaliza avisos de depreciação já existentes no fluxo de renderização (`rtrim()` recebendo `null`); eles não causam falha. O build registra apenas um aviso não bloqueante sobre a versão do `caniuse-lite`.
+O build registra apenas um aviso não bloqueante sobre a versão do `caniuse-lite`.
 
 Os testes cobrem autenticação, autorização, IDOR, chamados, anexos, inventário, filiais, setores, transferências, QR Code, termos digitais, fornecedores, garantias, contratos e relatório financeiro.
 

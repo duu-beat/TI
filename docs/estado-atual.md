@@ -10,9 +10,10 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 
 ## Validações do último avanço
 
-- 143 testes aprovados.
+- 136 testes aprovados.
 - 541 asserções executadas.
-- Nenhuma falha ou teste ignorado.
+- 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
+- Nenhuma falha, warning ou depreciação.
 - Views Blade compiladas com sucesso.
 - Rotas compiladas com sucesso.
 - Build Vite concluído.
@@ -20,8 +21,10 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - `composer install`, migrations SQLite de teste e `npm install` concluídos.
 - O teste da Home foi ajustado para a URL `livewire/livewire.min.js` emitida pela versão atual do Livewire.
 - A validação de duplicidade das regras foi corrigida para abranger a categoria genérica vazia.
+- `config/filesystems.php` passou a usar uma URL padrão segura quando `APP_URL` não está definida.
+- O ambiente local de testes utiliza `.env` ignorado pelo Git, sem alterar o locale.
 
-O PHPUnit sinaliza avisos de depreciação já existentes relacionados a `rtrim()` recebendo `null`. O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
+O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
 ## Segurança estabilizada
 
