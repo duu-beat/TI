@@ -74,9 +74,17 @@ class TicketEscalationRuleTest extends TestCase
         $this->assertTrue($ticket->is_escalated);
         $this->assertSame($rule->id, $ticket->escalation_rule_id);
         $this->assertDatabaseCount('ticket_messages', 1);
+        $this->assertDatabaseHas('ticket_escalation_events', [
+            'ticket_id' => $ticket->id,
+            'ticket_escalation_rule_id' => $rule->id,
+            'target_role' => 'admin',
+            'trigger' => 'automatic',
+            'recipient_count' => 0,
+        ]);
 
         $this->artisan('tickets:escalate-overdue')->assertSuccessful();
         $this->assertDatabaseCount('ticket_messages', 1);
+        $this->assertDatabaseCount('ticket_escalation_events', 1);
     }
 
     public function test_escalation_recipients_include_only_target_profile_and_assignee(): void

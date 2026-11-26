@@ -19,6 +19,7 @@ use App\Enums\TicketPriority;
 use App\Models\CannedResponse;
 use App\Models\User;
 use App\Services\SlaService;
+use App\Services\TicketEscalationService;
 use App\Services\DashboardStatsService;
 use App\Actions\Ticket\UpdateTicketStatus;
 use App\Traits\HandleAttachmentsEnhanced;
@@ -82,7 +83,7 @@ class TicketController extends Controller
     public function show(Ticket $ticket)
     {
         // Carrega os relacionamentos necessários
-        $ticket->load(['user', 'messages.user', 'messages.attachments', 'assignee', 'checklists.completedBy']);
+        $ticket->load(['user', 'messages.user', 'messages.attachments', 'assignee', 'checklists.completedBy', 'escalationEvents.rule']);
 
         $clientHistory = [
             'total_tickets' => Ticket::where('user_id', $ticket->user_id)->count(),
@@ -191,17 +192,20 @@ class TicketController extends Controller
         return view('admin.reports.tickets', compact('tickets', 'stats'));
     }
 
-    public function escalate(Ticket $ticket)
+    public function escalate(Ticket $ticket, TicketEscalationService $escalationService)
     {
         $this->authorize('update', $ticket);
-        \Illuminate\Support\Facades\DB::transaction(function () use ($ticket) {
+        \Illuminate\Support\Facades\DB::transaction(function () use ($ticket, $escalationService) {
             $ticket->update(['is_escalated' => true]);
+            $notifiables = $escalationService->recipientsFor($ticket->fresh(['assignee']), null, User::ROLE_MASTER);
+            $escalationService->recordEvent($ticket, null, $notifiables, 'manual', User::ROLE_MASTER);
 
             $ticket->messages()->create([
                 'user_id' => auth()->id(),
                 'is_internal' => true,
                 'message' => "🚨 **ESCALONOU** este chamado para a equipe de Segurança."
             ]);
+            Notification::send($notifiables, new TicketUpdated($ticket, 'sla_breached', User::ROLE_MASTER));
         });
 
         return back()->with('success', 'Escalonado com sucesso.');

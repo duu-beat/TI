@@ -272,7 +272,7 @@ Os testes cobrem autenticação, autorização, IDOR, chamados, anexos, inventá
 
 ### Próximas funcionalidades
 
-- Escalonamento configurável por prioridade e categoria: disponível em `admin/regras-escalonamento`, com prazo, destino, ativação/desativação, precedência por categoria, fallback para o SLA legado e notificações ao perfil de destino e ao responsável atribuído.
+- Escalonamento configurável por prioridade e categoria: disponível em `admin/regras-escalonamento`, com prazo, destino, ativação/desativação, precedência por categoria, fallback para o SLA legado, histórico visual da aplicação e notificações ao perfil de destino e ao responsável atribuído.
 - Integração oficial com WhatsApp ou Telegram, após definição do provedor e requisitos de LGPD.
 - Recursos opcionais de IA controlados por configuração e limite de custo.
 

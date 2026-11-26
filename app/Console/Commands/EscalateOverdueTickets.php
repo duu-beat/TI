@@ -68,6 +68,7 @@ class EscalateOverdueTickets extends Command
                 ]);
 
                 $notifiables = $escalationService->recipientsFor($ticket->fresh(['assignee']), $rule);
+                $escalationService->recordEvent($ticket, $rule, $notifiables);
                 Notification::send($notifiables, new TicketUpdated($ticket, 'sla_breached', $rule?->target_role));
             });
             $this->line("- Chamado #{$ticket->id} escalonado.");

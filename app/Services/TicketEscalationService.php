@@ -39,9 +39,9 @@ class TicketEscalationService
         return (bool) ($ticket->sla_due_at && $now->greaterThan($ticket->sla_due_at));
     }
 
-    public function recipientsFor(Ticket $ticket, ?TicketEscalationRule $rule): Collection
+    public function recipientsFor(Ticket $ticket, ?TicketEscalationRule $rule, ?string $targetRole = null): Collection
     {
-        $targetRole = $rule?->target_role ?? User::ROLE_ADMIN;
+        $targetRole ??= $rule?->target_role ?? User::ROLE_ADMIN;
         $recipients = User::query()
             ->where('role', $targetRole)
             ->get();
@@ -56,6 +56,35 @@ class TicketEscalationService
         }
 
         return $recipients->unique('id')->values();
+    }
+
+    public function recordEvent(
+        Ticket $ticket,
+        ?TicketEscalationRule $rule,
+        Collection $recipients,
+        string $trigger = 'automatic',
+        ?string $targetRole = null,
+    ): void {
+        $targetRole ??= $rule?->target_role ?? User::ROLE_ADMIN;
+        $ticket->escalationEvents()->create([
+            'ticket_escalation_rule_id' => $rule?->id,
+            'target_role' => $targetRole,
+            'trigger' => $trigger,
+            'recipient_count' => $recipients->count(),
+            'recipient_snapshot' => $recipients->map(fn (User $recipient) => [
+                'id' => $recipient->id,
+                'name' => $recipient->name,
+                'email' => $recipient->email,
+                'role' => $recipient->role,
+            ])->values()->all(),
+            'rule_snapshot' => $rule ? [
+                'priority' => $rule->priority->value,
+                'category' => $rule->category,
+                'escalate_after_minutes' => $rule->escalate_after_minutes,
+                'target_role' => $rule->target_role,
+            ] : null,
+            'triggered_at' => now(),
+        ]);
     }
 
     public function escalate(Ticket $ticket, ?TicketEscalationRule $rule = null): void

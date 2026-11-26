@@ -67,6 +67,11 @@ class Ticket extends Model
         return $this->belongsTo(TicketEscalationRule::class, 'escalation_rule_id');
     }
 
+    public function escalationEvents(): HasMany
+    {
+        return $this->hasMany(TicketEscalationEvent::class)->latest('triggered_at');
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

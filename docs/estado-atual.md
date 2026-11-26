@@ -138,6 +138,7 @@ A duplicidade dos FormRequests de criação de chamados foi resolvida. O fluxo u
 - Escalonamento configurável por prioridade e categoria: primeira etapa implementada. O administrador acessa `admin/regras-escalonamento`, cadastra prazo em minutos, destino e status da regra; a categoria específica tem precedência sobre a regra genérica da mesma prioridade.
 - A execução automática continua em `tickets:escalate-overdue`, a cada 15 minutos. Chamados sem regra ativa usam o vencimento do SLA como fallback; chamados resolvidos/fechados e já escalonados são ignorados.
 - As notificações de escalação respeitam o destino da regra (`admin` ou `master`) e incluem o técnico responsável quando houver atribuição, removendo destinatários duplicados.
+- Cada escalação automática ou manual agora gera um evento próprio com data, origem, destino, regra aplicada, prazo configurado e snapshot dos destinatários; o painel aparece na tela administrativa do chamado.
 - Integração oficial com WhatsApp ou Telegram, após definição do provedor e requisitos de LGPD.
 - Recursos opcionais de IA, controlados por configuração e limite de custo.
 
