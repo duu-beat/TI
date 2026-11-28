@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** 140 testes aprovados, 7 ignorados por funcionalidades opcionais e 560 asserções, sem depreciações.
+> **Última validação:** 140 testes aprovados, 7 ignorados por funcionalidades opcionais e 560 asserções; Home pública modernizada, views compiladas e build Vite aprovado.
 
 ## Sumário
 
@@ -39,6 +39,7 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - Base de Conhecimento/Wiki com artigos publicados.
 - Sugestões de artigos durante a abertura de chamados.
 - Página pública de contato com formulário responsivo e canais diretos.
+- Home pública modernizada com hero responsivo, prévia visual da operação, CTAs, indicadores de contexto e seções de serviços, fluxo e governança.
 - Perfil, senha, sessões e autenticação em dois fatores quando aplicável.
 
 ### Atendimento administrativo
@@ -240,9 +241,9 @@ A última suíte validada apresentou:
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.
-- Views Blade compiladas.
+- Views Blade compiladas; a Home pública foi validada com `php artisan view:cache`.
 - Rotas compiladas.
-- Build Vite concluído.
+- Build Vite concluído após a modernização visual da Home.
 - PHP lint executado nos arquivos alterados.
 - `git diff --check` aprovado.
 

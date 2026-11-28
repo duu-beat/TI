@@ -1,8 +1,8 @@
 # Estado atual do projeto
 
-**Atualizado em:** 26 de novembro de 2026
+**Atualizado em:** 28 de novembro de 2026
 **Branch:** `main`  
-**Último avanço validado:** estabilização e validação do escalonamento configurável
+**Último avanço validado:** modernização visual incremental da Home pública
 
 ## Resumo
 
@@ -16,7 +16,7 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - Nenhuma falha, warning ou depreciação.
 - Views Blade compiladas com sucesso.
 - Rotas compiladas com sucesso.
-- Build Vite concluído.
+- Build Vite concluído após a modernização da Home pública.
 - PHP 8.3, Composer, extensões Laravel e GD instalados no ambiente de validação.
 - `composer install`, migrations SQLite de teste e `npm install` concluídos.
 - O teste da Home foi ajustado para a URL `livewire/livewire.min.js` emitida pela versão atual do Livewire.
@@ -25,6 +25,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - O ambiente local de testes utiliza `.env` ignorado pelo Git, sem alterar o locale.
 - A view pública de contato foi reorganizada com layout responsivo, cards de contato acionáveis, formulário acessível, estados de sucesso/erro e ícones SVG.
 - Foram adicionados testes de renderização, validação, envio público e bloqueio do formulário para administradores.
+- A Home pública foi modernizada sem alterar rotas, traduções, CTAs ou redirecionamentos: hero responsivo com prévia operacional, cartões de contexto, serviços, fluxo de atendimento, governança e CTA final.
+- A nova Home mantém os atributos de acessibilidade, os IDs estruturais usados pelos testes e a navegação pública existente.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -52,6 +54,9 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - Removido o FormRequest duplicado e não utilizado em `app/Http/Requests/Client/StoreTicketRequest.php`.
 - Policies e middlewares existentes continuam preservados.
 - O locale não foi modificado nesta etapa.
+- `php artisan test --filter=HomeControllerTest`: 6 testes aprovados e 32 asserções.
+- `php artisan test`: 140 testes aprovados, 7 ignorados e 560 asserções.
+- `git diff --check` aprovado após a alteração da Home.
 - O Kanban carrega somente a mensagem mais recente e seus anexos por chamado, evitando carregar todo o histórico em memória.
 - Relatórios administrativos não carregam mais a relação de tags, que não é utilizada nas telas nem nas exportações.
 - Exportação CSV utiliza `lazy(500)` e grava os registros em fluxo, reduzindo o uso de memória em bases maiores.
