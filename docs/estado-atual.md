@@ -2,7 +2,7 @@
 
 **Atualizado em:** 28 de novembro de 2026
 **Branch:** `main`  
-**Último avanço validado:** modernização visual incremental da Home pública
+**Último avanço validado:** modernização visual incremental das páginas Home e Serviços
 
 ## Resumo
 
@@ -16,7 +16,7 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - Nenhuma falha, warning ou depreciação.
 - Views Blade compiladas com sucesso.
 - Rotas compiladas com sucesso.
-- Build Vite concluído após a modernização da Home pública.
+- Build Vite concluído após as modernizações visuais da Home e de Serviços.
 - PHP 8.3, Composer, extensões Laravel e GD instalados no ambiente de validação.
 - `composer install`, migrations SQLite de teste e `npm install` concluídos.
 - O teste da Home foi ajustado para a URL `livewire/livewire.min.js` emitida pela versão atual do Livewire.
@@ -27,6 +27,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - Foram adicionados testes de renderização, validação, envio público e bloqueio do formulário para administradores.
 - A Home pública foi modernizada sem alterar rotas, traduções, CTAs ou redirecionamentos: hero responsivo com prévia operacional, cartões de contexto, serviços, fluxo de atendimento, governança e CTA final.
 - A nova Home mantém os atributos de acessibilidade, os IDs estruturais usados pelos testes e a navegação pública existente.
+- A página pública de Serviços foi modernizada com hero orientado a valor, catálogo com seis serviços e ícones SVG, planos avulso/mensal responsivos e CTA final; a lógica de planos por perfil foi preservada.
+- Foi criado `PublicServicesPageTest` para validar visitante, Admin e cliente, incluindo a ocultação dos planos para Admin e os CTAs do portal.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -55,7 +57,8 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - Policies e middlewares existentes continuam preservados.
 - O locale não foi modificado nesta etapa.
 - `php artisan test --filter=HomeControllerTest`: 6 testes aprovados e 32 asserções.
-- `php artisan test`: 140 testes aprovados, 7 ignorados e 560 asserções.
+- `php artisan test --filter=PublicServicesPageTest`: 3 testes aprovados e 21 asserções.
+- `php artisan test`: 143 testes aprovados, 7 ignorados e 581 asserções.
 - `git diff --check` aprovado após a alteração da Home.
 - O Kanban carrega somente a mensagem mais recente e seus anexos por chamado, evitando carregar todo o histórico em memória.
 - Relatórios administrativos não carregam mais a relação de tags, que não é utilizada nas telas nem nas exportações.

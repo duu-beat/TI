@@ -4,125 +4,67 @@
 @section('meta_description', __('messages.seo.services_description'))
 
 @section('content')
-{{-- ✅ WRAPPER ALPINE ADICIONADO --}}
-<div class="relative py-20" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 400)">
-    {{-- Glow --}}
-    <div class="absolute top-0 right-0 w-full h-[600px] bg-indigo-900/20 blur-[150px] pointer-events-none"></div>
+<div class="relative isolate overflow-hidden" x-data="{ loaded: false }" x-init="requestAnimationFrame(() => loaded = true)">
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div class="absolute -left-40 top-0 h-[32rem] w-[32rem] rounded-full bg-indigo-600/10 blur-3xl"></div>
+        <div class="absolute -right-40 top-44 h-[28rem] w-[28rem] rounded-full bg-cyan-500/10 blur-3xl"></div>
+        <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent"></div>
+    </div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-6">
-        
-        {{-- 💀 SKELETON LOADER --}}
-        <div x-show="!loaded" class="animate-pulse space-y-20">
-            {{-- Header Skeleton --}}
-            <div class="text-center space-y-4">
-                <div class="h-12 w-1/2 bg-white/5 rounded-2xl mx-auto"></div>
-                <div class="h-6 w-1/3 bg-white/5 rounded-full mx-auto"></div>
-            </div>
-
-            {{-- Grid Skeleton --}}
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                @for($i=0; $i<6; $i++)
-                <div class="p-8 rounded-3xl border border-white/5 bg-slate-900/50 h-64 flex flex-col justify-center space-y-4">
-                    <div class="h-10 w-10 bg-white/5 rounded-lg"></div>
-                    <div class="h-6 w-3/4 bg-white/5 rounded"></div>
-                    <div class="h-16 w-full bg-white/5 rounded"></div>
-                </div>
-                @endfor
-            </div>
+    <div x-show="!loaded" x-cloak class="mx-auto max-w-7xl px-6 py-20 lg:px-8" aria-label="Carregando serviços" role="status">
+        <div class="animate-pulse space-y-12">
+            <div class="mx-auto max-w-3xl space-y-4 text-center"><div class="mx-auto h-4 w-32 rounded-full bg-white/5"></div><div class="mx-auto h-14 max-w-xl rounded-2xl bg-white/5"></div><div class="mx-auto h-5 max-w-2xl rounded-full bg-white/5"></div></div>
+            <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">@for($i = 0; $i < 6; $i++)<div class="h-56 rounded-3xl border border-white/5 bg-slate-900/50"></div>@endfor</div>
         </div>
+    </div>
 
-        {{-- ✅ CONTEÚDO REAL --}}
-        <div x-show="loaded" style="display: none;"
-             x-transition:enter="transition ease-out duration-500"
-             x-transition:enter-start="opacity-0 translate-y-4"
-             x-transition:enter-end="opacity-100 translate-y-0">
-            
-            <div class="text-center mb-20">
-                <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight mb-6">
-                    {{ __('messages.public.services_page_title') }}
-                </h1>
-                <p class="text-lg text-slate-400 max-w-2xl mx-auto">
-                    {{ __('messages.public.services_page_description') }}
-                </p>
+    <div x-show="loaded" x-cloak x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0">
+        <section class="mx-auto max-w-7xl px-6 pb-16 pt-16 sm:pb-20 sm:pt-24 lg:px-8" aria-labelledby="services-page-title">
+            <div class="grid items-end gap-10 lg:grid-cols-[1fr_0.72fr]">
+                <div class="max-w-3xl">
+                    <p class="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-200"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.9)]"></span>Serviços para uma TI previsível</p>
+                    <h1 id="services-page-title" class="mt-7 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">{{ __('messages.public.services_page_title') }}</h1>
+                    <p class="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">{{ __('messages.public.services_page_description') }}</p>
+                </div>
+                <div class="rounded-3xl border border-white/10 bg-slate-900/60 p-5 shadow-xl shadow-slate-950/20 backdrop-blur-sm"><div class="flex items-center justify-between"><span class="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Como ajudamos</span><span class="rounded-full bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold text-emerald-300">Ativo</span></div><div class="mt-5 flex items-end gap-3"><span class="text-4xl font-black text-white">360°</span><span class="pb-1 text-sm text-slate-400">da prevenção à resolução</span></div><div class="mt-4 h-1.5 overflow-hidden rounded-full bg-white/5"><div class="h-full w-[92%] rounded-full bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-400"></div></div><p class="mt-3 text-xs leading-5 text-slate-500">Atendimento, segurança, infraestrutura e gestão conectados em um só fluxo.</p></div>
             </div>
+        </section>
 
-            {{-- Grid de Serviços --}}
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
-                @php
-                    $services = [
-                        ['icon' => '💻', 'title' => __('messages.public.technical_support'), 'desc' => __('messages.public.technical_support_text')],
-                        ['icon' => '🌐', 'title' => __('messages.public.networks_wifi'), 'desc' => __('messages.public.networks_wifi_text')],
-                        ['icon' => '🔒', 'title' => __('messages.public.cybersecurity'), 'desc' => __('messages.public.cybersecurity_text')],
-                        ['icon' => '☁️', 'title' => __('messages.public.cloud_backup'), 'desc' => __('messages.public.cloud_backup_text')],
-                        ['icon' => '⚙️', 'title' => __('messages.public.it_consulting'), 'desc' => __('messages.public.it_consulting_text')],
-                        ['icon' => '🔧', 'title' => __('messages.public.maintenance'), 'desc' => __('messages.public.maintenance_text')],
-                    ];
-                @endphp
+        @php
+            $services = [
+                ['icon_class' => 'border-indigo-400/20 bg-indigo-500/10 text-indigo-200', 'glow_class' => 'bg-indigo-500/10 group-hover:bg-indigo-400/20', 'line_class' => 'bg-indigo-400/60', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 12.5v-7ZM8 19h8m-4-4v4" />', 'title' => __('messages.public.technical_support'), 'desc' => __('messages.public.technical_support_text')],
+                ['icon_class' => 'border-cyan-400/20 bg-cyan-500/10 text-cyan-200', 'glow_class' => 'bg-cyan-500/10 group-hover:bg-cyan-400/20', 'line_class' => 'bg-cyan-400/60', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.5 18.5h7a5.5 5.5 0 1 0-1.1-10.89A6 6 0 0 0 3 9.5a4.5 4.5 0 0 0 5.5 4.38m3.5-5.38v8m0 0 3-3m-3 3-3-3" />', 'title' => __('messages.public.networks_wifi'), 'desc' => __('messages.public.networks_wifi_text')],
+                ['icon_class' => 'border-violet-400/20 bg-violet-500/10 text-violet-200', 'glow_class' => 'bg-violet-500/10 group-hover:bg-violet-400/20', 'line_class' => 'bg-violet-400/60', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3 5 6v5c0 4.5 2.8 8.3 7 10 4.2-1.7 7-5.5 7-10V6l-7-3Zm0 5v4m0 3h.01" />', 'title' => __('messages.public.cybersecurity'), 'desc' => __('messages.public.cybersecurity_text')],
+                ['icon_class' => 'border-sky-400/20 bg-sky-500/10 text-sky-200', 'glow_class' => 'bg-sky-500/10 group-hover:bg-sky-400/20', 'line_class' => 'bg-sky-400/60', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16.5h16M6.5 16.5V19h11v-2.5M7 13h10m-8-3h6M8 6h8" />', 'title' => __('messages.public.cloud_backup'), 'desc' => __('messages.public.cloud_backup_text')],
+                ['icon_class' => 'border-amber-400/20 bg-amber-500/10 text-amber-200', 'glow_class' => 'bg-amber-500/10 group-hover:bg-amber-400/20', 'line_class' => 'bg-amber-400/60', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v4m0 10v4M3 12h4m10 0h4m-3.36-6.36-2.83 2.83m-7.62 7.62-2.83 2.83m0-13.28 2.83 2.83m7.62 7.62 2.83 2.83M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />', 'title' => __('messages.public.it_consulting'), 'desc' => __('messages.public.it_consulting_text')],
+                ['icon_class' => 'border-emerald-400/20 bg-emerald-500/10 text-emerald-200', 'glow_class' => 'bg-emerald-500/10 group-hover:bg-emerald-400/20', 'line_class' => 'bg-emerald-400/60', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m14.7 6.3 3-3 3 3-3 3m-3-3 3 3M4 20l6.5-6.5m0 0 3 3M10.5 13.5l-2-2 3.5-3.5 2 2-3.5 3.5Z" />', 'title' => __('messages.public.maintenance'), 'desc' => __('messages.public.maintenance_text')],
+            ];
+        @endphp
 
+        <section class="mx-auto max-w-7xl px-6 pb-20 lg:px-8" aria-labelledby="service-catalog-title">
+            <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p class="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-300">Catálogo de atendimento</p><h2 id="service-catalog-title" class="mt-2 text-2xl font-black text-white sm:text-3xl">Especialistas para cada camada da sua operação</h2></div><p class="max-w-sm text-sm leading-6 text-slate-500 sm:text-right">Escolha o apoio certo para resolver agora e criar uma infraestrutura mais estável depois.</p></div>
+            <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 @foreach($services as $service)
-                    <div class="p-8 rounded-3xl border border-white/5 bg-slate-900/50 hover:bg-white/5 hover:border-white/10 transition group">
-                        <div class="text-4xl mb-4 group-hover:scale-110 transition duration-300">{{ $service['icon'] }}</div>
-                        <h3 class="text-xl font-bold text-white mb-2">{{ $service['title'] }}</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">{{ $service['desc'] }}</p>
-                    </div>
+                    <article class="group relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/55 p-6 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-slate-900/80 hover:shadow-2xl hover:shadow-slate-950/30 sm:p-7">
+                        <div class="absolute -right-10 -top-10 h-28 w-28 rounded-full {{ $service['glow_class'] }} blur-2xl transition" aria-hidden="true"></div>
+                        <div class="relative"><div class="flex items-center justify-between"><span class="flex h-12 w-12 items-center justify-center rounded-2xl {{ $service['icon_class'] }}"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">{!! $service['icon'] !!}</svg></span><span class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span></div><h3 class="mt-6 text-xl font-bold text-white">{{ $service['title'] }}</h3><p class="mt-3 text-sm leading-7 text-slate-400">{{ $service['desc'] }}</p><div class="mt-6 h-px w-10 {{ $service['line_class'] }} transition-all duration-300 group-hover:w-20"></div></div>
+                    </article>
                 @endforeach
             </div>
+        </section>
 
-            {{-- 🔥 LÓGICA DE EXIBIÇÃO: Esconde tabela de preços para Admin E Master --}}
-            @unless(auth()->check() && auth()->user()->isAdmin())
-            
-                {{-- Tabela Comparativa (CTA) --}}
-                <div class="max-w-4xl mx-auto">
-                    <div class="rounded-[2.5rem] bg-slate-900 border border-white/10 overflow-hidden shadow-2xl">
-                        <div class="grid md:grid-cols-2">
-                            
-                            {{-- Plano Avulso --}}
-                            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10">
-                                <div class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">{{ __('messages.public.one_off') }}</div>
-                                <h3 class="text-2xl font-bold text-white mb-4">{{ __('messages.public.single_ticket') }}</h3>
-                                <p class="text-slate-400 text-sm mb-8 min-h-[40px]">{{ __('messages.public.single_ticket_text') }}</p>
-                                <ul class="space-y-3 text-slate-400 text-sm mb-8">
-                                    <li class="flex gap-2">✅ Pagamento por hora</li>
-                                    <li class="flex gap-2">✅ Atendimento remoto ou local</li>
-                                    <li class="flex gap-2 text-slate-600">❌ Sem prioridade no SLA</li>
-                                </ul>
-                                
-                                {{-- BOTÃO LÓGICO AVULSO --}}
-                                @auth
-                                    {{-- Como o admin/master estão ocultos, só cliente vê isso --}}
-                                    <a href="{{ route('client.tickets.create') }}" class="block w-full py-3 rounded-xl bg-white/10 text-white font-bold text-center hover:bg-white/20 transition">{{ __('messages.public.open_portal') }}</a>
-                                @else
-                                    <a href="{{ route('contact') }}" class="block w-full py-3 rounded-xl bg-white/10 text-white font-bold text-center hover:bg-white/20 transition">{{ __('messages.public.request_quote') }}</a>
-                                @endauth
-                            </div>
-
-                            {{-- Plano Mensal --}}
-                            <div class="p-8 rounded-3xl border border-cyan-500/30 bg-gradient-to-b from-cyan-900/20 to-slate-900/50 relative overflow-hidden">
-                                <div class="absolute top-0 right-0 bg-cyan-500 text-slate-950 text-[10px] font-bold px-3 py-1 rounded-bl-xl uppercase">{{ __('messages.public.recommended') }}</div>
-                                <div class="text-xs font-bold text-cyan-400 uppercase tracking-widest mb-4">{{ __('messages.public.monthly_contract') }}</div>
-                                <h3 class="text-2xl font-bold text-white mb-4">{{ __('messages.public.monthly_support') }}</h3>
-                                <p class="text-slate-400 text-sm mb-8 min-h-[40px]">{{ __('messages.public.monthly_support_text') }}</p>
-                                <ul class="space-y-3 text-slate-300 text-sm mb-8">
-                                    <li class="flex gap-2">✅ Valor fixo mensal</li>
-                                    <li class="flex gap-2">✅ <strong>Prioridade Alta</strong> no SLA</li>
-                                    <li class="flex gap-2">✅ Monitoramento preventivo</li>
-                                </ul>
-                                
-                                {{-- BOTÃO LÓGICO MENSAL --}}
-                                @auth
-                                    <a href="{{ route('client.tickets.create') }}" class="block w-full py-3 rounded-xl bg-cyan-500 text-slate-950 text-center font-bold hover:bg-cyan-400 transition">Contratar via Portal</a>
-                                @else
-                                    <a href="{{ route('contact') }}" class="block w-full py-3 rounded-xl bg-cyan-500 text-slate-950 text-center font-bold hover:bg-cyan-400 transition">{{ __('messages.public.request_proposal') }}</a>
-                                @endauth
-                            </div>
-
-                        </div>
+        @unless(auth()->check() && auth()->user()->isAdmin())
+            <section class="border-y border-white/5 bg-slate-900/35 py-20 sm:py-24" aria-labelledby="plans-title">
+                <div class="mx-auto max-w-5xl px-6 lg:px-8"><div class="mx-auto max-w-2xl text-center"><p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300">Formatos flexíveis</p><h2 id="plans-title" class="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">Comece do jeito que faz sentido para sua operação</h2><p class="mt-4 text-base leading-7 text-slate-400">Resolva uma necessidade pontual ou conte com acompanhamento contínuo para reduzir riscos e chamados recorrentes.</p></div>
+                    <div class="mt-12 grid overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/45 shadow-2xl shadow-slate-950/30 md:grid-cols-2">
+                        <article class="p-7 sm:p-10 md:border-r md:border-white/10"><div class="flex items-start justify-between gap-4"><div><p class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">{{ __('messages.public.one_off') }}</p><h3 class="mt-3 text-2xl font-black text-white">{{ __('messages.public.single_ticket') }}</h3></div><span class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300"><svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 14.25 11.25 16.5 15 12m5.25.75a8.25 8.25 0 1 1-16.5 0 8.25 8.25 0 0 1 16.5 0Z" /></svg></span></div><p class="mt-4 min-h-[3.5rem] text-sm leading-6 text-slate-400">{{ __('messages.public.single_ticket_text') }}</p><ul class="mt-7 space-y-3 text-sm text-slate-300"><li class="flex gap-3"><span class="text-emerald-300">✓</span>Pagamento por hora</li><li class="flex gap-3"><span class="text-emerald-300">✓</span>Atendimento remoto ou local</li><li class="flex gap-3 text-slate-500"><span>—</span>Sem prioridade no SLA</li></ul>@auth<a href="{{ route('client.tickets.create') }}" class="mt-8 block w-full rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-3.5 text-center text-sm font-bold text-white transition hover:bg-white/[0.12] focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-950">{{ __('messages.public.open_portal') }}</a>@else<a href="{{ route('contact') }}" class="mt-8 block w-full rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-3.5 text-center text-sm font-bold text-white transition hover:bg-white/[0.12] focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-950">{{ __('messages.public.request_quote') }}</a>@endauth</article>
+                        <article class="relative p-7 sm:p-10"><div class="absolute right-0 top-0 rounded-bl-2xl bg-cyan-400 px-4 py-2 text-[10px] font-black uppercase tracking-[0.16em] text-slate-950">{{ __('messages.public.recommended') }}</div><div class="flex items-start justify-between gap-4"><div><p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300">{{ __('messages.public.monthly_contract') }}</p><h3 class="mt-3 text-2xl font-black text-white">{{ __('messages.public.monthly_support') }}</h3></div><span class="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-500/10 text-cyan-200"><svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6v12m6-6H6m14.25 0a8.25 8.25 0 1 1-16.5 0 8.25 8.25 0 0 1 16.5 0Z" /></svg></span></div><p class="mt-4 min-h-[3.5rem] text-sm leading-6 text-slate-400">{{ __('messages.public.monthly_support_text') }}</p><ul class="mt-7 space-y-3 text-sm text-slate-200"><li class="flex gap-3"><span class="text-cyan-300">✓</span>Valor fixo mensal</li><li class="flex gap-3"><span class="text-cyan-300">✓</span><strong>Prioridade Alta</strong> no SLA</li><li class="flex gap-3"><span class="text-cyan-300">✓</span>Monitoramento preventivo</li></ul>@auth<a href="{{ route('client.tickets.create') }}" class="mt-8 block w-full rounded-2xl bg-cyan-400 px-5 py-3.5 text-center text-sm font-black text-slate-950 transition hover:bg-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-slate-950">Contratar via Portal</a>@else<a href="{{ route('contact') }}" class="mt-8 block w-full rounded-2xl bg-cyan-400 px-5 py-3.5 text-center text-sm font-black text-slate-950 transition hover:bg-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-slate-950">{{ __('messages.public.request_proposal') }}</a>@endauth</article>
                     </div>
                 </div>
+            </section>
+        @endunless
 
-            @endunless 
-        </div>
-
+        <section class="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24 lg:px-8" aria-labelledby="services-cta-title"><p class="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-300">Próximo passo</p><h2 id="services-cta-title" class="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">Sua operação merece menos improviso</h2><p class="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-400">Conte o que precisa melhorar. A nossa equipe ajuda a transformar o problema de hoje em um processo mais confiável.</p><a href="{{ route('contact') }}" class="mt-8 inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-400 px-7 py-4 text-sm font-black text-slate-950 transition hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-slate-950">Falar com especialista <span aria-hidden="true">→</span></a></section>
     </div>
 </div>
 @endsection

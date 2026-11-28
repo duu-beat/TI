@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** 140 testes aprovados, 7 ignorados por funcionalidades opcionais e 560 asserções; Home pública modernizada, views compiladas e build Vite aprovado.
+> **Última validação:** 143 testes aprovados, 7 ignorados por funcionalidades opcionais e 581 asserções; Home e Serviços públicas modernizadas, views compiladas e build Vite aprovado.
 
 ## Sumário
 
@@ -40,6 +40,7 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - Sugestões de artigos durante a abertura de chamados.
 - Página pública de contato com formulário responsivo e canais diretos.
 - Home pública modernizada com hero responsivo, prévia visual da operação, CTAs, indicadores de contexto e seções de serviços, fluxo e governança.
+- Página pública de Serviços modernizada com catálogo visual, ícones SVG, planos responsivos, CTAs por perfil e acessibilidade preservada.
 - Perfil, senha, sessões e autenticação em dois fatores quando aplicável.
 
 ### Atendimento administrativo
@@ -236,14 +237,14 @@ git diff --check
 
 A última suíte validada apresentou:
 
-- **140 testes aprovados**.
-- **560 asserções**.
+- **143 testes aprovados**.
+- **581 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.
-- Views Blade compiladas; a Home pública foi validada com `php artisan view:cache`.
+- Views Blade compiladas; a Home e a página de Serviços foram validadas com `php artisan view:cache`.
 - Rotas compiladas.
-- Build Vite concluído após a modernização visual da Home.
+- Build Vite concluído após as modernizações visuais da Home e de Serviços.
 - PHP lint executado nos arquivos alterados.
 - `git diff --check` aprovado.
 
