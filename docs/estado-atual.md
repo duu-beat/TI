@@ -2,7 +2,7 @@
 
 **Atualizado em:** 28 de novembro de 2026
 **Branch:** `main`  
-**Último avanço validado:** modernização visual incremental das páginas Home, Serviços, FAQ, Portfólio e Sobre
+**Último avanço validado:** modernização visual das páginas públicas e primeira revisão jurídica da Política de Privacidade
 
 ## Resumo
 
@@ -16,7 +16,7 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - Nenhuma falha, warning ou depreciação.
 - Views Blade compiladas com sucesso.
 - Rotas compiladas com sucesso.
-- Build Vite concluído após as modernizações visuais da Home, Serviços, FAQ, Portfólio e Sobre.
+- Build Vite concluído após as modernizações visuais das páginas públicas e da Política de Privacidade.
 - PHP 8.3, Composer, extensões Laravel e GD instalados no ambiente de validação.
 - `composer install`, migrations SQLite de teste e `npm install` concluídos.
 - O teste da Home foi ajustado para a URL `livewire/livewire.min.js` emitida pela versão atual do Livewire.
@@ -35,6 +35,9 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - Foi criado `PublicPortfolioPageTest` para validar os cases, resultados e CTAs por perfil.
 - A página Sobre foi modernizada com hero institucional, manifesto, trajetória em linha do tempo, metodologia em três etapas, pilares visuais e CTA contextual; o conteúdo institucional, a imagem externa e os links existentes foram preservados.
 - Foi criado `PublicAboutPageTest` para validar as seções, metodologia e CTAs por perfil.
+- A Política de Privacidade foi reorganizada com seções visuais de coleta, cookies, direitos LGPD, segurança e exercício de direitos; o placeholder `dpo@seudominio.com` foi removido e o contato passou a usar a rota oficial de contato.
+- A data da política deixou de usar `date()` diário e passou a ser uma data de atualização fixa na própria view.
+- Foi criado `PublicPrivacyPageTest` para impedir regressão do placeholder e validar os principais blocos da política.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -67,7 +70,8 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - `php artisan test --filter=PublicFaqPageTest`: 3 testes aprovados e 20 asserções.
 - `php artisan test --filter=PublicPortfolioPageTest`: 3 testes aprovados e 23 asserções.
 - `php artisan test --filter=PublicAboutPageTest`: 3 testes aprovados e 26 asserções.
-- `php artisan test`: 152 testes aprovados, 7 ignorados e 650 asserções.
+- `php artisan test --filter=PublicPrivacyPageTest`: 1 teste aprovado e 13 asserções.
+- `php artisan test`: 153 testes aprovados, 7 ignorados e 663 asserções.
 - `git diff --check` aprovado após a alteração da Home.
 - O Kanban carrega somente a mensagem mais recente e seus anexos por chamado, evitando carregar todo o histórico em memória.
 - Relatórios administrativos não carregam mais a relação de tags, que não é utilizada nas telas nem nas exportações.

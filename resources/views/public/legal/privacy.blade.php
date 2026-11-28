@@ -1,145 +1,29 @@
 @extends('layouts.site')
 
-{{-- SEO da Privacidade --}}
 @section('title', __('messages.seo.privacy_title'))
 @section('meta_description', __('messages.seo.privacy_description'))
 
 @section('content')
-{{-- ✅ WRAPPER ALPINE --}}
-<div class="relative py-20 min-h-screen print:bg-white print:text-black" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 300)">
-    {{-- Background Glow --}}
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full z-0 pointer-events-none print:hidden">
-        <div class="absolute top-[10%] right-[10%] w-96 h-96 bg-cyan-500/10 rounded-full blur-[100px]"></div>
-    </div>
+@php($privacyUpdatedAt = '28/11/2026')
+<div class="relative isolate min-h-screen overflow-hidden print:bg-white print:text-black" x-data="{ loaded: false }" x-init="requestAnimationFrame(() => loaded = true)">
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden print:hidden" aria-hidden="true"><div class="absolute -right-40 top-0 h-[32rem] w-[32rem] rounded-full bg-cyan-500/10 blur-3xl"></div><div class="absolute -left-40 top-[32rem] h-[28rem] w-[28rem] rounded-full bg-indigo-600/10 blur-3xl"></div></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-6">
-        
-        <div class="grid lg:grid-cols-4 gap-12">
-            
-            {{-- SIDEBAR --}}
-            <div class="lg:col-span-1 space-y-6 print:hidden">
-                {{-- Skeleton Sidebar --}}
-                <div x-show="!loaded" class="sticky top-24 space-y-6 animate-pulse">
-                    <div class="h-6 w-32 bg-white/5 rounded"></div>
-                    <div class="h-4 w-20 bg-white/5 rounded"></div>
-                    <div class="space-y-2">
-                        <div class="h-10 w-full bg-white/5 rounded-xl"></div>
-                        <div class="h-10 w-full bg-white/5 rounded-xl"></div>
-                        <div class="h-10 w-full bg-white/5 rounded-xl"></div>
-                    </div>
+    <div x-show="!loaded" x-cloak class="mx-auto max-w-7xl px-6 py-20 lg:px-8" aria-label="Carregando política de privacidade" role="status"><div class="animate-pulse grid gap-10 lg:grid-cols-[0.35fr_1fr]"><div class="h-52 rounded-3xl bg-white/5"></div><div class="space-y-6"><div class="h-12 w-2/3 rounded-2xl bg-white/5"></div>@for($i = 0; $i < 4; $i++)<div class="space-y-3"><div class="h-5 w-1/3 rounded bg-white/5"></div><div class="h-4 w-full rounded bg-white/5"></div><div class="h-4 w-4/5 rounded bg-white/5"></div></div>@endfor</div></div></div>
+
+    <div x-show="loaded" x-cloak x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0" class="relative z-10 mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
+        <div class="grid gap-10 lg:grid-cols-[0.34fr_1fr] lg:gap-16">
+            <aside class="lg:sticky lg:top-28 lg:self-start print:hidden"><a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 transition hover:text-white"><svg class="h-4 w-4 transition group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7" /></svg>{{ __('messages.public.back_home') }}</a><p class="mt-9 text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300">{{ __('messages.public.legal_section') }}</p><nav class="mt-4 space-y-2" aria-label="Navegação jurídica"><a href="{{ route('terms') }}" class="flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold transition {{ request()->routeIs('terms') ? 'border-indigo-400/20 bg-indigo-500/10 text-indigo-200' : 'border-transparent text-slate-400 hover:border-white/10 hover:bg-white/[0.04] hover:text-white' }}"><svg class="h-5 w-5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.6a1 1 0 0 1 .7.3l5.4 5.4a1 1 0 0 1 .3.7V19a2 2 0 0 1-2 2Z" /></svg>{{ __('messages.public.terms_title') }}</a><a href="{{ route('privacy') }}" aria-current="page" class="flex items-center gap-3 rounded-2xl border border-cyan-400/20 bg-cyan-500/10 px-4 py-3 text-sm font-semibold text-cyan-200"><svg class="h-5 w-5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2Zm10-10V7a4 4 0 0 0-8 0v4" /></svg>{{ __('messages.public.privacy_title') }}</a><a href="{{ route('sla') }}" class="flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold transition {{ request()->routeIs('sla') ? 'border-emerald-400/20 bg-emerald-500/10 text-emerald-200' : 'border-transparent text-slate-400 hover:border-white/10 hover:bg-white/[0.04] hover:text-white' }}"><svg class="h-5 w-5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>SLA (Níveis de Serviço)</a></nav><div class="mt-7 rounded-3xl border border-cyan-400/15 bg-gradient-to-br from-cyan-500/[0.08] to-indigo-500/[0.08] p-5"><p class="text-xs leading-5 text-slate-400">Dúvidas sobre dados ou sobre esta política?</p><a href="{{ route('contact') }}" class="mt-3 inline-flex items-center gap-2 text-sm font-bold text-cyan-300 transition hover:text-cyan-100">Falar com a equipe <span aria-hidden="true">→</span></a></div></aside>
+
+            <main id="privacy-content" class="min-w-0" aria-labelledby="privacy-title"><header class="border-b border-white/10 pb-8 print:border-black/10"><div class="flex flex-wrap items-center gap-3"><span class="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-cyan-200"><span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>LGPD</span><span class="text-xs text-slate-500 print:text-gray-600">Atualizada em {{ $privacyUpdatedAt }}</span></div><h1 id="privacy-title" class="mt-5 text-4xl font-black tracking-tight text-white sm:text-5xl print:text-black">{{ __('messages.public.privacy_title') }}</h1><p class="mt-4 max-w-2xl text-base leading-7 text-slate-400 print:text-gray-600">{{ __('messages.public.privacy_description') }}</p></header>
+
+                <div class="mt-8 space-y-5 text-[15px] leading-8 text-slate-300 print:text-black">
+                    <section class="rounded-3xl border border-white/10 bg-slate-900/55 p-6 sm:p-8 print:border-gray-300 print:bg-transparent" aria-labelledby="privacy-collection"><div class="flex items-start gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-xs font-black text-cyan-300">01</span><div class="min-w-0"><h2 id="privacy-collection" class="text-xl font-black text-white print:text-black">Coleta de Dados</h2><p class="mt-4 print:text-gray-800">Solicitamos informações pessoais apenas quando realmente precisamos delas para lhe fornecer um serviço. A coleta é feita por meios justos e legais, com o seu conhecimento e consentimento. Os dados que coletamos incluem:</p><ul class="mt-4 space-y-2 pl-5 text-sm text-slate-400 marker:text-cyan-400 print:text-gray-800"><li>Nome completo e e-mail para identificação;</li><li>Dados de IP e navegador para segurança do sistema;</li><li>Informações fornecidas na abertura de chamados.</li></ul></div></div></section>
+                    <section class="rounded-3xl border border-white/10 bg-slate-900/55 p-6 sm:p-8 print:border-gray-300 print:bg-transparent" aria-labelledby="privacy-cookies"><div class="flex items-start gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 text-xs font-black text-indigo-300">02</span><div><h2 id="privacy-cookies" class="text-xl font-black text-white print:text-black">Cookies e Rastreamento</h2><p class="mt-4 print:text-gray-800">Utilizamos cookies essenciais para manter a sua sessão segura e lembrar as suas preferências. Não utilizamos cookies de terceiros para fins publicitários sem o seu consentimento explícito.</p></div></div></section>
+                    <section class="rounded-3xl border border-cyan-400/20 bg-cyan-500/[0.05] p-6 sm:p-8 print:border-gray-300 print:bg-transparent" aria-labelledby="privacy-rights"><div class="flex items-start gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-xs font-black text-cyan-300">03</span><div class="w-full"><h2 id="privacy-rights" class="text-xl font-black text-white print:text-black">Seus Direitos (LGPD)</h2><p class="mt-4 print:text-gray-800">Você tem total controle sobre os seus dados. De acordo com a Lei Geral de Proteção de Dados, você tem o direito de solicitar informações, correção ou exclusão dos dados tratados, conforme aplicável.</p><div class="mt-5 grid gap-3 sm:grid-cols-2 print:block print:space-y-3"><div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4 print:border-gray-300 print:bg-gray-50"><p class="font-bold text-white print:text-black">Acesso e Correção</p><p class="mt-1 text-xs leading-5 text-slate-400 print:text-gray-600">Solicitar cópia ou corrigir dados incompletos.</p></div><div class="rounded-2xl border border-white/10 bg-slate-950/40 p-4 print:border-gray-300 print:bg-gray-50"><p class="font-bold text-white print:text-black">Exclusão</p><p class="mt-1 text-xs leading-5 text-slate-400 print:text-gray-600">Solicitar a remoção dos seus dados de nossos sistemas, quando aplicável.</p></div></div></div></div></section>
+                    <section class="rounded-3xl border border-white/10 bg-slate-900/55 p-6 sm:p-8 print:border-gray-300 print:bg-transparent" aria-labelledby="privacy-security"><div class="flex items-start gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-xs font-black text-emerald-300">04</span><div><h2 id="privacy-security" class="text-xl font-black text-white print:text-black">Segurança</h2><p class="mt-4 print:text-gray-800">Armazenamos seus dados em servidores seguros com criptografia SSL e acesso restrito. Apenas colaboradores autorizados têm acesso às informações estritamente necessárias para o suporte.</p></div></div></section>
+                    <section class="rounded-3xl border border-indigo-400/20 bg-indigo-500/[0.06] p-6 sm:p-8 print:border-gray-300 print:bg-gray-50" aria-labelledby="privacy-contact"><div class="flex items-start gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 text-xs font-black text-indigo-300">05</span><div><h2 id="privacy-contact" class="text-xl font-black text-white print:text-black">Como exercer seus direitos</h2><p class="mt-4 print:text-gray-800">Para dúvidas sobre o tratamento de dados ou solicitações relacionadas a esta política, entre em contato pela página oficial de contato da Suporte TI. A equipe poderá orientar os próximos passos conforme o pedido apresentado.</p><a href="{{ route('contact') }}" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-cyan-300 print:text-black">Acessar página de contato <span aria-hidden="true">→</span></a></div></div></section>
                 </div>
-
-                {{-- Real Sidebar --}}
-                <div x-show="loaded" style="display: none;" class="sticky top-24">
-                    {{-- Botão Voltar --}}
-                    <a href="{{ url('/') }}" class="inline-flex items-center gap-2 text-slate-400 hover:text-white mb-6 transition group">
-                        <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                        <span class="text-sm font-medium">{{ __('messages.public.back_home') }}</span>
-                    </a>
-
-                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">{{ __('messages.public.legal_section') }}</h3>
-                    <nav class="space-y-2">
-                        <a href="{{ route('terms') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition {{ request()->routeIs('terms') ? 'bg-white/10 text-white border border-white/5 shadow-lg shadow-black/5' : 'text-slate-400 hover:bg-white/5 hover:text-white' }}">
-                            <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                            {{ __('messages.public.terms_title') }}
-                        </a>
-                        <a href="{{ route('privacy') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition {{ request()->routeIs('privacy') ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shadow-lg shadow-cyan-500/5' : 'text-slate-400 hover:bg-white/5 hover:text-white' }}">
-                            <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                            {{ __('messages.public.privacy_title') }}
-                        </a>
-                        <a href="{{ route('sla') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition {{ request()->routeIs('sla') ? 'bg-white/10 text-white border border-white/5 shadow-lg shadow-black/5' : 'text-slate-400 hover:bg-white/5 hover:text-white' }}">
-                            <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            SLA (Níveis de Serviço)
-                        </a>
-                    </nav>
-
-                    <div class="mt-8 p-4 rounded-2xl bg-gradient-to-br from-indigo-500/10 to-cyan-500/10 border border-white/10">
-                        <p class="text-xs text-slate-400 mb-2">Dúvidas sobre dados?</p>
-                        <a href="mailto:dpo@seudominio.com" class="flex items-center gap-2 text-sm font-bold text-cyan-400 hover:text-cyan-300 transition">
-                            <span>Fale com nosso DPO</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            {{-- CONTEÚDO --}}
-            <div class="lg:col-span-3">
-                {{-- Skeleton Conteúdo --}}
-                <div x-show="!loaded" class="animate-pulse space-y-8">
-                    <div class="h-10 w-3/4 bg-white/5 rounded-xl mb-8"></div>
-                    <div class="space-y-4">
-                        <div class="h-6 w-1/3 bg-white/5 rounded mb-4"></div>
-                        <div class="h-4 w-full bg-white/5 rounded"></div>
-                        <div class="h-4 w-full bg-white/5 rounded"></div>
-                        <div class="h-4 w-2/3 bg-white/5 rounded"></div>
-                    </div>
-                    <div class="space-y-4">
-                        <div class="h-6 w-1/3 bg-white/5 rounded mb-4"></div>
-                        <div class="h-4 w-full bg-white/5 rounded"></div>
-                        <div class="h-4 w-full bg-white/5 rounded"></div>
-                    </div>
-                </div>
-
-                <div x-show="loaded" style="display: none;" 
-                     x-transition:enter="transition ease-out duration-500"
-                     x-transition:enter-start="opacity-0 translate-y-4"
-                     x-transition:enter-end="opacity-100 translate-y-0">
-                    
-                    <div class="mb-8 border-b border-white/10 pb-8 print:border-black/10">
-                        <h1 class="text-4xl font-bold text-white mb-2 print:text-black">{{ __('messages.public.privacy_title') }}</h1>
-                        <p class="text-slate-400 print:text-gray-600">Última atualização: {{ date('d/m/Y') }}</p>
-                    </div>
-
-                    <div class="rounded-3xl border border-white/10 bg-slate-900/50 backdrop-blur-xl p-8 md:p-10 space-y-10 text-slate-300 leading-relaxed print:bg-transparent print:border-none print:p-0 print:text-black">
-                        
-                        <section>
-                            <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2 print:text-black">
-                                <span class="text-cyan-400 print:text-black">1.</span> Coleta de Dados
-                            </h3>
-                            <p class="print:text-gray-800">Solicitamos informações pessoais apenas quando realmente precisamos delas para lhe fornecer um serviço. A coleta é feita por meios justos e legais, com o seu conhecimento e consentimento. Os dados que coletamos incluem:</p>
-                            <ul class="list-disc pl-5 mt-3 space-y-1 text-slate-400 print:text-gray-800 marker:text-cyan-500">
-                                <li>Nome completo e E-mail para identificação;</li>
-                                <li>Dados de IP e navegador para segurança do sistema;</li>
-                                <li>Informações fornecidas na abertura de chamados.</li>
-                            </ul>
-                        </section>
-
-                        {{-- ... demais seções ... --}}
-                        <section>
-                            <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2 print:text-black">
-                                <span class="text-cyan-400 print:text-black">2.</span> Cookies e Rastreamento
-                            </h3>
-                            <p class="print:text-gray-800">Utilizamos cookies essenciais para manter a sua sessão segura e lembrar as suas preferências. Não utilizamos cookies de terceiros para fins publicitários sem o seu consentimento explícito.</p>
-                        </section>
-
-                        <section>
-                            <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2 print:text-black">
-                                <span class="text-cyan-400 print:text-black">3.</span> Seus Direitos (LGPD)
-                            </h3>
-                            <p class="mb-3 print:text-gray-800">Você tem total controle sobre os seus dados. De acordo com a Lei Geral de Proteção de Dados, você tem o direito de:</p>
-                            <div class="grid sm:grid-cols-2 gap-4 print:block print:space-y-4">
-                                <div class="p-4 rounded-xl bg-white/5 border border-white/5 print:border-gray-300 print:bg-gray-50">
-                                    <div class="font-bold text-white mb-1 print:text-black">Acesso e Correção</div>
-                                    <div class="text-xs text-slate-400 print:text-gray-600">Solicitar cópia ou corrigir dados incompletos.</div>
-                                </div>
-                                <div class="p-4 rounded-xl bg-white/5 border border-white/5 print:border-gray-300 print:bg-gray-50">
-                                    <div class="font-bold text-white mb-1 print:text-black">Exclusão</div>
-                                    <div class="text-xs text-slate-400 print:text-gray-600">Solicitar a remoção dos seus dados de nossos sistemas.</div>
-                                </div>
-                            </div>
-                        </section>
-
-                        <section>
-                            <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2 print:text-black">
-                                <span class="text-cyan-400 print:text-black">4.</span> Segurança
-                            </h3>
-                            <p class="print:text-gray-800">Armazenamos seus dados em servidores seguros com criptografia SSL e acesso restrito. Apenas colaboradores autorizados têm acesso às informações estritamente necessárias para o suporte.</p>
-                        </section>
-
-                    </div>
-                </div>
-            </div>
+            </main>
         </div>
     </div>
 </div>
