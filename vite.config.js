@@ -3,11 +3,11 @@ import laravel from 'laravel-vite-plugin';
 
 export default defineConfig({
     server: {
-        // O servidor precisa aceitar conexões de outros dispositivos da LAN.
-        host: '0.0.0.0',
+        host: '127.0.0.1',
         port: 5173,
         strictPort: true,
         hmr: {
+            host: '127.0.0.1',
             protocol: 'ws',
         },
     },

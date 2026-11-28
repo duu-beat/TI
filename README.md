@@ -208,8 +208,6 @@ Para desenvolvimento com Vite:
 npm run dev
 ```
 
-O Vite está configurado para aceitar conexões da rede local (`0.0.0.0`), permitindo testar o sistema pelo celular usando o IP do computador. Se a página abrir sem estilos, encerre o processo antigo do Vite, remova o arquivo `public/hot` se existir e reinicie `npm run dev`; alternativamente, execute `npm run build` e use apenas `php artisan serve --host=0.0.0.0 --port=8000`.
-
 O script completo de desenvolvimento do Composer também inicia servidor, fila, logs e Vite em conjunto:
 
 ```bash

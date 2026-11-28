@@ -70,7 +70,6 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - Removido o FormRequest duplicado e não utilizado em `app/Http/Requests/Client/StoreTicketRequest.php`.
 - Policies e middlewares existentes continuam preservados.
 - O locale não foi modificado nesta etapa.
-- O Vite foi configurado com host `0.0.0.0` e HMR sem `127.0.0.1` fixo, permitindo carregar CSS/JS ao acessar o sistema pelo celular na rede local.
 - `php artisan test --filter=HomeControllerTest`: 6 testes aprovados e 32 asserções.
 - `php artisan test --filter=PublicServicesPageTest`: 3 testes aprovados e 21 asserções.
 - `php artisan test --filter=PublicFaqPageTest`: 3 testes aprovados e 20 asserções.
