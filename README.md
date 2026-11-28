@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** 146 testes aprovados, 7 ignorados por funcionalidades opcionais e 601 asserções; Home, Serviços e FAQ públicas modernizadas, views compiladas e build Vite aprovado.
+> **Última validação:** 149 testes aprovados, 7 ignorados por funcionalidades opcionais e 624 asserções; Home, Serviços, FAQ e Portfólio públicos modernizados, views compiladas e build Vite aprovado.
 
 ## Sumário
 
@@ -42,6 +42,7 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - Home pública modernizada com hero responsivo, prévia visual da operação, CTAs, indicadores de contexto e seções de serviços, fluxo e governança.
 - Página pública de Serviços modernizada com catálogo visual, ícones SVG, planos responsivos, CTAs por perfil e acessibilidade preservada.
 - FAQ pública modernizada com acordeão acessível, navegação por teclado, orientação lateral e CTAs contextuais por perfil.
+- Portfólio público modernizado com indicadores de impacto, seis cases, resultados destacados, ícones SVG e CTAs por perfil.
 - Perfil, senha, sessões e autenticação em dois fatores quando aplicável.
 
 ### Atendimento administrativo
@@ -238,14 +239,14 @@ git diff --check
 
 A última suíte validada apresentou:
 
-- **146 testes aprovados**.
-- **601 asserções**.
+- **149 testes aprovados**.
+- **624 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.
-- Views Blade compiladas; a Home, Serviços e FAQ foram validadas com `php artisan view:cache`.
+- Views Blade compiladas; a Home, Serviços, FAQ e Portfólio foram validadas com `php artisan view:cache`.
 - Rotas compiladas.
-- Build Vite concluído após as modernizações visuais da Home, Serviços e FAQ.
+- Build Vite concluído após as modernizações visuais da Home, Serviços, FAQ e Portfólio.
 - PHP lint executado nos arquivos alterados.
 - `git diff --check` aprovado.
 

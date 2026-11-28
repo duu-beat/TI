@@ -1,205 +1,35 @@
 @extends('layouts.site')
 
-{{-- SEO do Portfólio --}}
 @section('title', __('messages.seo.portfolio_title'))
 @section('meta_description', __('messages.seo.portfolio_description'))
 
 @section('content')
-{{-- ✅ WRAPPER ALPINE ADICIONADO --}}
-<div class="relative py-24 min-h-screen" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 400)">
-    
-    {{-- Background Glow --}}
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full z-0 pointer-events-none overflow-hidden">
-        <div class="absolute top-[10%] left-[20%] w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[120px]"></div>
-        <div class="absolute bottom-[10%] right-[10%] w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[120px]"></div>
-    </div>
+<div class="relative isolate min-h-screen overflow-hidden" x-data="{ loaded: false }" x-init="requestAnimationFrame(() => loaded = true)">
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true"><div class="absolute -left-40 top-0 h-[34rem] w-[34rem] rounded-full bg-fuchsia-500/10 blur-3xl"></div><div class="absolute -right-40 top-48 h-[30rem] w-[30rem] rounded-full bg-indigo-600/10 blur-3xl"></div><div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fuchsia-400/30 to-transparent"></div></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-6">
-        
-        {{-- 💀 SKELETON LOADER --}}
-        <div x-show="!loaded" class="animate-pulse space-y-20">
-            <div class="text-center space-y-4">
-                <div class="h-8 w-32 bg-purple-500/20 rounded-full mx-auto"></div>
-                <div class="h-12 w-1/2 bg-white/5 rounded-2xl mx-auto"></div>
-                <div class="h-6 w-1/3 bg-white/5 rounded-full mx-auto"></div>
-            </div>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                @for($i=0; $i<6; $i++)
-                <div class="h-80 rounded-3xl border border-white/5 bg-slate-900/50"></div>
-                @endfor
-            </div>
-        </div>
+    <div x-show="!loaded" x-cloak class="mx-auto max-w-7xl px-6 py-20 lg:px-8" aria-label="Carregando portfólio" role="status"><div class="animate-pulse space-y-12"><div class="mx-auto max-w-3xl space-y-4 text-center"><div class="mx-auto h-4 w-32 rounded-full bg-white/5"></div><div class="mx-auto h-14 max-w-xl rounded-2xl bg-white/5"></div><div class="mx-auto h-5 max-w-2xl rounded-full bg-white/5"></div></div><div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">@for($i = 0; $i < 6; $i++)<div class="h-72 rounded-3xl border border-white/5 bg-slate-900/50"></div>@endfor</div></div></div>
 
-        {{-- ✅ CONTEÚDO REAL --}}
-        <div x-show="loaded" style="display: none;"
-             x-transition:enter="transition ease-out duration-500"
-             x-transition:enter-start="opacity-0 translate-y-4"
-             x-transition:enter-end="opacity-100 translate-y-0">
-            
-            {{-- HERO SECTION --}}
-            <div class="text-center mb-20">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-bold uppercase tracking-widest mb-6 hover:bg-purple-500/20 transition cursor-default">
-                    💼 {{ __('messages.public.portfolio_badge') }}
-                </div>
-                <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight mb-6">
-                    {{ __('messages.public.portfolio_title') }}<br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">{{ __('messages.public.portfolio_title_highlight') }}</span>
-                </h1>
-                <p class="text-lg text-slate-400 max-w-2xl mx-auto">
-                    {{ __('messages.public.portfolio_description') }}
-                </p>
-            </div>
+    <div x-show="loaded" x-cloak x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0">
+        <section class="mx-auto max-w-7xl px-6 pb-16 pt-16 sm:pb-20 sm:pt-24 lg:px-8" aria-labelledby="portfolio-page-title">
+            <div class="grid items-end gap-10 lg:grid-cols-[1fr_0.72fr]"><div class="max-w-3xl"><p class="inline-flex items-center gap-2 rounded-full border border-fuchsia-400/20 bg-fuchsia-500/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-fuchsia-200"><span class="h-1.5 w-1.5 rounded-full bg-fuchsia-300 shadow-[0_0_10px_rgba(232,121,249,0.9)]"></span>{{ __('messages.public.portfolio_badge') }}</p><h1 id="portfolio-page-title" class="mt-7 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">{{ __('messages.public.portfolio_title') }} <span class="block bg-gradient-to-r from-fuchsia-300 via-pink-300 to-indigo-300 bg-clip-text text-transparent">{{ __('messages.public.portfolio_title_highlight') }}</span></h1><p class="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">{{ __('messages.public.portfolio_description') }}</p></div><div class="rounded-3xl border border-white/10 bg-slate-900/60 p-5 shadow-xl shadow-slate-950/20 backdrop-blur-sm"><div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">Impacto operacional</span><span class="rounded-full bg-fuchsia-400/10 px-2.5 py-1 text-[10px] font-bold text-fuchsia-200">Cases reais</span></div><div class="mt-5 grid grid-cols-3 gap-3"><div><p class="text-2xl font-black text-white">06</p><p class="mt-1 text-[10px] leading-4 text-slate-500">projetos em destaque</p></div><div><p class="text-2xl font-black text-white">3x</p><p class="mt-1 text-[10px] leading-4 text-slate-500">mais velocidade</p></div><div><p class="text-2xl font-black text-white">24h</p><p class="mt-1 text-[10px] leading-4 text-slate-500">foco em continuidade</p></div></div><div class="mt-5 h-1.5 overflow-hidden rounded-full bg-white/5"><div class="h-full w-[88%] rounded-full bg-gradient-to-r from-fuchsia-400 to-indigo-400"></div></div></div></div>
+        </section>
 
-            {{-- GRID DE CASOS --}}
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
-                @php
-                    $cases = [
-                        [
-                            'tag' => 'Otimização', 
-                            'icon' => '🚀',
-                            'title' => 'PC Gamer Renascido', 
-                            'desc' => 'Cliente sofria com telas azuis e lentidão em jogos pesados. Diagnóstico revelou superaquecimento e drivers conflitantes.',
-                            'result' => 'FPS dobrou e temperatura caiu 20°C.',
-                            'style' => [
-                                'bg' => 'bg-cyan-500/10',
-                                'border' => 'border-cyan-500/20',
-                                'text' => 'text-cyan-400',
-                                'hover_text' => 'group-hover:text-cyan-400',
-                                'gradient' => 'from-cyan-500',
-                            ]
-                        ],
-                        [
-                            'tag' => 'Infraestrutura', 
-                            'icon' => '🏢',
-                            'title' => 'Escritório Conectado', 
-                            'desc' => 'Empresa de advocacia com Wi-Fi instável. Implementação de rede Mesh corporativa e servidor de arquivos seguro.',
-                            'result' => 'Conexão 100% estável e backup automático.',
-                            'style' => [
-                                'bg' => 'bg-indigo-500/10',
-                                'border' => 'border-indigo-500/20',
-                                'text' => 'text-indigo-400',
-                                'hover_text' => 'group-hover:text-indigo-400',
-                                'gradient' => 'from-indigo-500',
-                            ]
-                        ],
-                        [
-                            'tag' => 'Segurança', 
-                            'icon' => '🛡️',
-                            'title' => 'Remoção de Ransomware', 
-                            'desc' => 'Pequeno negócio atacado por vírus que encriptou dados. Isolamento da rede e recuperação via "Shadow Copy".',
-                            'result' => 'Dados recuperados sem pagar resgate.',
-                            'style' => [
-                                'bg' => 'bg-red-500/10',
-                                'border' => 'border-red-500/20',
-                                'text' => 'text-red-400',
-                                'hover_text' => 'group-hover:text-red-400',
-                                'gradient' => 'from-red-500',
-                            ]
-                        ],
-                        [
-                            'tag' => 'Montagem', 
-                            'icon' => '🔧',
-                            'title' => 'Setup de Edição 4K', 
-                            'desc' => 'Consultoria e montagem de workstation para editor de vídeo. Foco em velocidade de renderização e armazenamento.',
-                            'result' => 'Renderização 3x mais rápida.',
-                            'style' => [
-                                'bg' => 'bg-emerald-500/10',
-                                'border' => 'border-emerald-500/20',
-                                'text' => 'text-emerald-400',
-                                'hover_text' => 'group-hover:text-emerald-400',
-                                'gradient' => 'from-emerald-500',
-                            ]
-                        ],
-                        [
-                            'tag' => 'Web', 
-                            'icon' => '🌐',
-                            'title' => 'Site Institucional', 
-                            'desc' => 'Clínica médica sem presença digital. Criação de site moderno, rápido e otimizado para agendamentos.',
-                            'result' => '+40% em agendamentos no 1º mês.',
-                            'style' => [
-                                'bg' => 'bg-pink-500/10',
-                                'border' => 'border-pink-500/20',
-                                'text' => 'text-pink-400',
-                                'hover_text' => 'group-hover:text-pink-400',
-                                'gradient' => 'from-pink-500',
-                            ]
-                        ],
-                        [
-                            'tag' => 'Manutenção', 
-                            'icon' => '🧹',
-                            'title' => 'Limpeza Preventiva', 
-                            'desc' => 'Parque de 20 máquinas de um Call Center. Limpeza física, troca de pasta térmica e organização de cabos.',
-                            'result' => 'Redução drástica de ruído e falhas.',
-                            'style' => [
-                                'bg' => 'bg-orange-500/10',
-                                'border' => 'border-orange-500/20',
-                                'text' => 'text-orange-400',
-                                'hover_text' => 'group-hover:text-orange-400',
-                                'gradient' => 'from-orange-500',
-                            ]
-                        ],
-                    ];
-                @endphp
+        @php
+            $cases = [
+                ['tag' => 'Otimização', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m13 3-8 10h6l-1 8 8-10h-6l1-8Z" />', 'title' => 'PC Gamer Renascido', 'desc' => 'Cliente sofria com telas azuis e lentidão em jogos pesados. Diagnóstico revelou superaquecimento e drivers conflitantes.', 'result' => 'FPS dobrou e temperatura caiu 20°C.', 'style' => ['bg' => 'bg-cyan-500/10', 'border' => 'border-cyan-500/20', 'text' => 'text-cyan-300', 'hover_text' => 'group-hover:text-cyan-300', 'gradient' => 'from-cyan-400']],
+                ['tag' => 'Infraestrutura', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 20h16M6 20V8l6-4 6 4v12M9 20v-5h6v5M9 10h.01M12 10h.01M15 10h.01" />', 'title' => 'Escritório Conectado', 'desc' => 'Empresa de advocacia com Wi-Fi instável. Implementação de rede Mesh corporativa e servidor de arquivos seguro.', 'result' => 'Conexão 100% estável e backup automático.', 'style' => ['bg' => 'bg-indigo-500/10', 'border' => 'border-indigo-500/20', 'text' => 'text-indigo-300', 'hover_text' => 'group-hover:text-indigo-300', 'gradient' => 'from-indigo-400']],
+                ['tag' => 'Segurança', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3 5 6v5c0 4.5 2.8 8.3 7 10 4.2-1.7 7-5.5 7-10V6l-7-3Zm-2 9 1.5 1.5L15 10" />', 'title' => 'Remoção de Ransomware', 'desc' => 'Pequeno negócio atacado por vírus que encriptou dados. Isolamento da rede e recuperação via "Shadow Copy".', 'result' => 'Dados recuperados sem pagar resgate.', 'style' => ['bg' => 'bg-red-500/10', 'border' => 'border-red-500/20', 'text' => 'text-red-300', 'hover_text' => 'group-hover:text-red-300', 'gradient' => 'from-red-400']],
+                ['tag' => 'Montagem', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m14.7 6.3 3-3 3 3-3 3m-3-3 3 3M4 20l6.5-6.5m0 0 3 3M10.5 13.5l-2-2 3.5-3.5 2 2-3.5 3.5Z" />', 'title' => 'Setup de Edição 4K', 'desc' => 'Consultoria e montagem de workstation para editor de vídeo. Foco em velocidade de renderização e armazenamento.', 'result' => 'Renderização 3x mais rápida.', 'style' => ['bg' => 'bg-emerald-500/10', 'border' => 'border-emerald-500/20', 'text' => 'text-emerald-300', 'hover_text' => 'group-hover:text-emerald-300', 'gradient' => 'from-emerald-400']],
+                ['tag' => 'Web', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 12.5v-7ZM8 19h8m-4-4v4" />', 'title' => 'Site Institucional', 'desc' => 'Clínica médica sem presença digital. Criação de site moderno, rápido e otimizado para agendamentos.', 'result' => '+40% em agendamentos no 1º mês.', 'style' => ['bg' => 'bg-pink-500/10', 'border' => 'border-pink-500/20', 'text' => 'text-pink-300', 'hover_text' => 'group-hover:text-pink-300', 'gradient' => 'from-pink-400']],
+                ['tag' => 'Manutenção', 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m14.7 6.3 3-3 3 3-3 3M4 20l6.5-6.5m0 0 3 3M10.5 13.5l-2-2 3.5-3.5 2 2-3.5 3.5Z" />', 'title' => 'Limpeza Preventiva', 'desc' => 'Parque de 20 máquinas de um Call Center. Limpeza física, troca de pasta térmica e organização de cabos.', 'result' => 'Redução drástica de ruído e falhas.', 'style' => ['bg' => 'bg-orange-500/10', 'border' => 'border-orange-500/20', 'text' => 'text-orange-300', 'hover_text' => 'group-hover:text-orange-300', 'gradient' => 'from-orange-400']],
+            ];
+        @endphp
 
-                @foreach($cases as $c)
-                    <div class="group relative p-8 rounded-3xl border border-white/10 bg-slate-900/50 hover:bg-slate-800/80 transition duration-300 flex flex-col h-full overflow-hidden">
-                        {{-- Decorative Line --}}
-                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r {{ $c['style']['gradient'] }} to-transparent opacity-0 group-hover:opacity-100 transition"></div>
+        <section class="mx-auto max-w-7xl px-6 pb-20 lg:px-8" aria-labelledby="portfolio-cases-title"><div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p class="text-[11px] font-bold uppercase tracking-[0.2em] text-fuchsia-300">Antes e depois</p><h2 id="portfolio-cases-title" class="mt-2 text-2xl font-black text-white sm:text-3xl">Problemas complexos, resultados objetivos</h2></div><p class="max-w-sm text-sm leading-6 text-slate-500 sm:text-right">Cada projeto começa com diagnóstico e termina com mais estabilidade para o negócio.</p></div><div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">@foreach($cases as $case)<article class="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-slate-900/55 p-6 transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-slate-900/80 hover:shadow-2xl hover:shadow-slate-950/30 sm:p-7"><div class="absolute left-0 top-0 h-1 w-full bg-gradient-to-r {{ $case['style']['gradient'] }} to-transparent opacity-0 transition group-hover:opacity-100" aria-hidden="true"></div><div class="flex items-start justify-between gap-4"><span class="flex h-12 w-12 items-center justify-center rounded-2xl border {{ $case['style']['border'] }} {{ $case['style']['bg'] }} {{ $case['style']['text'] }} transition group-hover:scale-105"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">{!! $case['icon'] !!}</svg></span><span class="rounded-lg border {{ $case['style']['border'] }} {{ $case['style']['bg'] }} px-3 py-1 text-[10px] font-bold uppercase tracking-wider {{ $case['style']['text'] }}">{{ $case['tag'] }}</span></div><h3 class="mt-6 text-xl font-bold text-white transition {{ $case['style']['hover_text'] }}">{{ $case['title'] }}</h3><p class="mt-3 flex-grow text-sm leading-7 text-slate-400">{{ $case['desc'] }}</p><div class="mt-7 flex items-start gap-3 rounded-2xl border border-white/5 bg-white/[0.04] p-4"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-xs font-black text-emerald-300">✓</span><div><p class="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-600">Resultado</p><p class="mt-1 text-xs font-bold leading-5 text-white">{{ $case['result'] }}</p></div></div></article>@endforeach</div></section>
 
-                        {{-- Header do Card --}}
-                        <div class="flex justify-between items-start mb-6">
-                            <div class="w-12 h-12 rounded-2xl {{ $c['style']['bg'] }} flex items-center justify-center text-2xl {{ $c['style']['border'] }} border group-hover:scale-110 transition">
-                                {{ $c['icon'] }}
-                            </div>
-                            <span class="px-3 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider {{ $c['style']['bg'] }} {{ $c['style']['text'] }} border {{ $c['style']['border'] }}">
-                                {{ $c['tag'] }}
-                            </span>
-                        </div>
-
-                        {{-- Conteúdo --}}
-                        <h3 class="text-xl font-bold text-white mb-3 {{ $c['style']['hover_text'] }} transition">{{ $c['title'] }}</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-grow">
-                            {{ $c['desc'] }}
-                        </p>
-
-                        {{-- Footer do Card (Resultado) --}}
-                        <div class="mt-auto p-4 rounded-xl bg-white/5 border border-white/5 flex items-center gap-3">
-                            <div class="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 text-xs shrink-0">
-                                ✔
-                            </div>
-                            <div class="text-xs font-semibold text-white">
-                                {{ $c['result'] }}
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-
-            {{-- CTA FINAL COM LÓGICA INTELIGENTE --}}
-            @unless(auth()->check() && auth()->user()->isAdmin())
-                <div class="text-center">
-                    
-                    @auth
-                        <h2 class="text-2xl font-bold text-white mb-3">{{ __('messages.public.portfolio_expand_title') }}</h2>
-                        <p class="text-slate-400 mb-8 max-w-xl mx-auto">
-                            {{ __('messages.public.portfolio_expand_text') }}
-                        </p>
-                        
-                        <a href="{{ route('client.tickets.create') }}" class="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-bold hover:scale-105 transition shadow-[0_0_20px_-5px_rgba(168,85,247,0.5)]">
-                            {{ __('messages.public.start_project') }}
-                        </a>
-                    @else
-                        <h2 class="text-2xl font-bold text-white mb-6">{{ __('messages.public.portfolio_question') }}</h2>
-                        <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-white text-slate-900 font-bold hover:bg-slate-200 transition shadow-[0_0_20px_-5px_rgba(255,255,255,0.3)]">
-                            {{ __('messages.public.request_quote') }}
-                        </a>
-                    @endauth
-
-                </div>
-            @endunless
-
-        </div>
+        @unless(auth()->check() && auth()->user()->isAdmin())
+            <section class="border-y border-white/5 bg-gradient-to-r from-fuchsia-500/[0.07] via-slate-900/65 to-indigo-500/[0.07] py-20 sm:py-24" aria-labelledby="portfolio-cta-title"><div class="mx-auto max-w-4xl px-6 text-center lg:px-8"><div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-fuchsia-400/20 bg-fuchsia-500/10 text-fuchsia-200"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v18m9-9H3m15.36-6.36-12.72 12.72m0-12.72 12.72 12.72" /></svg></div>@auth<h2 id="portfolio-cta-title" class="mt-5 text-2xl font-black text-white sm:text-3xl">{{ __('messages.public.portfolio_expand_title') }}</h2><p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-400">{{ __('messages.public.portfolio_expand_text') }}</p><a href="{{ route('client.tickets.create') }}" class="mt-8 inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-indigo-500 px-7 py-4 text-sm font-black text-white transition hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-fuchsia-200 focus:ring-offset-2 focus:ring-offset-slate-950">{{ __('messages.public.start_project') }} <span aria-hidden="true">→</span></a>@else<h2 id="portfolio-cta-title" class="mt-5 text-2xl font-black text-white sm:text-3xl">{{ __('messages.public.portfolio_question') }}</h2><a href="{{ route('contact') }}" class="mt-8 inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-7 py-4 text-sm font-black text-slate-950 transition hover:bg-fuchsia-100 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-slate-950">{{ __('messages.public.request_quote') }} <span aria-hidden="true">→</span></a>@endauth</div></section>
+        @endunless
     </div>
 </div>
 @endsection
