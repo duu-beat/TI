@@ -18,6 +18,10 @@ class LayoutAccessibilityTest extends TestCase
         $response->assertOk();
         $response->assertSee('aria-controls="mobile-main-menu"', false);
         $response->assertSee('aria-label="Alternar menu principal"', false);
+        $response->assertSee('focus-visible:ring-2 focus-visible:ring-cyan-300', false);
+        $response->assertSee('<nav id="mobile-main-menu"', false);
+        $response->assertSee('aria-label="Navegação principal"', false);
+        $response->assertSee('aria-hidden="true"', false);
         $response->assertSee('x-ref="mobileFirstLink"', false);
         $response->assertSee('@click="toggleMobileMenu($event.currentTarget)"', false);
         $response->assertSee('rel="noopener noreferrer"', false);

@@ -11,12 +11,12 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 ## Validações do último avanço
 
 - 155 testes aprovados.
-- 695 asserções executadas.
+- 699 asserções executadas.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação.
 - Views Blade compiladas com sucesso.
 - Rotas compiladas com sucesso.
-- Build Vite concluído após as modernizações visuais das páginas públicas, da Política de Privacidade, dos Termos de Uso e do SLA.
+- Build Vite concluído após as modernizações visuais das páginas públicas, das páginas jurídicas e da auditoria de acessibilidade do layout compartilhado.
 - PHP 8.3, Composer, extensões Laravel e GD instalados no ambiente de validação.
 - `composer install`, migrations SQLite de teste e `npm install` concluídos.
 - O teste da Home foi ajustado para a URL `livewire/livewire.min.js` emitida pela versão atual do Livewire.
@@ -42,6 +42,7 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - Foi criado `PublicTermsPageTest` para validar as cinco cláusulas, a rota de contato, a navegação acessível e a data de atualização dos Termos.
 - O SLA foi reorganizado com cards responsivos de prioridade, prazos preservados, detalhes de horário comercial e plantão, sem emojis e com suporte para impressão.
 - Foi criado `PublicSlaPageTest` para validar prioridades, prazos, detalhes operacionais, rota de contato e ausência de emojis legados.
+- O layout público passou a usar foco visível no botão do menu mobile, landmark `<nav>` para o menu responsivo e `aria-hidden` no ícone decorativo; o teste `LayoutAccessibilityTest` foi ampliado.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -77,7 +78,7 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - `php artisan test --filter=PublicPrivacyPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicTermsPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicSlaPageTest`: 1 teste aprovado e 19 asserções.
-- `php artisan test`: 155 testes aprovados, 7 ignorados e 695 asserções.
+- `php artisan test`: 155 testes aprovados, 7 ignorados e 699 asserções.
 - `git diff --check` aprovado após a alteração da Home.
 - O Kanban carrega somente a mensagem mais recente e seus anexos por chamado, evitando carregar todo o histórico em memória.
 - Relatórios administrativos não carregam mais a relação de tags, que não é utilizada nas telas nem nas exportações.

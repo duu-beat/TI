@@ -232,12 +232,12 @@
                             :aria-expanded="mobileMenuOpen.toString()"
                             aria-controls="mobile-main-menu"
                             aria-label="{{ __('messages.public.toggle_menu') }}"
-                            class="md:hidden text-slate-300 hover:text-white focus:outline-none z-50">
+                            class="z-50 text-slate-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 md:hidden">
                         {{-- 
                             Botão aparece só no mobile (md:hidden)
                             @click Alpine alterna mobileMenuOpen
                         --}}
-                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             {{-- Ícone do menu --}}
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x-show="!mobileMenuOpen" d="M4 6h16M4 12h16M4 18h16" />
                             {{-- Mostra "hamburger" quando menu está fechado --}}
@@ -249,9 +249,10 @@
             </div>
 
             {{-- MOBILE MENU DROPDOWN --}}
-            <div id="mobile-main-menu"
+            <nav id="mobile-main-menu"
                  x-show="mobileMenuOpen"
                  x-cloak
+                 aria-label="{{ __('messages.public.main_navigation') }}"
                  @click.outside="closeMobileMenu()"
                  x-transition:enter="transition ease-out duration-200"
                  x-transition:enter-start="opacity-0 -translate-y-2"
@@ -300,7 +301,7 @@
                     <a @click="closeMobileMenu()" href="{{ route('register') }}" class="w-full text-center rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-400 px-4 py-3 font-bold text-slate-950">{{ __('auth.ui.register') }}</a>
                     {{-- Botão Cadastro --}}
                 @endauth
-            </div>
+            </nav>
         </header>
 
         <main id="main-content" tabindex="-1" class="flex-1">
