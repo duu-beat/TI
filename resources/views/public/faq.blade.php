@@ -4,150 +4,47 @@
 @section('meta_description', __('messages.seo.faq_description'))
 
 @section('content')
-{{-- ✅ WRAPPER ALPINE ADICIONADO --}}
-<div class="relative py-24 min-h-screen" 
-     x-data="{
-         loaded: false,
-         active: null,
-         faqTriggers: [],
-         toggleItem(index) {
-             this.active = this.active === index ? null : index;
-         },
-         registerFaqTriggers() {
-             this.faqTriggers = Array.from(this.$root.querySelectorAll('[data-faq-trigger]'));
-         },
-         focusNext(index) {
-             if (!this.faqTriggers.length) return;
-             this.faqTriggers[(index + 1) % this.faqTriggers.length].focus();
-         },
-         focusPrevious(index) {
-             if (!this.faqTriggers.length) return;
-             this.faqTriggers[(index - 1 + this.faqTriggers.length) % this.faqTriggers.length].focus();
-         },
-         focusFirst() {
-             this.faqTriggers[0]?.focus();
-         },
-         focusLast() {
-             this.faqTriggers.at(-1)?.focus();
-         }
-     }"
-     x-init="setTimeout(() => loaded = true, 400); $nextTick(() => registerFaqTriggers())"
-     @keydown.escape.window="active = null">
-    
-    {{-- Background Glow --}}
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full z-0 pointer-events-none overflow-hidden">
-        <div class="absolute top-[10%] right-[20%] w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[120px]"></div>
-        <div class="absolute bottom-[20%] left-[10%] w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px]"></div>
-    </div>
+<div class="relative isolate min-h-screen overflow-hidden" x-data="{
+    loaded: false,
+    active: null,
+    faqTriggers: [],
+    toggleItem(index) { this.active = this.active === index ? null : index; },
+    registerFaqTriggers() { this.faqTriggers = Array.from(this.$root.querySelectorAll('[data-faq-trigger]')); },
+    focusNext(index) { if (!this.faqTriggers.length) return; this.faqTriggers[(index + 1) % this.faqTriggers.length].focus(); },
+    focusPrevious(index) { if (!this.faqTriggers.length) return; this.faqTriggers[(index - 1 + this.faqTriggers.length) % this.faqTriggers.length].focus(); },
+    focusFirst() { this.faqTriggers[0]?.focus(); },
+    focusLast() { this.faqTriggers.at(-1)?.focus(); }
+}" x-init="requestAnimationFrame(() => loaded = true); $nextTick(() => registerFaqTriggers())" @keydown.escape.window="active = null">
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true"><div class="absolute -left-40 top-0 h-[32rem] w-[32rem] rounded-full bg-cyan-500/10 blur-3xl"></div><div class="absolute -right-40 top-48 h-[30rem] w-[30rem] rounded-full bg-indigo-600/10 blur-3xl"></div><div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent"></div></div>
 
-    <div class="relative z-10 max-w-4xl mx-auto px-6">
-        
-        {{-- Header com Skeleton --}}
-        <div x-show="!loaded" class="text-center mb-16 animate-pulse">
-             <div class="h-8 w-32 bg-cyan-500/20 rounded-full mx-auto mb-6"></div>
-             <div class="h-16 w-3/4 bg-white/5 rounded-2xl mx-auto mb-6"></div>
-             <div class="h-4 w-1/2 bg-white/5 rounded mx-auto"></div>
-        </div>
+    <div x-show="!loaded" x-cloak class="mx-auto max-w-7xl px-6 py-20 lg:px-8" aria-label="Carregando perguntas" role="status"><div class="animate-pulse space-y-12"><div class="mx-auto max-w-3xl space-y-4 text-center"><div class="mx-auto h-4 w-32 rounded-full bg-white/5"></div><div class="mx-auto h-14 max-w-xl rounded-2xl bg-white/5"></div><div class="mx-auto h-5 max-w-2xl rounded-full bg-white/5"></div></div><div class="mx-auto max-w-4xl space-y-4">@for($i = 0; $i < 5; $i++)<div class="h-20 rounded-2xl border border-white/5 bg-slate-900/50"></div>@endfor</div></div></div>
 
-        <div x-show="loaded" style="display: none;" class="text-center mb-16"
-             x-transition:enter="transition ease-out duration-500"
-             x-transition:enter-start="opacity-0 translate-y-4"
-             x-transition:enter-end="opacity-100 translate-y-0">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold uppercase tracking-widest mb-6 hover:bg-cyan-500/20 transition cursor-default">
-                ❓ {{ __('messages.public.faq_badge') }}
+    <div x-show="loaded" x-cloak x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0">
+        <section class="mx-auto max-w-7xl px-6 pb-14 pt-16 sm:pb-20 sm:pt-24 lg:px-8" aria-labelledby="faq-page-title">
+            <div class="grid items-end gap-10 lg:grid-cols-[1fr_0.72fr]">
+                <div class="max-w-3xl"><p class="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-500/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-200"><span class="flex h-4 w-4 items-center justify-center rounded-full border border-cyan-300/60 text-[10px] font-black">?</span>{{ __('messages.public.faq_badge') }}</p><h1 id="faq-page-title" class="mt-7 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">{{ __('messages.public.faq_title') }} <span class="block bg-gradient-to-r from-cyan-300 to-indigo-300 bg-clip-text text-transparent">{{ __('messages.public.faq_title_highlight') }}</span></h1><p class="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">{{ __('messages.public.faq_description') }}</p></div>
+                <div class="rounded-3xl border border-white/10 bg-slate-900/60 p-5 shadow-xl shadow-slate-950/20 backdrop-blur-sm"><div class="flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-500/10 text-emerald-200"><svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12.75 11.25 15 15 10.5m5.25 1.5a8.25 8.25 0 1 1-16.5 0 8.25 8.25 0 0 1 16.5 0Z" /></svg></span><div><p class="text-sm font-bold text-white">Respostas diretas</p><p class="mt-1 text-xs text-slate-500">Acesse, leia e encontre o próximo passo.</p></div></div><div class="mt-5 flex items-center gap-3"><div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/5"><div class="h-full w-4/5 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400"></div></div><span class="text-xs font-bold text-emerald-300">24h</span></div></div>
             </div>
-            <h1 class="text-4xl md:text-6xl font-black text-white tracking-tight mb-6">
-                {{ __('messages.public.faq_title') }} <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">{{ __('messages.public.faq_title_highlight') }}</span>
-            </h1>
-            <p class="text-lg text-slate-400 max-w-2xl mx-auto">
-                {{ __('messages.public.faq_description') }}
-            </p>
-        </div>
+        </section>
 
-        {{-- Lista FAQ com Skeleton --}}
-        <div x-show="!loaded" class="space-y-4 animate-pulse">
-            @for($i=0; $i<5; $i++)
-            <div class="h-20 rounded-2xl border border-white/5 bg-slate-900/50"></div>
-            @endfor
-        </div>
-
-        <div x-show="loaded" style="display: none;" class="space-y-4"
-             x-transition:enter="transition ease-out duration-500"
-             x-transition:enter-start="opacity-0 translate-y-4"
-             x-transition:enter-end="opacity-100 translate-y-0">
-            @forelse($faqs as $index => $faq)
-                <div class="rounded-2xl border border-white/10 bg-slate-900/50 hover:bg-slate-900/80 transition overflow-hidden">
-                    <button type="button"
-                            data-faq-trigger
-                            @click="toggleItem({{ $index }})"
-                            @keydown.down.prevent="focusNext({{ $loop->index }})"
-                            @keydown.up.prevent="focusPrevious({{ $loop->index }})"
-                            @keydown.home.prevent="focusFirst()"
-                            @keydown.end.prevent="focusLast()"
-                            :aria-expanded="(active === {{ $index }}).toString()"
-                            aria-controls="faq-answer-{{ $faq->id }}"
-                            class="w-full flex items-center justify-between p-6 text-left focus:outline-none group">
-                        <span class="text-lg font-bold text-white group-hover:text-cyan-400 transition pr-8">
-                            {{ $faq->question }}
-                        </span>
-                        <span class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 transition-transform duration-300"
-                              :class="active === {{ $index }} ? 'rotate-180 bg-cyan-500/20 text-cyan-400' : ''">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </span>
-                    </button>
-                    <div id="faq-answer-{{ $faq->id }}"
-                         x-show="active === {{ $index }}"
-                         x-collapse
-                         x-cloak
-                         class="border-t border-white/5 bg-white/[0.02]">
-                        <div class="p-6 pt-2 text-slate-400 leading-relaxed">
-                            {{ $faq->answer }}
-                        </div>
-                    </div>
+        <section class="mx-auto max-w-7xl px-6 pb-20 lg:px-8" aria-labelledby="faq-list-title">
+            <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-start"><aside class="lg:sticky lg:top-28"><p class="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-300">Base de conhecimento</p><h2 id="faq-list-title" class="mt-3 text-2xl font-black text-white sm:text-3xl">Encontre orientação para seguir em frente</h2><p class="mt-4 text-sm leading-7 text-slate-400">Comece pelas dúvidas mais comuns. Se a sua situação for específica, nossa equipe pode analisar o contexto e indicar o melhor caminho.</p><div class="mt-7 space-y-3"><div class="flex gap-3 rounded-2xl border border-white/10 bg-slate-900/50 p-4"><span class="mt-0.5 text-cyan-300">01</span><p class="text-sm leading-6 text-slate-400">Abra uma pergunta para revelar a resposta.</p></div><div class="flex gap-3 rounded-2xl border border-white/10 bg-slate-900/50 p-4"><span class="mt-0.5 text-cyan-300">02</span><p class="text-sm leading-6 text-slate-400">Use as setas do teclado para navegar entre os itens.</p></div></div></aside>
+                <div class="space-y-4">
+                    @forelse($faqs as $index => $faq)
+                        <article class="overflow-hidden rounded-2xl border border-white/10 bg-slate-900/55 transition duration-300 hover:border-white/20 hover:bg-slate-900/80">
+                            <button type="button" data-faq-trigger @click="toggleItem({{ $index }})" @keydown.down.prevent="focusNext({{ $loop->index }})" @keydown.up.prevent="focusPrevious({{ $loop->index }})" @keydown.home.prevent="focusFirst()" @keydown.end.prevent="focusLast()" :aria-expanded="(active === {{ $index }}).toString()" aria-controls="faq-answer-{{ $faq->id }}" class="group flex min-h-[5rem] w-full items-center justify-between gap-5 px-5 py-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-300 sm:px-6"><span class="flex items-start gap-4"><span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-[10px] font-black text-slate-500 transition group-hover:bg-cyan-500/10 group-hover:text-cyan-300" :class="active === {{ $index }} ? 'bg-cyan-500/10 text-cyan-300' : ''">{{ str_pad((string) ($loop->index + 1), 2, '0', STR_PAD_LEFT) }}</span><span class="text-base font-bold leading-7 text-white transition group-hover:text-cyan-200 sm:text-lg">{{ $faq->question }}</span></span><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-slate-400 transition duration-300" :class="active === {{ $index }} ? 'rotate-180 border-cyan-400/20 bg-cyan-500/10 text-cyan-300' : ''"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7" /></svg></span></button>
+                            <div id="faq-answer-{{ $faq->id }}" x-show="active === {{ $index }}" x-collapse x-cloak class="border-t border-white/5 bg-white/[0.02]"><div class="flex gap-4 px-5 pb-6 pt-5 sm:px-6"><span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.7)]"></span><p class="text-sm leading-7 text-slate-400 sm:text-base">{{ $faq->answer }}</p></div></div>
+                        </article>
+                    @empty
+                        <div class="rounded-3xl border border-dashed border-white/10 bg-white/[0.03] px-6 py-16 text-center"><div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-500/10 text-cyan-200"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m21 21-4.35-4.35m2.1-5.15a7.25 7.25 0 1 1-14.5 0 7.25 7.25 0 0 1 14.5 0Z" /></svg></div><h3 class="mt-5 font-bold text-white">{{ __('messages.public.faq_empty_title') }}</h3><p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">{{ __('messages.public.faq_empty_text') }}</p></div>
+                    @endforelse
                 </div>
-            @empty
-                <div class="text-center py-16 rounded-3xl border border-dashed border-white/10 bg-white/5">
-                    <div class="text-4xl mb-4 grayscale opacity-50">🔍</div>
-                    <h3 class="text-white font-bold mb-2">{{ __('messages.public.faq_empty_title') }}</h3>
-                    <p class="text-slate-500 text-sm">{{ __('messages.public.faq_empty_text') }}</p>
-                </div>
-            @endforelse
-        </div>
+            </div>
+        </section>
 
-        {{-- CTA FINAL --}}
         @unless(auth()->check() && auth()->user()->isAdmin())
-            <div class="mt-20 text-center p-10 rounded-3xl border border-white/10 bg-gradient-to-b from-white/5 to-transparent backdrop-blur-md">
-                {{-- Conteúdo mantido igual ao original --}}
-                <h3 class="text-2xl font-bold text-white mb-3">
-                    @auth {{ __('messages.public.faq_support_title') }} @else {{ __('messages.public.faq_not_found_title') }} @endauth
-                </h3>
-                <p class="text-slate-400 mb-8 max-w-lg mx-auto">
-                    @auth
-                        {{ __('messages.public.faq_client_text') }}
-                    @else
-                        {{ __('messages.public.faq_guest_text') }}
-                    @endauth
-                </p>
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    @auth
-                        <a href="{{ route('client.tickets.create') }}" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white font-bold shadow-lg shadow-indigo-500/20 hover:scale-105 transition">
-                            {{ __('messages.public.client_portal') }}
-                        </a>
-                    @else
-                        <a href="{{ route('contact') }}" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white font-bold shadow-lg shadow-indigo-500/20 hover:scale-105 transition">
-                            {{ __('messages.public.open_ticket') }}
-                        </a>
-                        <a href="{{ route('contact') }}" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-white/5 border border-white/10 text-white font-bold hover:bg-white/10 transition">
-                            {{ __('messages.public.talk_to_us') }}
-                        </a>
-                    @endauth
-                </div>
-            </div>
+            <section class="border-y border-white/5 bg-gradient-to-r from-indigo-500/[0.08] via-slate-900/65 to-cyan-500/[0.07] py-16 sm:py-20" aria-labelledby="faq-cta-title"><div class="mx-auto max-w-4xl px-6 text-center lg:px-8"><div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-indigo-400/20 bg-indigo-500/10 text-indigo-200"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.25 9.75h7.5m-7.5 3h4.5M21 12a8.25 8.25 0 0 1-8.25 8.25c-1.1 0-2.15-.22-3.1-.61L5 21l1.36-4.04A8.25 8.25 0 1 1 21 12Z" /></svg></div><h2 id="faq-cta-title" class="mt-5 text-2xl font-black text-white sm:text-3xl">@auth{{ __('messages.public.faq_support_title') }}@else{{ __('messages.public.faq_not_found_title') }}@endauth</h2><p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-400">@auth{{ __('messages.public.faq_client_text') }}@else{{ __('messages.public.faq_guest_text') }}@endauth</p><div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">@auth<a href="{{ route('client.tickets.create') }}" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-400 px-7 py-4 text-sm font-black text-slate-950 transition hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-slate-950">{{ __('messages.public.client_portal') }} <span aria-hidden="true">→</span></a>@else<a href="{{ route('contact') }}" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-400 px-7 py-4 text-sm font-black text-slate-950 transition hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-slate-950">{{ __('messages.public.open_ticket') }} <span aria-hidden="true">→</span></a><a href="{{ route('contact') }}" class="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] px-7 py-4 text-sm font-bold text-white transition hover:bg-white/[0.09] focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-slate-950">{{ __('messages.public.talk_to_us') }}</a>@endauth</div></div></section>
         @endunless
-
     </div>
 </div>
 @endsection
