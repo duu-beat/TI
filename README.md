@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** 153 testes aprovados, 7 ignorados por funcionalidades opcionais e 663 asserções; páginas públicas modernizadas, Política de Privacidade revisada, views compiladas e build Vite aprovado.
+> **Última validação:** 154 testes aprovados, 7 ignorados por funcionalidades opcionais e 676 asserções; páginas públicas modernizadas, Política de Privacidade e Termos de Uso revisados, views compiladas e build Vite aprovado.
 
 ## Sumário
 
@@ -45,6 +45,7 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - Portfólio público modernizado com indicadores de impacto, seis cases, resultados destacados, ícones SVG e CTAs por perfil.
 - Página pública Sobre modernizada com manifesto, linha do tempo, metodologia, pilares e CTA responsivo, mantendo o conteúdo institucional.
 - Política de Privacidade reorganizada com foco em LGPD, data de atualização fixa, seção para exercício de direitos e contato oficial, sem e-mail placeholder.
+- Termos de Uso reorganizados em cards responsivos, com navegação jurídica consistente, data de atualização fixa, suporte para impressão e as cinco cláusulas existentes preservadas.
 - Perfil, senha, sessões e autenticação em dois fatores quando aplicável.
 
 ### Atendimento administrativo
@@ -241,14 +242,14 @@ git diff --check
 
 A última suíte validada apresentou:
 
-- **153 testes aprovados**.
-- **663 asserções**.
+- **154 testes aprovados**.
+- **676 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.
-- Views Blade compiladas; as páginas públicas e a Política de Privacidade foram validadas com `php artisan view:cache`.
+- Views Blade compiladas; as páginas públicas, a Política de Privacidade e os Termos de Uso foram validados com `php artisan view:cache`.
 - Rotas compiladas.
-- Build Vite concluído após as modernizações visuais das páginas públicas e da Política de Privacidade.
+- Build Vite concluído após as modernizações visuais das páginas públicas, da Política de Privacidade e dos Termos de Uso.
 - PHP lint executado nos arquivos alterados.
 - `git diff --check` aprovado.
 
