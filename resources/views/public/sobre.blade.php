@@ -1,189 +1,28 @@
 @extends('layouts.site')
 
-{{-- SEO da Página Sobre --}}
 @section('title', __('messages.seo.about_title'))
 @section('meta_description', __('messages.seo.about_description'))
 
 @section('content')
-{{-- ✅ WRAPPER ALPINE ADICIONADO --}}
-<div class="relative py-24 min-h-screen overflow-hidden" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 400)">
-    
-    {{-- Background Glow --}}
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full z-0 pointer-events-none">
-        <div class="absolute top-[10%] left-[10%] w-[800px] h-[800px] bg-blue-900/20 rounded-full blur-[150px]"></div>
-        <div class="absolute bottom-[20%] right-[10%] w-[600px] h-[600px] bg-indigo-900/20 rounded-full blur-[150px]"></div>
-    </div>
+<div class="relative isolate min-h-screen overflow-hidden" x-data="{ loaded: false }" x-init="requestAnimationFrame(() => loaded = true)">
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true"><div class="absolute -left-48 top-0 h-[36rem] w-[36rem] rounded-full bg-blue-600/10 blur-3xl"></div><div class="absolute -right-40 top-[32rem] h-[30rem] w-[30rem] rounded-full bg-indigo-600/10 blur-3xl"></div><div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/30 to-transparent"></div></div>
 
-    <div class="relative z-10 max-w-5xl mx-auto px-6">
-        
-        {{-- 💀 SKELETON LOADER --}}
-        <div x-show="!loaded" class="animate-pulse space-y-32">
-            <div class="text-center space-y-6">
-                <div class="h-8 w-40 bg-white/5 rounded-full mx-auto"></div>
-                <div class="h-16 w-3/4 bg-white/5 rounded-2xl mx-auto"></div>
-                <div class="h-4 w-1/2 bg-white/5 rounded mx-auto"></div>
-            </div>
-            
-            <div class="grid md:grid-cols-12 gap-12">
-                <div class="md:col-span-5 h-[400px] bg-white/5 rounded-3xl"></div>
-                <div class="md:col-span-7 space-y-6">
-                    <div class="h-10 w-3/4 bg-white/5 rounded-xl"></div>
-                    <div class="space-y-3">
-                        <div class="h-4 w-full bg-white/5 rounded"></div>
-                        <div class="h-4 w-full bg-white/5 rounded"></div>
-                        <div class="h-4 w-2/3 bg-white/5 rounded"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div x-show="!loaded" x-cloak class="mx-auto max-w-7xl px-6 py-20 lg:px-8" aria-label="Carregando página Sobre" role="status"><div class="animate-pulse space-y-12"><div class="mx-auto max-w-3xl space-y-4 text-center"><div class="mx-auto h-4 w-32 rounded-full bg-white/5"></div><div class="mx-auto h-14 max-w-xl rounded-2xl bg-white/5"></div><div class="mx-auto h-5 max-w-2xl rounded-full bg-white/5"></div></div><div class="grid gap-6 lg:grid-cols-2"><div class="h-96 rounded-3xl bg-white/5"></div><div class="h-96 rounded-3xl bg-white/5"></div></div></div></div>
 
-        {{-- ✅ CONTEÚDO REAL --}}
-        <div x-show="loaded" style="display: none;"
-             x-transition:enter="transition ease-out duration-700"
-             x-transition:enter-start="opacity-0 translate-y-8"
-             x-transition:enter-end="opacity-100 translate-y-0">
-            
-            {{-- 1. HERO SECTION --}}
-            <div class="text-center mb-32">
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-widest mb-8 hover:bg-blue-500/20 transition cursor-default">
-                    🏢 {{ __('messages.public.about_badge') }}
-                </div>
-                <h1 class="text-5xl md:text-7xl font-black text-white tracking-tight mb-8 leading-tight">
-                    {{ __('messages.public.about_title') }}<br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">{{ __('messages.public.about_title_highlight') }}</span>
-                </h1>
-                <p class="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
-                    {{ __('messages.public.about_description') }}
-                </p>
-            </div>
+    <div x-show="loaded" x-cloak x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0">
+        <section class="mx-auto max-w-7xl px-6 pb-20 pt-16 sm:pb-24 sm:pt-24 lg:px-8" aria-labelledby="about-page-title"><div class="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20"><div class="max-w-3xl"><p class="inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-500/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-blue-200"><span class="h-1.5 w-1.5 rounded-full bg-blue-300 shadow-[0_0_10px_rgba(147,197,253,0.9)]"></span>{{ __('messages.public.about_badge') }}</p><h1 id="about-page-title" class="mt-7 text-4xl font-black leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-7xl">{{ __('messages.public.about_title') }} <span class="block bg-gradient-to-r from-blue-300 via-indigo-300 to-cyan-300 bg-clip-text text-transparent">{{ __('messages.public.about_title_highlight') }}</span></h1><p class="mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">{{ __('messages.public.about_description') }}</p><div class="mt-9 flex flex-wrap gap-3 text-xs font-semibold text-slate-500"><span class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-2">Prevenção antes do caos</span><span class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-2">Processos documentados</span><span class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-2">Tecnologia com propósito</span></div></div><div class="relative"><div class="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-blue-500/15 via-transparent to-indigo-500/10 blur-2xl" aria-hidden="true"></div><div class="relative min-h-[25rem] overflow-hidden rounded-[2rem] border border-white/10 bg-slate-900 shadow-2xl shadow-slate-950/50"><div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop')] bg-cover bg-center opacity-35 mix-blend-screen"></div><div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div><div class="absolute inset-x-0 bottom-0 p-7 sm:p-9"><div class="flex items-end justify-between gap-5"><div><p class="text-[11px] font-bold uppercase tracking-[0.2em] text-blue-300">{{ __('messages.public.about_future') }}</p><p class="mt-3 max-w-xs text-lg font-bold leading-7 text-white">{{ __('messages.public.about_future_text') }}</p></div><div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-blue-200 backdrop-blur"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v18m9-9H3m15.36-6.36-12.72 12.72m0-12.72 12.72 12.72" /></svg></div></div></div></div></div></div></section>
 
-            {{-- 2. MANIFESTO --}}
-            <div class="grid md:grid-cols-12 gap-12 items-start mb-32">
-                <div class="md:col-span-5 relative">
-                    <div class="absolute inset-0 bg-gradient-to-tr from-blue-600 to-purple-600 rounded-3xl rotate-3 opacity-20 blur-lg"></div>
-                    <div class="relative h-full min-h-[400px] rounded-3xl bg-slate-900 border border-white/10 p-8 flex flex-col justify-end overflow-hidden">
-                        {{-- Imagem de Fundo --}}
-                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop')] bg-cover bg-center opacity-40 mix-blend-overlay"></div>
-                        <div class="relative z-10">
-                            <h3 class="text-2xl font-bold text-white mb-2">{{ __('messages.public.about_future') }}</h3>
-                            <p class="text-sm text-slate-300">{{ __('messages.public.about_future_text') }}</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="md:col-span-7 space-y-6 text-lg text-slate-300 leading-relaxed">
-                    <h2 class="text-3xl font-bold text-white mb-4">{{ __('messages.public.about_why_title') }}</h2>
-                    <p>
-                        No mundo moderno, um minuto offline pode custar milhares de reais. Uma falha de segurança pode destruir uma reputação construída em décadas. A tecnologia deixou de ser um acessório para se tornar o coração pulsante de qualquer negócio.
-                    </p>
-                    <p>
-                        Fundada em Seropédica, a <strong>Suporte TI</strong> nasceu da observação de uma lacuna crítica no mercado: a falta de atendimento preventivo. A maioria das empresas de suporte lucra com o caos, consertando o que quebra. Nós decidimos seguir o caminho oposto.
-                    </p>
-                    <p>
-                        O nosso modelo de negócio é baseado na <strong>prevenção</strong>. Investimos em monitoramento proativo, automação e processos robustos para garantir que os problemas sejam resolvidos antes mesmo de o cliente pegar o telefone.
-                    </p>
-                    <div class="pt-4 border-t border-white/10 mt-6">
-                        <p class="text-indigo-400 font-medium italic">
-                            "O nosso maior sucesso é quando o cliente passa meses sem precisar abrir um chamado, porque tudo simplesmente funciona."
-                        </p>
-                    </div>
-                </div>
-            </div>
+        <section class="border-y border-white/5 bg-slate-900/35 py-20 sm:py-24" aria-labelledby="about-why-title"><div class="mx-auto max-w-7xl px-6 lg:px-8"><div class="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20"><div class="lg:sticky lg:top-28 lg:self-start"><p class="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-300">Nossa visão</p><h2 id="about-why-title" class="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">{{ __('messages.public.about_why_title') }}</h2><div class="mt-7 h-px w-20 bg-gradient-to-r from-blue-400 to-indigo-400"></div><p class="mt-7 text-sm leading-7 text-slate-500">Tecnologia bem cuidada deve desaparecer da lista de urgências e aparecer nos resultados do negócio.</p></div><div class="space-y-6 text-base leading-8 text-slate-300 sm:text-lg"><p>No mundo moderno, um minuto offline pode custar milhares de reais. Uma falha de segurança pode destruir uma reputação construída em décadas. A tecnologia deixou de ser um acessório para se tornar o coração pulsante de qualquer negócio.</p><p>Fundada em Seropédica, a <strong class="text-white">Suporte TI</strong> nasceu da observação de uma lacuna crítica no mercado: a falta de atendimento preventivo. A maioria das empresas de suporte lucra com o caos, consertando o que quebra. Nós decidimos seguir o caminho oposto.</p><p>O nosso modelo de negócio é baseado na <strong class="text-white">prevenção</strong>. Investimos em monitoramento proativo, automação e processos robustos para garantir que os problemas sejam resolvidos antes mesmo de o cliente pegar o telefone.</p><blockquote class="border-l-2 border-indigo-400 pl-6 text-base font-medium italic text-indigo-200 sm:text-lg">“O nosso maior sucesso é quando o cliente passa meses sem precisar abrir um chamado, porque tudo simplesmente funciona.”</blockquote></div></div></div></section>
 
-            {{-- 3. NOSSA TRAJETÓRIA --}}
-            <div class="mb-32 relative">
-                <div class="absolute left-0 top-0 w-1 h-full bg-gradient-to-b from-blue-500/0 via-blue-500/50 to-blue-500/0 hidden md:block"></div>
-                
-                <div class="md:pl-12">
-                    <h2 class="text-3xl font-bold text-white mb-8">{{ __('messages.public.about_history_title') }}</h2>
-                    
-                    <div class="space-y-8 text-lg text-slate-400 leading-relaxed text-justify">
-                        <p>
-                            <span class="text-white font-bold">2018: O Início.</span> Tudo começou de forma modesta, mas ambiciosa, aqui mesmo em Seropédica. Nascemos como um projeto de consultoria técnica focado na qualidade extrema. Naquela época, o nosso marketing era puramente o resultado do nosso trabalho: redes que não caíam e computadores que não travavam. O "boca a boca" foi a nossa primeira alavanca de crescimento, provando que havia espaço para quem trabalhasse com seriedade.
-                        </p>
-                        
-                        <p>
-                            <span class="text-white font-bold">2021: A Profissionalização (B2B).</span> Ao observar o mercado local, percebemos uma falha grave: as empresas estavam desassistidas. O "sobrinho que conserta computador" não era mais suficiente para negócios que dependiam de dados e velocidade. Foi nesse ano que mudámos o nosso foco 100% para o mercado corporativo. Implementamos contratos de SLA (Níveis de Serviço), ferramentas de Gestão Remota (RMM) e trouxemos processos de multinacionais para o comércio local.
-                        </p>
+        <section class="mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-8" aria-labelledby="about-history-title"><div class="grid gap-12 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20"><div><p class="text-[11px] font-bold uppercase tracking-[0.2em] text-blue-300">Linha do tempo</p><h2 id="about-history-title" class="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">{{ __('messages.public.about_history_title') }}</h2><p class="mt-5 text-sm leading-7 text-slate-400">Uma trajetória construída com proximidade, rigor técnico e evolução contínua.</p></div><div class="relative space-y-4 before:absolute before:bottom-5 before:left-[1.15rem] before:top-5 before:w-px before:bg-gradient-to-b before:from-blue-400/70 before:via-indigo-400/40 before:to-transparent"><article class="relative flex gap-5 rounded-3xl border border-white/10 bg-slate-900/55 p-6"><span class="relative z-10 mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/10 text-[10px] font-black text-blue-200">18</span><div><p class="text-sm font-black text-blue-200">2018: O Início.</p><p class="mt-2 text-sm leading-7 text-slate-400">Tudo começou de forma modesta, mas ambiciosa, aqui mesmo em Seropédica. Nascemos como um projeto de consultoria técnica focado na qualidade extrema. Naquela época, o nosso marketing era puramente o resultado do nosso trabalho: redes que não caíam e computadores que não travavam. O “boca a boca” foi a nossa primeira alavanca de crescimento, provando que havia espaço para quem trabalhasse com seriedade.</p></div></article><article class="relative flex gap-5 rounded-3xl border border-white/10 bg-slate-900/55 p-6"><span class="relative z-10 mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-indigo-400/20 bg-indigo-500/10 text-[10px] font-black text-indigo-200">21</span><div><p class="text-sm font-black text-indigo-200">2021: A Profissionalização (B2B).</p><p class="mt-2 text-sm leading-7 text-slate-400">Ao observar o mercado local, percebemos uma falha grave: as empresas estavam desassistidas. O “sobrinho que conserta computador” não era mais suficiente para negócios que dependiam de dados e velocidade. Foi nesse ano que mudámos o nosso foco 100% para o mercado corporativo. Implementamos contratos de SLA, ferramentas de Gestão Remota (RMM) e trouxemos processos de multinacionais para o comércio local.</p></div></article><article class="relative flex gap-5 rounded-3xl border border-white/10 bg-slate-900/55 p-6"><span class="relative z-10 mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-500/10 text-[10px] font-black text-cyan-200">24+</span><div><p class="text-sm font-black text-cyan-200">2024 e Além: A Era Digital.</p><p class="mt-2 text-sm leading-7 text-slate-400">Hoje, não somos apenas uma empresa de manutenção; somos uma plataforma de inteligência. Com o lançamento do nosso ecossistema digital próprio, os nossos clientes têm transparência total sobre seus ativos. Utilizamos Inteligência Artificial para prever falhas em servidores e automação para corrigir problemas silenciosamente. Crescemos em estrutura, equipa e tecnologia, mas a nossa missão permanece inalterada: garantir a sua paz de espírito tecnológica.</p></div></article></div></div></section>
 
-                        <p>
-                            <span class="text-white font-bold">2024 e Além: A Era Digital.</span> Hoje, não somos apenas uma empresa de manutenção; somos uma plataforma de inteligência. Com o lançamento do nosso ecossistema digital próprio, os nossos clientes têm transparência total sobre seus ativos. Utilizamos Inteligência Artificial para prever falhas em servidores e automação para corrigir problemas silenciosamente. Crescemos em estrutura, equipa e tecnologia, mas a nossa missão permanece inalterada: garantir a sua paz de espírito tecnológica.
-                        </p>
-                    </div>
-                </div>
-            </div>
+        <section class="border-y border-white/5 bg-slate-900/35 py-20 sm:py-24" aria-labelledby="about-method-title"><div class="mx-auto max-w-7xl px-6 lg:px-8"><div class="mx-auto max-w-2xl text-center"><p class="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-300">Nosso processo</p><h2 id="about-method-title" class="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">{{ __('messages.public.about_method_title') }}</h2></div><div class="relative mt-12 grid gap-5 md:grid-cols-3"><div class="absolute left-1/4 right-1/4 top-10 hidden h-px bg-gradient-to-r from-transparent via-white/15 to-transparent md:block" aria-hidden="true"></div><article class="relative rounded-3xl border border-white/10 bg-slate-950/45 p-7 text-center"><div class="relative mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-400/20 bg-blue-500/10 text-blue-200"><svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m21 21-4.35-4.35m2.1-5.15a7.25 7.25 0 1 1-14.5 0 7.25 7.25 0 0 1 14.5 0Z" /></svg></div><p class="mt-6 text-[10px] font-black uppercase tracking-[0.18em] text-blue-300">01</p><h3 class="mt-2 text-lg font-bold text-white">Diagnóstico Profundo</h3><p class="mt-3 text-sm leading-6 text-slate-400">Não tratamos apenas o sintoma. Investigamos a causa raiz do problema para garantir que ele não volte a acontecer.</p></article><article class="relative rounded-3xl border border-indigo-400/20 bg-indigo-500/[0.08] p-7 text-center"><div class="relative mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-indigo-300/30 bg-indigo-500/20 text-indigo-200"><svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v4m0 10v4M3 12h4m10 0h4m-3.36-6.36-2.83 2.83m-7.62 7.62-2.83 2.83m0-13.28 2.83 2.83m7.62 7.62 2.83 2.83M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" /></svg></div><p class="mt-6 text-[10px] font-black uppercase tracking-[0.18em] text-indigo-300">02</p><h3 class="mt-2 text-lg font-bold text-white">Ação Cirúrgica</h3><p class="mt-3 text-sm leading-6 text-slate-400">Execução rápida e precisa, minimizando o impacto na operação da sua empresa. Utilizamos as melhores práticas do mercado.</p></article><article class="relative rounded-3xl border border-white/10 bg-slate-950/45 p-7 text-center"><div class="relative mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-emerald-400/20 bg-emerald-500/10 text-emerald-200"><svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3 5 6v5c0 4.5 2.8 8.3 7 10 4.2-1.7 7-5.5 7-10V6l-7-3Z" /></svg></div><p class="mt-6 text-[10px] font-black uppercase tracking-[0.18em] text-emerald-300">03</p><h3 class="mt-2 text-lg font-bold text-white">Blindagem</h3><p class="mt-3 text-sm leading-6 text-slate-400">Após a resolução, implementamos medidas preventivas e monitoramento para blindar o ambiente contra novas falhas.</p></article></div></div></section>
 
-            {{-- 4. METODOLOGIA --}}
-            <div class="mb-32">
-                <div class="p-10 rounded-[2.5rem] border border-white/10 bg-slate-900/50 relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-[100px] pointer-events-none"></div>
-                    
-                    <h2 class="text-3xl font-bold text-white mb-12 text-center">{{ __('messages.public.about_method_title') }}</h2>
-                    
-                    <div class="grid md:grid-cols-3 gap-8 relative z-10">
-                        <div class="text-center">
-                            <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-800 border border-white/10 flex items-center justify-center text-3xl mb-6 shadow-lg shadow-black/50">🔎</div>
-                            <h3 class="text-lg font-bold text-white mb-3">1. Diagnóstico Profundo</h3>
-                            <p class="text-slate-400 text-sm">Não tratamos apenas o sintoma. Investigamos a causa raiz do problema para garantir que ele não volte a acontecer.</p>
-                        </div>
-                        <div class="text-center relative">
-                            {{-- Seta --}}
-                            <div class="hidden md:block absolute top-8 -right-1/2 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
-                            
-                            <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-600 border border-indigo-400/30 flex items-center justify-center text-3xl mb-6 shadow-lg shadow-indigo-500/20">⚙️</div>
-                            <h3 class="text-lg font-bold text-white mb-3">2. Ação Cirúrgica</h3>
-                            <p class="text-slate-400 text-sm">Execução rápida e precisa, minimizando o impacto na operação da sua empresa. Utilizamos as melhores práticas do mercado.</p>
-                        </div>
-                        <div class="text-center">
-                            <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-800 border border-white/10 flex items-center justify-center text-3xl mb-6 shadow-lg shadow-black/50">🛡️</div>
-                            <h3 class="text-lg font-bold text-white mb-3">3. Blindagem</h3>
-                            <p class="text-slate-400 text-sm">Após a resolução, implementamos medidas preventivas e monitoramento para blindar o ambiente contra novas falhas.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <section class="mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-8" aria-labelledby="about-values-title"><div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p class="text-[11px] font-bold uppercase tracking-[0.2em] text-violet-300">O que nos guia</p><h2 id="about-values-title" class="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">{{ __('messages.public.about_values_title') }}</h2></div><p class="max-w-sm text-sm leading-6 text-slate-500 sm:text-right">Compromissos simples para entregar suporte que sustenta decisões melhores.</p></div><div class="grid gap-5 md:grid-cols-3"><article class="rounded-3xl border border-indigo-400/15 bg-indigo-500/[0.06] p-7 transition hover:-translate-y-1 hover:border-indigo-400/30"><p class="text-sm font-black uppercase tracking-[0.16em] text-indigo-300">01. Agilidade</p><p class="mt-4 text-sm leading-7 text-slate-300">Tempo é o ativo mais valioso. Respeitamos o seu SLA com rigor militar.</p></article><article class="rounded-3xl border border-cyan-400/15 bg-cyan-500/[0.06] p-7 transition hover:-translate-y-1 hover:border-cyan-400/30"><p class="text-sm font-black uppercase tracking-[0.16em] text-cyan-300">02. Transparência</p><p class="mt-4 text-sm leading-7 text-slate-300">Sem letras miúdas. Você sabe exatamente o que foi feito e porquê.</p></article><article class="rounded-3xl border border-emerald-400/15 bg-emerald-500/[0.06] p-7 transition hover:-translate-y-1 hover:border-emerald-400/30"><p class="text-sm font-black uppercase tracking-[0.16em] text-emerald-300">03. Excelência</p><p class="mt-4 text-sm leading-7 text-slate-300">Não aceitamos “gambiarra”. Entregamos soluções definitivas e documentadas.</p></article></div></section>
 
-            {{-- 5. VALORES --}}
-            <div class="mb-24">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl font-bold text-white">{{ __('messages.public.about_values_title') }}</h2>
-                </div>
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div class="p-8 rounded-3xl border border-white/10 bg-slate-900/30 hover:bg-white/5 transition duration-300">
-                        <div class="text-indigo-400 font-bold mb-4 text-sm uppercase tracking-wider">01. Agilidade</div>
-                        <p class="text-slate-300 text-sm leading-relaxed">Tempo é o ativo mais valioso. Respeitamos o seu SLA com rigor militar.</p>
-                    </div>
-                    <div class="p-8 rounded-3xl border border-white/10 bg-slate-900/30 hover:bg-white/5 transition duration-300">
-                        <div class="text-cyan-400 font-bold mb-4 text-sm uppercase tracking-wider">02. Transparência</div>
-                        <p class="text-slate-300 text-sm leading-relaxed">Sem letras miúdas. Você sabe exatamente o que foi feito e porquê.</p>
-                    </div>
-                    <div class="p-8 rounded-3xl border border-white/10 bg-slate-900/30 hover:bg-white/5 transition duration-300">
-                        <div class="text-emerald-400 font-bold mb-4 text-sm uppercase tracking-wider">03. Excelência</div>
-                        <p class="text-slate-300 text-sm leading-relaxed">Não aceitamos "gambiarra". Entregamos soluções definitivas e documentadas.</p>
-                    </div>
-                </div>
-            </div>
-
-            {{-- CTA FINAL COM LÓGICA PERSONALIZADA --}}
-            @unless(auth()->check() && auth()->user()->isAdmin())
-                <div class="text-center border-t border-white/10 pt-20">
-                    <h2 class="text-3xl font-bold text-white mb-6">{{ __('messages.public.about_cta_title') }}</h2>
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                        
-                        @guest
-                            <a href="{{ route('contact') }}" class="px-8 py-3 rounded-xl bg-white text-slate-900 font-bold hover:bg-slate-200 transition">
-                                {{ __('messages.public.schedule_meeting') }}
-                            </a>
-                        @endguest
-
-                        <a href="{{ route('portfolio') }}" class="px-8 py-3 rounded-xl text-slate-300 font-medium hover:text-white transition">
-                            {{ __('messages.public.success_cases') }} &rarr;
-                        </a>
-
-                    </div>
-                </div>
-            @endunless
-
-        </div>
+        @unless(auth()->check() && auth()->user()->isAdmin())
+            <section class="border-t border-white/5 bg-gradient-to-r from-blue-500/[0.07] via-slate-900/65 to-indigo-500/[0.07] py-20 sm:py-24" aria-labelledby="about-cta-title"><div class="mx-auto max-w-4xl px-6 text-center lg:px-8"><div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-400/20 bg-blue-500/10 text-blue-200"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 20.25a8.25 8.25 0 1 0 0-16.5 8.25 8.25 0 0 0 0 16.5Zm0-11.5v7m0-10h.01" /></svg></div><h2 id="about-cta-title" class="mt-5 text-3xl font-black tracking-tight text-white sm:text-4xl">{{ __('messages.public.about_cta_title') }}</h2><div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">@guest<a href="{{ route('contact') }}" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-7 py-4 text-sm font-black text-slate-950 transition hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-slate-950">{{ __('messages.public.schedule_meeting') }} <span aria-hidden="true">→</span></a>@endguest<a href="{{ route('portfolio') }}" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-7 py-4 text-sm font-bold text-white transition hover:bg-white/[0.09] focus:outline-none focus:ring-2 focus:ring-blue-200 focus:ring-offset-2 focus:ring-offset-slate-950">{{ __('messages.public.success_cases') }} <span aria-hidden="true">→</span></a></div></div></section>
+        @endunless
     </div>
 </div>
 @endsection

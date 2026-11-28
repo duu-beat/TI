@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** 149 testes aprovados, 7 ignorados por funcionalidades opcionais e 624 asserções; Home, Serviços, FAQ e Portfólio públicos modernizados, views compiladas e build Vite aprovado.
+> **Última validação:** 152 testes aprovados, 7 ignorados por funcionalidades opcionais e 650 asserções; Home, Serviços, FAQ, Portfólio e Sobre públicos modernizados, views compiladas e build Vite aprovado.
 
 ## Sumário
 
@@ -43,6 +43,7 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - Página pública de Serviços modernizada com catálogo visual, ícones SVG, planos responsivos, CTAs por perfil e acessibilidade preservada.
 - FAQ pública modernizada com acordeão acessível, navegação por teclado, orientação lateral e CTAs contextuais por perfil.
 - Portfólio público modernizado com indicadores de impacto, seis cases, resultados destacados, ícones SVG e CTAs por perfil.
+- Página pública Sobre modernizada com manifesto, linha do tempo, metodologia, pilares e CTA responsivo, mantendo o conteúdo institucional.
 - Perfil, senha, sessões e autenticação em dois fatores quando aplicável.
 
 ### Atendimento administrativo
@@ -239,14 +240,14 @@ git diff --check
 
 A última suíte validada apresentou:
 
-- **149 testes aprovados**.
-- **624 asserções**.
+- **152 testes aprovados**.
+- **650 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.
-- Views Blade compiladas; a Home, Serviços, FAQ e Portfólio foram validadas com `php artisan view:cache`.
+- Views Blade compiladas; a Home, Serviços, FAQ, Portfólio e Sobre foram validadas com `php artisan view:cache`.
 - Rotas compiladas.
-- Build Vite concluído após as modernizações visuais da Home, Serviços, FAQ e Portfólio.
+- Build Vite concluído após as modernizações visuais da Home, Serviços, FAQ, Portfólio e Sobre.
 - PHP lint executado nos arquivos alterados.
 - `git diff --check` aprovado.
 
