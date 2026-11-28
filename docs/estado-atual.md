@@ -2,7 +2,7 @@
 
 **Atualizado em:** 28 de novembro de 2026
 **Branch:** `main`  
-**Último avanço validado:** modernização visual das páginas públicas e revisões jurídicas iniciais da Política de Privacidade e dos Termos de Uso
+**Último avanço validado:** modernização visual das páginas públicas e revisões jurídicas iniciais da Política de Privacidade, dos Termos de Uso e do SLA
 
 ## Resumo
 
@@ -10,13 +10,13 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 
 ## Validações do último avanço
 
-- 154 testes aprovados.
-- 676 asserções executadas.
+- 155 testes aprovados.
+- 695 asserções executadas.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação.
 - Views Blade compiladas com sucesso.
 - Rotas compiladas com sucesso.
-- Build Vite concluído após as modernizações visuais das páginas públicas, da Política de Privacidade e dos Termos de Uso.
+- Build Vite concluído após as modernizações visuais das páginas públicas, da Política de Privacidade, dos Termos de Uso e do SLA.
 - PHP 8.3, Composer, extensões Laravel e GD instalados no ambiente de validação.
 - `composer install`, migrations SQLite de teste e `npm install` concluídos.
 - O teste da Home foi ajustado para a URL `livewire/livewire.min.js` emitida pela versão atual do Livewire.
@@ -40,6 +40,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - Os Termos de Uso foram reorganizados em cards responsivos, com navegação jurídica consistente, data fixa, impressão preservada e as cinco cláusulas existentes mantidas sem ampliação do conteúdo jurídico.
 - Foi criado `PublicPrivacyPageTest` para impedir regressão do placeholder e validar os principais blocos da política.
 - Foi criado `PublicTermsPageTest` para validar as cinco cláusulas, a rota de contato, a navegação acessível e a data de atualização dos Termos.
+- O SLA foi reorganizado com cards responsivos de prioridade, prazos preservados, detalhes de horário comercial e plantão, sem emojis e com suporte para impressão.
+- Foi criado `PublicSlaPageTest` para validar prioridades, prazos, detalhes operacionais, rota de contato e ausência de emojis legados.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -74,7 +76,8 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - `php artisan test --filter=PublicAboutPageTest`: 3 testes aprovados e 26 asserções.
 - `php artisan test --filter=PublicPrivacyPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicTermsPageTest`: 1 teste aprovado e 13 asserções.
-- `php artisan test`: 154 testes aprovados, 7 ignorados e 676 asserções.
+- `php artisan test --filter=PublicSlaPageTest`: 1 teste aprovado e 19 asserções.
+- `php artisan test`: 155 testes aprovados, 7 ignorados e 695 asserções.
 - `git diff --check` aprovado após a alteração da Home.
 - O Kanban carrega somente a mensagem mais recente e seus anexos por chamado, evitando carregar todo o histórico em memória.
 - Relatórios administrativos não carregam mais a relação de tags, que não é utilizada nas telas nem nas exportações.

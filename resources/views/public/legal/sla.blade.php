@@ -1,159 +1,40 @@
 @extends('layouts.site')
 
-{{-- SEO do SLA --}}
 @section('title', __('messages.seo.sla_title'))
 @section('meta_description', __('messages.seo.sla_description'))
 
 @section('content')
-{{-- ✅ WRAPPER ALPINE ADICIONADO --}}
-<div class="relative py-20 min-h-screen print:bg-white print:text-black" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 300)">
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full z-0 pointer-events-none print:hidden">
-        <div class="absolute top-[30%] left-[30%] w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[120px]"></div>
-    </div>
+@php($slaUpdatedAt = '28/11/2026')
+<div class="relative isolate min-h-screen overflow-hidden print:bg-white print:text-black" x-data="{ loaded: false }" x-init="requestAnimationFrame(() => loaded = true)">
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden print:hidden" aria-hidden="true"><div class="absolute -right-40 top-0 h-[32rem] w-[32rem] rounded-full bg-emerald-500/10 blur-3xl"></div><div class="absolute -left-40 top-[32rem] h-[28rem] w-[28rem] rounded-full bg-cyan-500/10 blur-3xl"></div></div>
+    <div x-show="!loaded" x-cloak class="mx-auto max-w-7xl px-6 py-20 lg:px-8" aria-label="Carregando níveis de serviço" role="status"><div class="animate-pulse grid gap-10 lg:grid-cols-[0.35fr_1fr]"><div class="h-52 rounded-3xl bg-white/5"></div><div class="space-y-6"><div class="h-12 w-2/3 rounded-2xl bg-white/5"></div><div class="grid gap-4 md:grid-cols-3"><div class="h-56 rounded-3xl bg-white/5"></div><div class="h-56 rounded-3xl bg-white/5"></div><div class="h-56 rounded-3xl bg-white/5"></div></div></div></div></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-6">
-        <div class="grid lg:grid-cols-4 gap-12">
-            
-            {{-- SIDEBAR --}}
-            <div class="lg:col-span-1 space-y-6 print:hidden">
-                {{-- Skeleton Sidebar --}}
-                <div x-show="!loaded" class="sticky top-24 space-y-6 animate-pulse">
-                    <div class="h-6 w-32 bg-white/5 rounded"></div>
-                    <div class="h-4 w-20 bg-white/5 rounded"></div>
-                    <div class="space-y-2">
-                        <div class="h-10 w-full bg-white/5 rounded-xl"></div>
-                        <div class="h-10 w-full bg-white/5 rounded-xl"></div>
-                        <div class="h-10 w-full bg-white/5 rounded-xl"></div>
+    <div x-show="loaded" x-cloak x-transition:enter="transition ease-out duration-500" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0" class="relative z-10 mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
+        <div class="grid gap-10 lg:grid-cols-[0.34fr_1fr] lg:gap-16">
+            <aside class="lg:sticky lg:top-28 lg:self-start print:hidden">
+                <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 transition hover:text-white"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7" /></svg>{{ __('messages.public.back_home') }}</a>
+                <p class="mt-9 text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-300">{{ __('messages.public.legal_section') }}</p>
+                <nav class="mt-4 space-y-2" aria-label="Navegação jurídica">
+                    <a href="{{ route('terms') }}" class="flex items-center gap-3 rounded-2xl border border-transparent px-4 py-3 text-sm font-semibold text-slate-400 transition hover:border-white/10 hover:bg-white/[0.04] hover:text-white"><svg class="h-5 w-5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.6a1 1 0 0 1 .7.3l5.4 5.4a1 1 0 0 1 .3.7V19a2 2 0 0 1-2 2Z" /></svg>{{ __('messages.public.terms_title') }}</a>
+                    <a href="{{ route('privacy') }}" class="flex items-center gap-3 rounded-2xl border border-transparent px-4 py-3 text-sm font-semibold text-slate-400 transition hover:border-white/10 hover:bg-white/[0.04] hover:text-white"><svg class="h-5 w-5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2Zm10-10V7a4 4 0 0 0-8 0v4" /></svg>{{ __('messages.public.privacy_title') }}</a>
+                    <a href="{{ route('sla') }}" aria-current="page" class="flex items-center gap-3 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-200"><svg class="h-5 w-5 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>{{ __('messages.public.sla_title') }}</a>
+                </nav>
+                <div class="mt-7 rounded-3xl border border-emerald-400/15 bg-gradient-to-br from-emerald-500/[0.08] to-cyan-500/[0.08] p-5"><p class="text-xs leading-5 text-slate-400">Precisa informar uma indisponibilidade?</p><a href="{{ route('contact') }}" class="mt-3 inline-flex items-center gap-2 text-sm font-bold text-emerald-300 transition hover:text-emerald-100">Falar com a equipe <span aria-hidden="true">→</span></a></div>
+            </aside>
+
+            <main id="sla-content" class="min-w-0" aria-labelledby="sla-title">
+                <header class="border-b border-white/10 pb-8 print:border-black/10"><div class="flex flex-wrap items-center gap-3"><span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-emerald-200"><span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>Compromisso de atendimento</span><span class="text-xs text-slate-500 print:text-gray-600">Atualizado em {{ $slaUpdatedAt }}</span></div><h1 id="sla-title" class="mt-5 text-4xl font-black tracking-tight text-white sm:text-5xl print:text-black">{{ __('messages.public.sla_title') }}</h1><p class="mt-4 max-w-2xl text-base leading-7 text-slate-400 print:text-gray-600">{{ __('messages.public.sla_description') }}</p></header>
+
+                <section class="mt-8" aria-labelledby="sla-priorities-title"><div class="mb-5 flex items-end justify-between gap-4"><div><p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">Níveis de prioridade</p><h2 id="sla-priorities-title" class="mt-2 text-2xl font-black text-white print:text-black">Prazos por impacto</h2></div><span class="hidden text-xs text-slate-500 sm:block">Resposta inicial e resolução estimada</span></div>
+                    <div class="grid gap-5 md:grid-cols-3 print:block print:space-y-5">
+                        <article class="rounded-3xl border border-white/10 bg-slate-900/55 p-6 transition hover:border-cyan-400/30 print:border-gray-300 print:bg-transparent print:break-inside-avoid"><div class="flex items-center gap-3"><span class="h-3 w-3 rounded-full bg-cyan-400 print:bg-gray-500"></span><h3 class="font-black text-white print:text-black">Prioridade Baixa</h3></div><p class="mt-4 min-h-12 text-sm leading-6 text-slate-400 print:text-gray-600">Dúvidas gerais, configurações simples ou sugestões.</p><dl class="mt-6 space-y-4 border-t border-white/10 pt-5 print:border-gray-200"><div><dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500">{{ __('messages.public.first_response') }}</dt><dd class="mt-1 text-lg font-black text-white print:text-black">Até 8 horas</dd></div><div><dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500">{{ __('messages.public.estimated_resolution') }}</dt><dd class="mt-1 text-lg font-black text-slate-300 print:text-black">Até 48 horas</dd></div></dl></article>
+                        <article class="rounded-3xl border border-white/10 bg-slate-900/55 p-6 transition hover:border-amber-400/30 print:border-gray-300 print:bg-transparent print:break-inside-avoid"><div class="flex items-center gap-3"><span class="h-3 w-3 rounded-full bg-amber-400 print:bg-gray-600"></span><h3 class="font-black text-white print:text-black">Prioridade Média</h3></div><p class="mt-4 min-h-12 text-sm leading-6 text-slate-400 print:text-gray-600">Falhas parciais que não impedem o funcionamento total.</p><dl class="mt-6 space-y-4 border-t border-white/10 pt-5 print:border-gray-200"><div><dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500">{{ __('messages.public.first_response') }}</dt><dd class="mt-1 text-lg font-black text-white print:text-black">Até 4 horas</dd></div><div><dt class="text-[10px] font-bold uppercase tracking-wider text-slate-500">{{ __('messages.public.estimated_resolution') }}</dt><dd class="mt-1 text-lg font-black text-slate-300 print:text-black">Até 24 horas</dd></div></dl></article>
+                        <article class="rounded-3xl border border-rose-400/30 bg-rose-500/[0.06] p-6 transition hover:border-rose-300/50 print:border-black print:bg-transparent print:break-inside-avoid"><div class="flex items-center gap-3"><span class="h-3 w-3 animate-pulse rounded-full bg-rose-400 print:animate-none print:bg-black"></span><h3 class="font-black text-white print:text-black">Prioridade Alta</h3></div><p class="mt-4 min-h-12 text-sm leading-6 text-rose-200/70 print:text-gray-800">Sistema inoperante, servidor offline ou risco de dados.</p><dl class="mt-6 space-y-4 border-t border-rose-300/15 pt-5 print:border-gray-200"><div><dt class="text-[10px] font-bold uppercase tracking-wider text-rose-300/60 print:text-gray-500">{{ __('messages.public.first_response') }}</dt><dd class="mt-1 text-lg font-black text-white print:text-black">Imediata (Máx 1h)</dd></div><div><dt class="text-[10px] font-bold uppercase tracking-wider text-rose-300/60 print:text-gray-500">{{ __('messages.public.estimated_resolution') }}</dt><dd class="mt-1 text-lg font-black text-white print:text-black">Prioridade Total</dd></div></dl></article>
                     </div>
-                </div>
+                </section>
 
-                {{-- Real Sidebar --}}
-                <div x-show="loaded" style="display: none;" class="sticky top-24">
-                    <a href="{{ url('/') }}" class="inline-flex items-center gap-2 text-slate-400 hover:text-white mb-6 transition group">
-                        <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                        <span class="text-sm font-medium">{{ __('messages.public.back_home') }}</span>
-                    </a>
-
-                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">{{ __('messages.public.legal_section') }}</h3>
-                    <nav class="space-y-2">
-                        <a href="{{ route('terms') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition {{ request()->routeIs('terms') ? 'bg-white/10 text-white border border-white/5 shadow-lg shadow-black/5' : 'text-slate-400 hover:bg-white/5 hover:text-white' }}">
-                            <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                            {{ __('messages.public.terms_title') }}
-                        </a>
-                        <a href="{{ route('privacy') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition {{ request()->routeIs('privacy') ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shadow-lg shadow-cyan-500/5' : 'text-slate-400 hover:bg-white/5 hover:text-white' }}">
-                            <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                            {{ __('messages.public.privacy_title') }}
-                        </a>
-                        <a href="{{ route('sla') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition {{ request()->routeIs('sla') ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shadow-lg shadow-emerald-500/5' : 'text-slate-400 hover:bg-white/5 hover:text-white' }}">
-                            <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            {{ __('messages.public.sla_title') }}
-                        </a>
-                    </nav>
-                </div>
-            </div>
-
-            {{-- CONTEÚDO --}}
-            <div class="lg:col-span-3">
-                {{-- Skeleton Conteúdo --}}
-                <div x-show="!loaded" class="animate-pulse space-y-8">
-                    <div class="h-10 w-3/4 bg-white/5 rounded-xl mb-8"></div>
-                    <div class="grid md:grid-cols-3 gap-6">
-                        <div class="h-64 bg-white/5 rounded-3xl"></div>
-                        <div class="h-64 bg-white/5 rounded-3xl"></div>
-                        <div class="h-64 bg-white/5 rounded-3xl"></div>
-                    </div>
-                    <div class="h-40 bg-white/5 rounded-3xl"></div>
-                </div>
-
-                <div x-show="loaded" style="display: none;"
-                     x-transition:enter="transition ease-out duration-500"
-                     x-transition:enter-start="opacity-0 translate-y-4"
-                     x-transition:enter-end="opacity-100 translate-y-0">
-                    
-                    <div class="mb-8 border-b border-white/10 pb-8 print:border-black/10">
-                        <h1 class="text-4xl font-bold text-white mb-2 print:text-black">{{ __('messages.public.sla_title') }}</h1>
-                        <p class="text-slate-400 print:text-gray-600">{{ __('messages.public.sla_description') }}</p>
-                    </div>
-
-                    {{-- Tabela de Prioridades --}}
-                    <div class="grid md:grid-cols-3 gap-6 mb-12 print:block print:space-y-6">
-                        
-                        {{-- Baixa --}}
-                        <div class="rounded-3xl border border-white/10 bg-slate-900/50 p-6 relative overflow-hidden group hover:border-cyan-500/30 transition print:bg-white print:border-gray-300 print:break-inside-avoid">
-                            <div class="flex items-center gap-3 mb-4">
-                                <div class="w-3 h-3 rounded-full bg-cyan-500 print:bg-gray-400"></div>
-                                <h3 class="font-bold text-white print:text-black">Prioridade Baixa</h3>
-                            </div>
-                            <p class="text-xs text-slate-400 mb-6 h-10 print:text-gray-600 print:h-auto">Dúvidas gerais, configurações simples ou sugestões.</p>
-                            
-                            <div class="space-y-3 print:border-t print:border-gray-100 print:pt-3">
-                                <div>
-                                    <div class="text-[10px] uppercase text-slate-500 font-bold">{{ __('messages.public.first_response') }}</div>
-                                    <div class="text-lg font-bold text-white print:text-black">Até 8 horas</div>
-                                </div>
-                                <div>
-                                    <div class="text-[10px] uppercase text-slate-500 font-bold">{{ __('messages.public.estimated_resolution') }}</div>
-                                    <div class="text-lg font-bold text-slate-300 print:text-black">Até 48 horas</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Média --}}
-                        <div class="rounded-3xl border border-white/10 bg-slate-900/50 p-6 relative overflow-hidden group hover:border-yellow-500/30 transition print:bg-white print:border-gray-300 print:break-inside-avoid">
-                            <div class="flex items-center gap-3 mb-4">
-                                <div class="w-3 h-3 rounded-full bg-yellow-500 print:bg-gray-600"></div>
-                                <h3 class="font-bold text-white print:text-black">Prioridade Média</h3>
-                            </div>
-                            <p class="text-xs text-slate-400 mb-6 h-10 print:text-gray-600 print:h-auto">Falhas parciais que não impedem o funcionamento total.</p>
-                            
-                            <div class="space-y-3 print:border-t print:border-gray-100 print:pt-3">
-                                <div>
-                                    <div class="text-[10px] uppercase text-slate-500 font-bold">{{ __('messages.public.first_response') }}</div>
-                                    <div class="text-lg font-bold text-white print:text-black">Até 4 horas</div>
-                                </div>
-                                <div>
-                                    <div class="text-[10px] uppercase text-slate-500 font-bold">{{ __('messages.public.estimated_resolution') }}</div>
-                                    <div class="text-lg font-bold text-slate-300 print:text-black">Até 24 horas</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Alta --}}
-                        <div class="rounded-3xl border border-red-500/30 bg-red-500/5 p-6 relative overflow-hidden group hover:bg-red-500/10 transition print:bg-white print:border-black print:break-inside-avoid">
-                            <div class="flex items-center gap-3 mb-4">
-                                <div class="w-3 h-3 rounded-full bg-red-500 animate-pulse print:animate-none print:bg-black"></div>
-                                <h3 class="font-bold text-white print:text-black">Prioridade Alta</h3>
-                            </div>
-                            <p class="text-xs text-red-200/70 mb-6 h-10 print:text-gray-800 print:h-auto">Sistema inoperante, servidor offline ou risco de dados.</p>
-                            
-                            <div class="space-y-3 print:border-t print:border-gray-200 print:pt-3">
-                                <div>
-                                    <div class="text-[10px] uppercase text-red-300/50 font-bold print:text-gray-500">{{ __('messages.public.first_response') }}</div>
-                                    <div class="text-lg font-bold text-white print:text-black">Imediata (Máx 1h)</div>
-                                </div>
-                                <div>
-                                    <div class="text-[10px] uppercase text-red-300/50 font-bold print:text-gray-500">{{ __('messages.public.estimated_resolution') }}</div>
-                                    <div class="text-lg font-bold text-white print:text-black">Prioridade Total</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="rounded-3xl border border-white/10 bg-slate-900/50 p-8 print:bg-transparent print:border-gray-300">
-                        <h3 class="text-xl font-bold text-white mb-4 print:text-black">Detalhes Operacionais</h3>
-                        <ul class="space-y-4 text-slate-400 text-sm print:text-gray-800">
-                            <li class="flex gap-3">
-                                <span class="text-emerald-400 font-bold print:text-black">⏰ Horário Comercial:</span>
-                                <span>Segunda a Sexta, das 09:00 às 18:00 (Exceto feriados).</span>
-                            </li>
-                            <li class="flex gap-3">
-                                <span class="text-red-400 font-bold print:text-black">🚨 Plantão:</span>
-                                <span>Disponível 24/7 apenas para incidentes de <strong>Prioridade Alta</strong> via telefone de emergência.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+                <section class="mt-8 rounded-3xl border border-white/10 bg-slate-900/55 p-6 sm:p-8 print:border-gray-300 print:bg-transparent" aria-labelledby="sla-operations-title"><div class="flex items-start gap-4"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-xs font-black text-emerald-300">i</span><div class="min-w-0"><h2 id="sla-operations-title" class="text-xl font-black text-white print:text-black">Detalhes Operacionais</h2><div class="mt-5 grid gap-4 sm:grid-cols-2"><div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4 print:border-gray-300 print:bg-gray-50"><p class="font-bold text-emerald-300 print:text-black">Horário Comercial</p><p class="mt-2 text-sm leading-6 text-slate-400 print:text-gray-800">Segunda a sexta, das 09:00 às 18:00, exceto feriados.</p></div><div class="rounded-2xl border border-rose-400/15 bg-rose-500/[0.04] p-4 print:border-gray-300 print:bg-gray-50"><p class="font-bold text-rose-300 print:text-black">Plantão</p><p class="mt-2 text-sm leading-6 text-slate-400 print:text-gray-800">Disponível 24/7 apenas para incidentes de <strong>Prioridade Alta</strong> via telefone de emergência.</p></div></div></div></div></section>
+            </main>
         </div>
     </div>
 </div>
