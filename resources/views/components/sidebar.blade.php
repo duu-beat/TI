@@ -50,9 +50,9 @@
         <button type="button"
                 x-ref="sidebarCloseButton"
                 @click="closeSidebar()"
-                class="lg:hidden text-slate-400 hover:text-white"
+                class="lg:hidden rounded-lg p-1 text-slate-400 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                 aria-label="{{ __('messages.shared.close_sidebar') }}">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
     </div>
 

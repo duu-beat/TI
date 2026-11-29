@@ -1,6 +1,6 @@
 # Estado atual do projeto
 
-**Atualizado em:** 28 de novembro de 2026
+**Atualizado em:** 29 de novembro de 2026
 **Branch:** `main`  
 **Último avanço validado:** modernização visual das páginas públicas e revisões jurídicas iniciais da Política de Privacidade, dos Termos de Uso e do SLA
 
@@ -10,8 +10,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 
 ## Validações do último avanço
 
-- 155 testes aprovados.
-- 699 asserções executadas.
+- 156 testes aprovados.
+- 706 asserções executadas.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação.
 - Views Blade compiladas com sucesso.
@@ -43,6 +43,10 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - O SLA foi reorganizado com cards responsivos de prioridade, prazos preservados, detalhes de horário comercial e plantão, sem emojis e com suporte para impressão.
 - Foi criado `PublicSlaPageTest` para validar prioridades, prazos, detalhes operacionais, rota de contato e ausência de emojis legados.
 - O layout público passou a usar foco visível no botão do menu mobile, landmark `<nav>` para o menu responsivo e `aria-hidden` no ícone decorativo; o teste `LayoutAccessibilityTest` foi ampliado.
+- A auditoria mobile renderizou as nove páginas públicas e as principais telas de autenticação em 393 × 852 px, confirmando carregamento do CSS compilado e ausência de overflow horizontal aparente nas páginas públicas.
+- A revisão estática das áreas autenticadas confirmou rolagem horizontal intencional no Kanban e contêineres de rolagem nas tabelas operacionais; o relatório completo está em [auditoria-mobile.md](auditoria-mobile.md).
+- Os botões mobile de abrir e fechar a sidebar autenticada receberam foco visível consistente e SVGs decorativos com `aria-hidden`; o teste de acessibilidade foi ampliado para cobrir essa regressão.
+- O topbar autenticado passou a crescer em telas estreitas, evitando corte no Kanban; os cabeçalhos da Wiki e do Inventário passaram a quebrar controles em múltiplas linhas quando necessário.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -78,7 +82,7 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - `php artisan test --filter=PublicPrivacyPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicTermsPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicSlaPageTest`: 1 teste aprovado e 19 asserções.
-- `php artisan test`: 155 testes aprovados, 7 ignorados e 699 asserções.
+- `php artisan test`: 156 testes aprovados, 7 ignorados e 706 asserções.
 - `git diff --check` aprovado após a alteração da Home.
 - O Kanban carrega somente a mensagem mais recente e seus anexos por chamado, evitando carregar todo o histórico em memória.
 - Relatórios administrativos não carregam mais a relação de tags, que não é utilizada nas telas nem nas exportações.

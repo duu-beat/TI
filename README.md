@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** 155 testes aprovados, 7 ignorados por funcionalidades opcionais e 699 asserções; páginas públicas modernizadas, páginas jurídicas revisadas e layout público com melhorias de acessibilidade, views compiladas e build Vite aprovado.
+> **Última validação:** auditoria mobile das páginas públicas e autenticação em 393 × 852 px; 156 testes aprovados, 7 ignorados por funcionalidades opcionais e 706 asserções, com views compiladas e build Vite aprovado.
 
 ## Sumário
 
@@ -48,6 +48,8 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - Termos de Uso reorganizados em cards responsivos, com navegação jurídica consistente, data de atualização fixa, suporte para impressão e as cinco cláusulas existentes preservadas.
 - SLA público reorganizado com cards de prioridade, prazos de resposta e resolução, detalhes operacionais, plantão e navegação jurídica consistente.
 - Layout público com foco visível no botão do menu mobile, landmark de navegação semântico e ícone decorativo oculto para leitores de tela.
+- Auditoria mobile documentada em `docs/auditoria-mobile.md`, incluindo páginas renderizadas, áreas autenticadas revisadas e pendências para capturas com dados representativos.
+- Layout autenticado com topbar expansível em telas estreitas; cabeçalhos do Kanban, Wiki e Inventário adaptados para quebrar títulos e ações sem corte.
 - Perfil, senha, sessões e autenticação em dois fatores quando aplicável.
 
 ### Atendimento administrativo
@@ -244,8 +246,8 @@ git diff --check
 
 A última suíte validada apresentou:
 
-- **155 testes aprovados**.
-- **699 asserções**.
+- **156 testes aprovados**.
+- **706 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.
@@ -262,6 +264,7 @@ Os testes cobrem autenticação, autorização, IDOR, chamados, anexos, inventá
 ## Documentação
 
 - [Estado atual](docs/estado-atual.md) — estado real, validações, segurança, pendências e roadmap.
+- [Auditoria mobile](docs/auditoria-mobile.md) — evidências da revisão responsiva, correções aplicadas e próxima etapa autenticada.
 - [Análise MySQL/MariaDB](docs/analise-mysql-mariadb.md) — auditoria estática de compatibilidade.
 - [Acessibilidade implementada](ACESSIBILIDADE_IMPLEMENTADA.md).
 - [Melhorias implementadas](MELHORIAS_IMPLEMENTADAS.md).

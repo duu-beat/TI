@@ -40,6 +40,21 @@ class LayoutAccessibilityTest extends TestCase
         $response->assertSee('aria-controls="logout-modal"', false);
     }
 
+    public function test_authenticated_mobile_navigation_controls_have_visible_focus_and_decorative_icons_hidden(): void
+    {
+        $user = User::factory()->create(['role' => User::ROLE_CLIENT]);
+
+        $this->actingAs($user)
+            ->get(route('client.dashboard'))
+            ->assertOk()
+            ->assertSee('focus-visible:ring-2 focus-visible:ring-cyan-300', false)
+            ->assertSee('aria-label="Abrir menu lateral"', false)
+            ->assertSee('aria-label="Fechar menu lateral"', false)
+            ->assertSee('min-h-16 h-auto', false)
+            ->assertSee('min-w-0 flex-1 flex items-center gap-4', false)
+            ->assertSee('stroke="currentColor" aria-hidden="true"', false);
+    }
+
     public function test_faq_contains_keyboard_navigation_attributes(): void
     {
         DB::table('faqs')->insert([
