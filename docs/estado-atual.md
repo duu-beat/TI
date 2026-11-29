@@ -47,6 +47,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - A revisão estática das áreas autenticadas confirmou rolagem horizontal intencional no Kanban e contêineres de rolagem nas tabelas operacionais; o relatório completo está em [auditoria-mobile.md](auditoria-mobile.md).
 - Os botões mobile de abrir e fechar a sidebar autenticada receberam foco visível consistente e SVGs decorativos com `aria-hidden`; o teste de acessibilidade foi ampliado para cobrir essa regressão.
 - O topbar autenticado passou a crescer em telas estreitas, evitando corte no Kanban; os cabeçalhos da Wiki e do Inventário passaram a quebrar controles em múltiplas linhas quando necessário.
+- O detalhe administrativo de chamado passou a usar a chave de tradução correta para “Chamado” e o título deixou de ser truncado em telas estreitas; a correção foi validada com captura em 393 × 852 px e 768 × 1024 px.
+- O teste `LayoutAccessibilityTest` ganhou regressão para impedir o retorno da chave literal e confirmar a classe responsiva do título do chamado Admin.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 

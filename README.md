@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** auditoria mobile das páginas públicas e autenticação em 393 × 852 px; 156 testes aprovados, 7 ignorados por funcionalidades opcionais e 706 asserções, com views compiladas e build Vite aprovado.
+> **Última validação:** auditoria mobile de páginas públicas, autenticação, formulários e detalhes preenchidos em 393 × 852 px e 768 × 1024 px; correção do título traduzido no detalhe Admin, views compiladas e teste direcionado aprovado.
 
 ## Sumário
 
@@ -50,6 +50,7 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - Layout público com foco visível no botão do menu mobile, landmark de navegação semântico e ícone decorativo oculto para leitores de tela.
 - Auditoria mobile documentada em `docs/auditoria-mobile.md`, incluindo páginas renderizadas, áreas autenticadas revisadas e pendências para capturas com dados representativos.
 - Layout autenticado com topbar expansível em telas estreitas; cabeçalhos do Kanban, Wiki e Inventário adaptados para quebrar títulos e ações sem corte.
+- Detalhes de chamados Cliente/Admin e formulários principais foram capturados com dados temporários em mobile; o detalhe Admin usa a tradução correta de “Chamado” e não trunca o título em telas estreitas.
 - Perfil, senha, sessões e autenticação em dois fatores quando aplicável.
 
 ### Atendimento administrativo

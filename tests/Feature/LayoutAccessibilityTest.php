@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -53,6 +54,24 @@ class LayoutAccessibilityTest extends TestCase
             ->assertSee('min-h-16 h-auto', false)
             ->assertSee('min-w-0 flex-1 flex items-center gap-4', false)
             ->assertSee('stroke="currentColor" aria-hidden="true"', false);
+    }
+
+    public function test_admin_ticket_details_use_the_translated_ticket_label_without_mobile_truncation(): void
+    {
+        $client = User::factory()->create(['role' => User::ROLE_CLIENT]);
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $ticket = Ticket::factory()->create([
+            'user_id' => $client->id,
+            'assigned_to' => $admin->id,
+            'subject' => 'Falha de teste no equipamento',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.tickets.show', $ticket))
+            ->assertOk()
+            ->assertSee('Chamado #' . $ticket->id, false)
+            ->assertSee('break-words text-lg font-bold text-white sm:text-xl', false)
+            ->assertDontSee('tickets.ui.ticket_singular', false);
     }
 
     public function test_faq_contains_keyboard_navigation_attributes(): void
