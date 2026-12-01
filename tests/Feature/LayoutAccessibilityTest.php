@@ -74,6 +74,23 @@ class LayoutAccessibilityTest extends TestCase
             ->assertDontSee('tickets.ui.ticket_singular', false);
     }
 
+    public function test_master_system_logs_header_wraps_clear_action_on_mobile(): void
+    {
+        $master = User::factory()->create(['role' => User::ROLE_MASTER]);
+        $master->forceFill([
+            'email_verified_at' => now(),
+            'two_factor_secret' => encrypt('MASTER-2FA-SECRET'),
+            'two_factor_confirmed_at' => now(),
+        ])->save();
+
+        $this->actingAs($master)
+            ->get(route('master.system-logs'))
+            ->assertOk()
+            ->assertSee('flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between', false)
+            ->assertSee('w-full justify-center', false)
+            ->assertSee('Limpar Arquivo', false);
+    }
+
     public function test_faq_contains_keyboard_navigation_attributes(): void
     {
         DB::table('faqs')->insert([

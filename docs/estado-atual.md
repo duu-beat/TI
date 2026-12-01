@@ -49,6 +49,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - O topbar autenticado passou a crescer em telas estreitas, evitando corte no Kanban; os cabeçalhos da Wiki e do Inventário passaram a quebrar controles em múltiplas linhas quando necessário.
 - O detalhe administrativo de chamado passou a usar a chave de tradução correta para “Chamado” e o título deixou de ser truncado em telas estreitas; a correção foi validada com captura em 393 × 852 px e 768 × 1024 px.
 - O teste `LayoutAccessibilityTest` ganhou regressão para impedir o retorno da chave literal e confirmar a classe responsiva do título do chamado Admin.
+- A área Master foi auditada visualmente com 2FA confirmado em 393 × 852 px e 768 × 1024 px; dashboard, usuários, auditoria, saúde, logs e configurações não apresentaram overflow horizontal global.
+- O cabeçalho de Logs do Sistema foi ajustado para empilhar título e ação em telas estreitas; o teste direcionado e a recaptura mobile confirmaram que “Limpar Arquivo” não invade mais o sino.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
