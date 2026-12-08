@@ -1,6 +1,6 @@
 # Auditoria mobile
 
-**Atualizado em:** 29 de novembro de 2026
+**Atualizado em:** 8 de dezembro de 2026
 **Viewport principal:** 393 × 852 px
 **Branch:** `main`
 
@@ -15,6 +15,8 @@ Nas capturas autenticadas, o topbar fixo cortava o cabeçalho do Kanban em 393 p
 Na rodada seguinte, foram capturados detalhes de chamados preenchidos e formulários de Cliente/Admin em 393 × 852 px e 768 × 1024 px, usando dados temporários locais. O detalhe administrativo exibiu a chave literal `tickets.ui.ticket_singular` e truncava o título em tela estreita; a view passou a usar a tradução existente `messages.navigation.ticket_singular` e `break-words`. A recaptura confirmou o texto “Chamado #1” sem overflow horizontal.
 
 A área Master também foi capturada com uma sessão temporária e 2FA confirmado, em 393 × 852 px e 768 × 1024 px. Todas as seis telas ficaram sem overflow global. A gestão de usuários mantém a tabela em rolagem horizontal interna controlada, e o modal de “Novo Usuário” cabe inteiro nos dois viewports. A tela de Logs do Sistema tinha o botão “Limpar Arquivo” comprimido e sobreposto ao sino em 393 px; o cabeçalho passou a empilhar título e ação em telas estreitas, e a recaptura confirmou a correção.
+
+Na rodada de 8 de dezembro, os formulários de abertura de chamado do Cliente, criação de ativo, agendamento de visita e criação de artigo Wiki foram capturados autenticados em 393 × 852 px e 768 × 1024 px. Também foram inspecionadas as partes inferiores em 393 px, incluindo anexos, campos de observações e ações finais. Os quatro fluxos mantiveram os campos dentro da viewport, quebraram títulos e botões sem sobreposição e não apresentaram overflow horizontal global. Nenhuma alteração de frontend foi necessária nesta rodada.
 
 ## Páginas renderizadas em 393 px
 
@@ -48,7 +50,7 @@ As capturas temporárias foram geradas com Chromium do sistema e CSS compilado p
 
 ## Pendências de validação visual
 
-A renderização visual de dashboards, listas, formulários, detalhes preenchidos e área Master foi feita com sessões temporárias em 393 × 852 px e 768 × 1024 px. Ainda falta ampliar a rodada para anexos, tabelas preenchidas e estados de validação/erro dos formulários.
+A renderização visual de dashboards, listas, formulários, detalhes preenchidos e área Master foi feita com sessões temporárias em 393 × 852 px e 768 × 1024 px. Ainda falta ampliar a rodada para tabelas preenchidas e estados de validação/erro dos formulários.
 
 Próxima etapa recomendada: ampliar a cobertura autenticada para anexos, tabelas preenchidas e estados de validação/erro dos formulários internos.
 

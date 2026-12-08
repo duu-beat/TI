@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** auditoria mobile de páginas públicas, autenticação, formulários e detalhes preenchidos em 393 × 852 px e 768 × 1024 px; correção do título traduzido no detalhe Admin, views compiladas e teste direcionado aprovado.
+> **Última validação:** auditoria mobile de páginas públicas, autenticação, formulários e detalhes preenchidos em 393 × 852 px e 768 × 1024 px; os formulários internos foram revisados até as ações finais sem overflow, views compiladas e suíte aprovada.
 
 ## Sumário
 
@@ -50,7 +50,7 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - Layout público com foco visível no botão do menu mobile, landmark de navegação semântico e ícone decorativo oculto para leitores de tela.
 - Auditoria mobile documentada em `docs/auditoria-mobile.md`, incluindo páginas renderizadas, áreas autenticadas revisadas e pendências para capturas com dados representativos.
 - Layout autenticado com topbar expansível em telas estreitas; cabeçalhos do Kanban, Wiki e Inventário adaptados para quebrar títulos e ações sem corte.
-- Detalhes de chamados Cliente/Admin e formulários principais foram capturados com dados temporários em mobile; o detalhe Admin usa a tradução correta de “Chamado” e não trunca o título em telas estreitas.
+- Detalhes de chamados Cliente/Admin e formulários principais foram capturados com dados temporários em mobile; o detalhe Admin usa a tradução correta de “Chamado” e não trunca o título em telas estreitas. Os formulários de chamados, ativos, visitas e Wiki também foram revisados até o fim em telas estreitas, sem overflow ou sobreposição.
 - A área Master foi capturada com 2FA confirmado em 393 × 852 px e 768 × 1024 px; o cabeçalho de Logs do Sistema foi adaptado para empilhar a ação de limpeza no mobile.
 - A gestão de usuários Master foi validada com tabela preenchida e modal de criação visível em 393 × 852 px e 768 × 1024 px.
 - Perfil, senha, sessões e autenticação em dois fatores quando aplicável.
@@ -249,8 +249,8 @@ git diff --check
 
 A última suíte validada apresentou:
 
-- **156 testes aprovados**.
-- **706 asserções**.
+- **159 testes aprovados**.
+- **722 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.

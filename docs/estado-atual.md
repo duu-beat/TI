@@ -1,6 +1,6 @@
 # Estado atual do projeto
 
-**Atualizado em:** 29 de novembro de 2026
+**Atualizado em:** 8 de dezembro de 2026
 **Branch:** `main`  
 **Último avanço validado:** modernização visual das páginas públicas e revisões jurídicas iniciais da Política de Privacidade, dos Termos de Uso e do SLA
 
@@ -10,8 +10,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 
 ## Validações do último avanço
 
-- 156 testes aprovados.
-- 706 asserções executadas.
+- 159 testes aprovados.
+- 722 asserções executadas.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação.
 - Views Blade compiladas com sucesso.
@@ -53,6 +53,7 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - O cabeçalho de Logs do Sistema foi ajustado para empilhar título e ação em telas estreitas; o teste direcionado e a recaptura mobile confirmaram que “Limpar Arquivo” não invade mais o sino.
 - A gestão de usuários Master foi capturada com tabela preenchida e modal de criação em 393 × 852 px e 768 × 1024 px; a tabela mantém rolagem interna e o modal permanece totalmente visível.
 - O teste `LayoutAccessibilityTest` passou a verificar a estrutura responsiva da tabela e os campos obrigatórios do modal de criação de usuários.
+- Os formulários de abertura de chamado, criação de ativo, agendamento de visita e criação de artigo Wiki foram capturados e revisados em 393 × 852 px e 768 × 1024 px, incluindo a parte inferior dos fluxos; não foi identificado overflow ou sobreposição que exigisse nova alteração.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
