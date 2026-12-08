@@ -54,6 +54,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - A gestão de usuários Master foi capturada com tabela preenchida e modal de criação em 393 × 852 px e 768 × 1024 px; a tabela mantém rolagem interna e o modal permanece totalmente visível.
 - O teste `LayoutAccessibilityTest` passou a verificar a estrutura responsiva da tabela e os campos obrigatórios do modal de criação de usuários.
 - Os formulários de abertura de chamado, criação de ativo, agendamento de visita e criação de artigo Wiki foram capturados e revisados em 393 × 852 px e 768 × 1024 px, incluindo a parte inferior dos fluxos; não foi identificado overflow ou sobreposição que exigisse nova alteração.
+- Os estados de validação dos formulários de chamado e ativo foram capturados em 393 × 852 px; mensagens de campos obrigatórios permaneceram legíveis e dentro da viewport.
+- O uploader de chamados foi testado visualmente com imagem, arquivo de texto, nome longo e extensão inválida; previews, truncamento, remoção e alerta de formato permaneceram responsivos sem exigir alteração.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 

@@ -50,9 +50,11 @@ As capturas temporárias foram geradas com Chromium do sistema e CSS compilado p
 
 ## Pendências de validação visual
 
-A renderização visual de dashboards, listas, formulários, detalhes preenchidos e área Master foi feita com sessões temporárias em 393 × 852 px e 768 × 1024 px. Ainda falta ampliar a rodada para tabelas preenchidas e estados de validação/erro dos formulários.
+A renderização visual de dashboards, listas, formulários, detalhes preenchidos e área Master foi feita com sessões temporárias em 393 × 852 px e 768 × 1024 px. Os estados de validação e anexos dos formulários foram conferidos em 393 × 852 px.
 
-Próxima etapa recomendada: ampliar a cobertura autenticada para anexos, tabelas preenchidas e estados de validação/erro dos formulários internos.
+Na rodada de estados, campos obrigatórios vazios exibiram mensagens legíveis sem estourar a viewport. O uploader manteve previews de imagem e arquivo, truncou nomes longos dentro dos cartões, permitiu remoção e exibiu formato inválido em alerta responsivo. Nenhuma alteração de frontend foi necessária.
+
+Próxima etapa recomendada: ampliar a cobertura autenticada para tabelas preenchidas e estados de validação específicos dos demais módulos.
 
 ## Critério para novas correções
 
