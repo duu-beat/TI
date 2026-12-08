@@ -14,7 +14,7 @@ Nas capturas autenticadas, o topbar fixo cortava o cabeçalho do Kanban em 393 p
 
 Na rodada seguinte, foram capturados detalhes de chamados preenchidos e formulários de Cliente/Admin em 393 × 852 px e 768 × 1024 px, usando dados temporários locais. O detalhe administrativo exibiu a chave literal `tickets.ui.ticket_singular` e truncava o título em tela estreita; a view passou a usar a tradução existente `messages.navigation.ticket_singular` e `break-words`. A recaptura confirmou o texto “Chamado #1” sem overflow horizontal.
 
-A área Master também foi capturada com uma sessão temporária e 2FA confirmado, em 393 × 852 px e 768 × 1024 px. Todas as seis telas ficaram sem overflow global. A tela de Logs do Sistema tinha o botão “Limpar Arquivo” comprimido e sobreposto ao sino em 393 px; o cabeçalho passou a empilhar título e ação em telas estreitas, e a recaptura confirmou a correção.
+A área Master também foi capturada com uma sessão temporária e 2FA confirmado, em 393 × 852 px e 768 × 1024 px. Todas as seis telas ficaram sem overflow global. A gestão de usuários mantém a tabela em rolagem horizontal interna controlada, e o modal de “Novo Usuário” cabe inteiro nos dois viewports. A tela de Logs do Sistema tinha o botão “Limpar Arquivo” comprimido e sobreposto ao sino em 393 px; o cabeçalho passou a empilhar título e ação em telas estreitas, e a recaptura confirmou a correção.
 
 ## Páginas renderizadas em 393 px
 
@@ -44,12 +44,13 @@ As capturas temporárias foram geradas com Chromium do sistema e CSS compilado p
 - Tabelas administrativas com rolagem horizontal nos módulos operacionais.
 - Modal de logout com largura máxima, padding responsivo e ações compatíveis com telas estreitas.
 - Cabeçalhos complexos do Kanban, Wiki, Inventário e Logs Master com quebra de linha validada após as correções.
+- Modal de criação de usuário Master com campos, seletor de nível, cancelamento e ação de criação visíveis em mobile.
 
 ## Pendências de validação visual
 
 A renderização visual de dashboards, listas, formulários, detalhes preenchidos e área Master foi feita com sessões temporárias em 393 × 852 px e 768 × 1024 px. Ainda falta ampliar a rodada para anexos, tabelas preenchidas e estados de validação/erro dos formulários.
 
-Próxima etapa recomendada: ampliar a cobertura autenticada para anexos, tabelas preenchidas e estados de validação/erro dos formulários.
+Próxima etapa recomendada: ampliar a cobertura autenticada para anexos, tabelas preenchidas e estados de validação/erro dos formulários internos.
 
 ## Critério para novas correções
 

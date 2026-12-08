@@ -52,6 +52,7 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - Layout autenticado com topbar expansível em telas estreitas; cabeçalhos do Kanban, Wiki e Inventário adaptados para quebrar títulos e ações sem corte.
 - Detalhes de chamados Cliente/Admin e formulários principais foram capturados com dados temporários em mobile; o detalhe Admin usa a tradução correta de “Chamado” e não trunca o título em telas estreitas.
 - A área Master foi capturada com 2FA confirmado em 393 × 852 px e 768 × 1024 px; o cabeçalho de Logs do Sistema foi adaptado para empilhar a ação de limpeza no mobile.
+- A gestão de usuários Master foi validada com tabela preenchida e modal de criação visível em 393 × 852 px e 768 × 1024 px.
 - Perfil, senha, sessões e autenticação em dois fatores quando aplicável.
 
 ### Atendimento administrativo

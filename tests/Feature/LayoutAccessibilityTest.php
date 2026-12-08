@@ -91,6 +91,27 @@ class LayoutAccessibilityTest extends TestCase
             ->assertSee('Limpar Arquivo', false);
     }
 
+    public function test_master_users_page_contains_responsive_table_and_create_user_modal(): void
+    {
+        $master = User::factory()->create(['role' => User::ROLE_MASTER]);
+        $master->forceFill([
+            'email_verified_at' => now(),
+            'two_factor_secret' => encrypt('MASTER-2FA-SECRET'),
+            'two_factor_confirmed_at' => now(),
+        ])->save();
+
+        $this->actingAs($master)
+            ->get(route('master.users.index'))
+            ->assertOk()
+            ->assertSee('overflow-x-auto', false)
+            ->assertSee('Novo Usuário / Admin', false)
+            ->assertSee('x-data="{ showCreateModal: false, loaded: false }"', false)
+            ->assertSee('name="name" required', false)
+            ->assertSee('name="email" required', false)
+            ->assertSee('name="password" required minlength="8"', false)
+            ->assertSee('name="role"', false);
+    }
+
     public function test_faq_contains_keyboard_navigation_attributes(): void
     {
         DB::table('faqs')->insert([

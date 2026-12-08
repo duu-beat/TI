@@ -51,6 +51,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - O teste `LayoutAccessibilityTest` ganhou regressão para impedir o retorno da chave literal e confirmar a classe responsiva do título do chamado Admin.
 - A área Master foi auditada visualmente com 2FA confirmado em 393 × 852 px e 768 × 1024 px; dashboard, usuários, auditoria, saúde, logs e configurações não apresentaram overflow horizontal global.
 - O cabeçalho de Logs do Sistema foi ajustado para empilhar título e ação em telas estreitas; o teste direcionado e a recaptura mobile confirmaram que “Limpar Arquivo” não invade mais o sino.
+- A gestão de usuários Master foi capturada com tabela preenchida e modal de criação em 393 × 852 px e 768 × 1024 px; a tabela mantém rolagem interna e o modal permanece totalmente visível.
+- O teste `LayoutAccessibilityTest` passou a verificar a estrutura responsiva da tabela e os campos obrigatórios do modal de criação de usuários.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
