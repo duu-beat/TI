@@ -38,6 +38,7 @@ class LocalizationTest extends TestCase
         $this->assertSame('QR Code do ativo :tag', __('assets.ui.qr_code_asset', ['tag' => ':tag'], 'pt_BR'));
         $this->assertSame('Assinar termo de responsabilidade', __('assets.ui.sign_term', [], 'pt_BR'));
         $this->assertSame('Entrega de ativo', __('assets.ui.delivery_asset', [], 'pt_BR'));
+        $this->assertSame('Salvar', __('assets.ui.save_generic', [], 'pt_BR'));
     }
 
     public function test_shared_and_seo_catalogs_are_available_in_portuguese(): void

@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** auditoria mobile de páginas públicas, autenticação, formulários, validações, anexos e detalhes preenchidos em 393 × 852 px e 768 × 1024 px; nenhuma regressão visual foi encontrada, views compiladas e suíte aprovada.
+> **Última validação:** auditoria mobile de páginas públicas, autenticação, formulários, validações, anexos, detalhes e tabelas preenchidas em 393 × 852 px e 768 × 1024 px; nenhuma regressão visual foi encontrada, views e assets compilados e suíte aprovada.
 
 ## Sumário
 
@@ -48,11 +48,13 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - Termos de Uso reorganizados em cards responsivos, com navegação jurídica consistente, data de atualização fixa, suporte para impressão e as cinco cláusulas existentes preservadas.
 - SLA público reorganizado com cards de prioridade, prazos de resposta e resolução, detalhes operacionais, plantão e navegação jurídica consistente.
 - Layout público com foco visível no botão do menu mobile, landmark de navegação semântico e ícone decorativo oculto para leitores de tela.
-- Auditoria mobile documentada em `docs/auditoria-mobile.md`, incluindo páginas renderizadas, áreas autenticadas revisadas e pendências para capturas com dados representativos.
+- Auditoria mobile documentada em `docs/auditoria-mobile.md`, incluindo páginas renderizadas, áreas autenticadas revisadas, tabelas preenchidas e pendências remanescentes.
 - Layout autenticado com topbar expansível em telas estreitas; cabeçalhos do Kanban, Wiki e Inventário adaptados para quebrar títulos e ações sem corte.
 - Detalhes de chamados Cliente/Admin e formulários principais foram capturados com dados temporários em mobile; o detalhe Admin usa a tradução correta de “Chamado” e não trunca o título em telas estreitas. Os formulários de chamados, ativos, visitas e Wiki também foram revisados até o fim em telas estreitas, sem overflow ou sobreposição. Validações e anexos foram conferidos com mensagens, previews, nomes longos, remoção e formato inválido.
 - A área Master foi capturada com 2FA confirmado em 393 × 852 px e 768 × 1024 px; o cabeçalho de Logs do Sistema foi adaptado para empilhar a ação de limpeza no mobile.
 - A gestão de usuários Master foi validada com tabela preenchida e modal de criação visível em 393 × 852 px e 768 × 1024 px.
+- As tabelas preenchidas de chamados, ativos e relatórios foram validadas nos mesmos viewports com rolagem horizontal interna controlada e sem overflow global; fornecedores e localizações permaneceram responsivos em cards.
+- Os modais de fornecedor, filial e setor exibem “Salvar”, enquanto o cadastro de ativos mantém “Salvar Ativo”. A tradução e as regressões correspondentes estão cobertas por testes.
 - Perfil, senha, sessões e autenticação em dois fatores quando aplicável.
 
 ### Atendimento administrativo
@@ -250,13 +252,13 @@ git diff --check
 A última suíte validada apresentou:
 
 - **159 testes aprovados**.
-- **722 asserções**.
+- **727 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.
 - Views Blade compiladas; as páginas públicas, a Política de Privacidade e os Termos de Uso foram validados com `php artisan view:cache`.
 - Rotas compiladas.
-- Build Vite concluído após as modernizações visuais das páginas públicas, das páginas jurídicas e da auditoria de acessibilidade do layout compartilhado.
+- Build Vite concluído após as modernizações visuais das páginas públicas, das páginas jurídicas, da auditoria de acessibilidade do layout compartilhado e da rodada de tabelas operacionais.
 - PHP lint executado nos arquivos alterados.
 - `git diff --check` aprovado.
 

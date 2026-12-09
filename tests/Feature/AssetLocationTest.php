@@ -123,7 +123,9 @@ class AssetLocationTest extends TestCase
             ->assertSee("\$dispatch('open-branch-form')", false)
             ->assertSee("\$dispatch('open-sector-form')", false)
             ->assertSee('@open-branch-form.window="showBranchForm = true"', false)
-            ->assertSee('@open-sector-form.window="showSectorForm = true"', false);
+            ->assertSee('@open-sector-form.window="showSectorForm = true"', false)
+            ->assertSee('Salvar', false)
+            ->assertDontSee('Salvar Ativo', false);
 
         $this->actingAs($admin)
             ->post(route('admin.inventory.locations.branches.store'), [

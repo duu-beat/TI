@@ -209,6 +209,7 @@ return [
         'responsible' => 'Responsável',
         'actions' => 'Ações',
         'save' => 'Salvar Ativo',
+        'save_generic' => 'Salvar',
         'cancel' => 'Cancelar',
         'add_to_inventory' => 'Adicionar ativo ao inventário de TI',
         'equipment_name' => 'Nome do equipamento',

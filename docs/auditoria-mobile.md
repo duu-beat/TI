@@ -1,6 +1,6 @@
 # Auditoria mobile
 
-**Atualizado em:** 8 de dezembro de 2026
+**Atualizado em:** 9 de dezembro de 2026
 **Viewport principal:** 393 × 852 px
 **Branch:** `main`
 
@@ -17,6 +17,10 @@ Na rodada seguinte, foram capturados detalhes de chamados preenchidos e formulá
 A área Master também foi capturada com uma sessão temporária e 2FA confirmado, em 393 × 852 px e 768 × 1024 px. Todas as seis telas ficaram sem overflow global. A gestão de usuários mantém a tabela em rolagem horizontal interna controlada, e o modal de “Novo Usuário” cabe inteiro nos dois viewports. A tela de Logs do Sistema tinha o botão “Limpar Arquivo” comprimido e sobreposto ao sino em 393 px; o cabeçalho passou a empilhar título e ação em telas estreitas, e a recaptura confirmou a correção.
 
 Na rodada de 8 de dezembro, os formulários de abertura de chamado do Cliente, criação de ativo, agendamento de visita e criação de artigo Wiki foram capturados autenticados em 393 × 852 px e 768 × 1024 px. Também foram inspecionadas as partes inferiores em 393 px, incluindo anexos, campos de observações e ações finais. Os quatro fluxos mantiveram os campos dentro da viewport, quebraram títulos e botões sem sobreposição e não apresentaram overflow horizontal global. Nenhuma alteração de frontend foi necessária nesta rodada.
+
+Na rodada de 9 de dezembro, as tabelas operacionais preenchidas foram capturadas em 393 × 852 px e 768 × 1024 px. Foram revisadas as listas de chamados do Cliente e Admin, ativos, fornecedores, filiais, setores e relatórios. O `scrollWidth` global permaneceu igual à largura da viewport em todas as telas. As tabelas administrativas mantiveram rolagem horizontal interna intencional, sem estourar o layout; os cards do Cliente, fornecedores e localizações permaneceram adequados em telas estreitas.
+
+Os filtros do relatório empilharam corretamente em 393 px. O botão “Filtrar Resultados” quebra em duas linhas, mas continua acessível. Os modais de fornecedor, filial e setor couberam integralmente na viewport. Foi corrigido o texto incorreto “Salvar Ativo” nesses três modais para “Salvar”, preservando “Salvar Ativo” no cadastro de ativos.
 
 ## Páginas renderizadas em 393 px
 
@@ -54,7 +58,7 @@ A renderização visual de dashboards, listas, formulários, detalhes preenchido
 
 Na rodada de estados, campos obrigatórios vazios exibiram mensagens legíveis sem estourar a viewport. O uploader manteve previews de imagem e arquivo, truncou nomes longos dentro dos cartões, permitiu remoção e exibiu formato inválido em alerta responsivo. Nenhuma alteração de frontend foi necessária.
 
-Próxima etapa recomendada: ampliar a cobertura autenticada para tabelas preenchidas e estados de validação específicos dos demais módulos.
+Próxima etapa recomendada: ampliar a cobertura autenticada para os módulos restantes e revisar estados de validação específicos que ainda não tenham captura representativa.
 
 ## Critério para novas correções
 

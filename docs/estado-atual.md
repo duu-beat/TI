@@ -1,8 +1,8 @@
 # Estado atual do projeto
 
-**Atualizado em:** 8 de dezembro de 2026
+**Atualizado em:** 9 de dezembro de 2026
 **Branch:** `main`  
-**Último avanço validado:** modernização visual das páginas públicas e revisões jurídicas iniciais da Política de Privacidade, dos Termos de Uso e do SLA
+**Último avanço validado:** auditoria mobile das tabelas operacionais preenchidas e correção dos rótulos dos modais de inventário
 
 ## Resumo
 
@@ -11,12 +11,12 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 ## Validações do último avanço
 
 - 159 testes aprovados.
-- 722 asserções executadas.
+- 727 asserções executadas.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação.
 - Views Blade compiladas com sucesso.
 - Rotas compiladas com sucesso.
-- Build Vite concluído após as modernizações visuais das páginas públicas, das páginas jurídicas e da auditoria de acessibilidade do layout compartilhado.
+- Build Vite concluído após as modernizações visuais das páginas públicas, das páginas jurídicas, da auditoria de acessibilidade do layout compartilhado e da rodada de tabelas operacionais.
 - PHP 8.3, Composer, extensões Laravel e GD instalados no ambiente de validação.
 - `composer install`, migrations SQLite de teste e `npm install` concluídos.
 - O teste da Home foi ajustado para a URL `livewire/livewire.min.js` emitida pela versão atual do Livewire.
@@ -56,6 +56,9 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - Os formulários de abertura de chamado, criação de ativo, agendamento de visita e criação de artigo Wiki foram capturados e revisados em 393 × 852 px e 768 × 1024 px, incluindo a parte inferior dos fluxos; não foi identificado overflow ou sobreposição que exigisse nova alteração.
 - Os estados de validação dos formulários de chamado e ativo foram capturados em 393 × 852 px; mensagens de campos obrigatórios permaneceram legíveis e dentro da viewport.
 - O uploader de chamados foi testado visualmente com imagem, arquivo de texto, nome longo e extensão inválida; previews, truncamento, remoção e alerta de formato permaneceram responsivos sem exigir alteração.
+- As tabelas preenchidas de chamados, ativos e relatórios foram capturadas em 393 × 852 px e 768 × 1024 px; o overflow global permaneceu igual à viewport e a rolagem horizontal ficou restrita aos contêineres de tabela.
+- Os cards de chamados do Cliente, fornecedores e localizações permaneceram responsivos, e os filtros do relatório empilharam em 393 px sem perder acessibilidade.
+- Os modais de fornecedor, filial e setor passaram a usar a tradução genérica “Salvar”; “Salvar Ativo” continua reservado ao cadastro de ativos. Testes de localização e regressão foram adicionados.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -91,8 +94,10 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - `php artisan test --filter=PublicPrivacyPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicTermsPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicSlaPageTest`: 1 teste aprovado e 19 asserções.
-- `php artisan test`: 156 testes aprovados, 7 ignorados e 706 asserções.
-- `git diff --check` aprovado após a alteração da Home.
+- `php artisan test`: 159 testes aprovados, 7 ignorados e 727 asserções.
+- `php artisan view:cache` concluído após a correção dos modais.
+- `npm run build` concluído; o único aviso foi a versão desatualizada do `caniuse-lite`.
+- `git diff --check` aprovado.
 - O Kanban carrega somente a mensagem mais recente e seus anexos por chamado, evitando carregar todo o histórico em memória.
 - Relatórios administrativos não carregam mais a relação de tags, que não é utilizada nas telas nem nas exportações.
 - Exportação CSV utiliza `lazy(500)` e grava os registros em fluxo, reduzindo o uso de memória em bases maiores.

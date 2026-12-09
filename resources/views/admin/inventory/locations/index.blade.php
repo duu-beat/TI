@@ -73,7 +73,7 @@
                     <input x-ref="branchName" name="name" required placeholder="{{ __('assets.locations.branch_name') }}" class="w-full rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3 text-white">
                     <input x-ref="branchCode" name="code" placeholder="{{ __('assets.locations.branch_code') }}" class="w-full rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3 text-white">
                     <input x-ref="branchAddress" name="address" placeholder="{{ __('assets.locations.branch_address') }}" class="w-full rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3 text-white">
-                    <div class="flex justify-end gap-3"><button type="button" @click="showBranchForm = false" class="rounded-xl px-4 py-2 text-sm font-semibold text-slate-400">{{ __('assets.ui.cancel') }}</button><button class="rounded-xl bg-cyan-600 px-5 py-2 text-sm font-bold text-white">{{ __('assets.ui.save') }}</button></div>
+                    <div class="flex justify-end gap-3"><button type="button" @click="showBranchForm = false" class="rounded-xl px-4 py-2 text-sm font-semibold text-slate-400">{{ __('assets.ui.cancel') }}</button><button class="rounded-xl bg-cyan-600 px-5 py-2 text-sm font-bold text-white">{{ __('assets.ui.save_generic') }}</button></div>
                 </form>
             </div>
         </div>
@@ -85,7 +85,7 @@
                     @csrf <input x-ref="sectorMethod" type="hidden" name="_method" value="POST">
                     <select x-ref="sectorBranch" name="branch_id" required class="w-full rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3 text-white"><option value="">{{ __('assets.locations.select_branch') }}</option>@foreach($branches as $branch)<option value="{{ $branch->id }}">{{ $branch->name }}</option>@endforeach</select>
                     <input x-ref="sectorName" name="name" required placeholder="{{ __('assets.locations.sector_name') }}" class="w-full rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3 text-white">
-                    <div class="flex justify-end gap-3"><button type="button" @click="showSectorForm = false" class="rounded-xl px-4 py-2 text-sm font-semibold text-slate-400">{{ __('assets.ui.cancel') }}</button><button class="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-bold text-white">{{ __('assets.ui.save') }}</button></div>
+                    <div class="flex justify-end gap-3"><button type="button" @click="showSectorForm = false" class="rounded-xl px-4 py-2 text-sm font-semibold text-slate-400">{{ __('assets.ui.cancel') }}</button><button class="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-bold text-white">{{ __('assets.ui.save_generic') }}</button></div>
                 </form>
             </div>
         </div>

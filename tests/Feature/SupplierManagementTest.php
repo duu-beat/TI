@@ -21,7 +21,9 @@ class SupplierManagementTest extends TestCase
             ->assertOk()
             ->assertSee(__('assets.suppliers.title'))
             ->assertSee("\$dispatch('open-supplier-form')", false)
-            ->assertSee('@open-supplier-form.window="showForm = true"', false);
+            ->assertSee('@open-supplier-form.window="showForm = true"', false)
+            ->assertSee('Salvar', false)
+            ->assertDontSee('Salvar Ativo', false);
 
         $this->actingAs($admin)
             ->post(route('admin.inventory.suppliers.store'), [
