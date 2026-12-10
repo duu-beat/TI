@@ -74,6 +74,25 @@ class LayoutAccessibilityTest extends TestCase
             ->assertDontSee('tickets.ui.ticket_singular', false);
     }
 
+    public function test_admin_workspaces_do_not_add_an_artificial_loading_delay(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('x-data="{ loaded: true }"', false)
+            ->assertSee('x-show="!loaded" x-cloak', false)
+            ->assertDontSee('setTimeout(() => loaded = true', false);
+
+        $this->actingAs($admin)
+            ->get(route('admin.tickets.index'))
+            ->assertOk()
+            ->assertSee('x-data="{ loaded: true }"', false)
+            ->assertSee('x-show="!loaded" x-cloak', false)
+            ->assertDontSee('setTimeout(() => loaded = true', false);
+    }
+
     public function test_master_system_logs_header_wraps_clear_action_on_mobile(): void
     {
         $master = User::factory()->create(['role' => User::ROLE_MASTER]);

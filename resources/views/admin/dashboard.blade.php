@@ -17,10 +17,10 @@
     </x-slot>
 
     {{-- WRAPPER COM ALPINE PARA O LOADING --}}
-    <div x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 500)" class="py-8">
+    <div x-data="{ loaded: true }" class="py-8">
         
         {{-- 💀 SKELETON LOADER (Simula o Dashboard) --}}
-        <div x-show="!loaded" class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-8 animate-pulse">
+        <div x-show="!loaded" x-cloak class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-8 animate-pulse">
             
             {{-- Skeleton Alerta --}}
             <div class="h-24 w-full bg-white/5 rounded-2xl border border-white/5"></div>

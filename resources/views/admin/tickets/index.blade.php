@@ -19,11 +19,11 @@
         </div>
     </x-slot>
 
-    <div x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 400)" class="py-8">
+    <div x-data="{ loaded: true }" class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             
             {{-- SKELETON LOADER --}}
-            <div x-show="!loaded" class="space-y-6 animate-pulse">
+            <div x-show="!loaded" x-cloak class="space-y-6 animate-pulse">
                 {{-- Filtros Skeleton --}}
                 <div class="h-16 bg-slate-900/50 rounded-2xl w-full border border-white/5"></div>
                 

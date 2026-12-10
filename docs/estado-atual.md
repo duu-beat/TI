@@ -1,8 +1,8 @@
 # Estado atual do projeto
 
-**Atualizado em:** 9 de dezembro de 2026
+**Atualizado em:** 10 de dezembro de 2026
 **Branch:** `main`  
-**Último avanço validado:** auditoria mobile das tabelas operacionais preenchidas e correção dos rótulos dos modais de inventário
+**Último avanço validado:** remoção de atrasos artificiais no dashboard e na listagem de chamados do Admin
 
 ## Resumo
 
@@ -56,6 +56,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - Os formulários de abertura de chamado, criação de ativo, agendamento de visita e criação de artigo Wiki foram capturados e revisados em 393 × 852 px e 768 × 1024 px, incluindo a parte inferior dos fluxos; não foi identificado overflow ou sobreposição que exigisse nova alteração.
 - Os estados de validação dos formulários de chamado e ativo foram capturados em 393 × 852 px; mensagens de campos obrigatórios permaneceram legíveis e dentro da viewport.
 - O uploader de chamados foi testado visualmente com imagem, arquivo de texto, nome longo e extensão inválida; previews, truncamento, remoção e alerta de formato permaneceram responsivos sem exigir alteração.
+- O dashboard e a listagem de chamados do Admin deixaram de aguardar 500 ms e 400 ms artificialmente antes de mostrar conteúdo já renderizado pelo servidor; o skeleton continua disponível como fallback durante a inicialização do Alpine.
+- O teste `LayoutAccessibilityTest` ganhou regressão para impedir o retorno do atraso artificial nas duas telas.
 - As tabelas preenchidas de chamados, ativos e relatórios foram capturadas em 393 × 852 px e 768 × 1024 px; o overflow global permaneceu igual à viewport e a rolagem horizontal ficou restrita aos contêineres de tabela.
 - Os cards de chamados do Cliente, fornecedores e localizações permaneceram responsivos, e os filtros do relatório empilharam em 393 px sem perder acessibilidade.
 - Os modais de fornecedor, filial e setor passaram a usar a tradução genérica “Salvar”; “Salvar Ativo” continua reservado ao cadastro de ativos. Testes de localização e regressão foram adicionados.
@@ -94,7 +96,7 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - `php artisan test --filter=PublicPrivacyPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicTermsPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicSlaPageTest`: 1 teste aprovado e 19 asserções.
-- `php artisan test`: 159 testes aprovados, 7 ignorados e 727 asserções.
+- `php artisan test`: 160 testes aprovados, 7 ignorados e 735 asserções.
 - `php artisan view:cache` concluído após a correção dos modais.
 - `npm run build` concluído; o único aviso foi a versão desatualizada do `caniuse-lite`.
 - `git diff --check` aprovado.

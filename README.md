@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** auditoria mobile de páginas públicas, autenticação, formulários, validações, anexos, detalhes e tabelas preenchidas em 393 × 852 px e 768 × 1024 px; nenhuma regressão visual foi encontrada, views e assets compilados e suíte aprovada.
+> **Última validação:** auditoria mobile de páginas públicas, autenticação, formulários, validações, anexos, detalhes e tabelas preenchidas, além da remoção de atrasos artificiais no Admin; nenhuma regressão visual foi encontrada e a suíte foi aprovada.
 
 ## Sumário
 
@@ -252,7 +252,7 @@ git diff --check
 A última suíte validada apresentou:
 
 - **159 testes aprovados**.
-- **727 asserções**.
+- **735 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.
@@ -270,6 +270,7 @@ Os testes cobrem autenticação, autorização, IDOR, chamados, anexos, inventá
 
 - [Estado atual](docs/estado-atual.md) — estado real, validações, segurança, pendências e roadmap.
 - [Auditoria mobile](docs/auditoria-mobile.md) — evidências da revisão responsiva, correções aplicadas e próxima etapa autenticada.
+- [Auditoria arquitetural](docs/auditoria-arquitetural-2026-12.md) — diagnóstico de frontend, backend, desempenho, UX, acessibilidade, operação e roadmap priorizado.
 - [Análise MySQL/MariaDB](docs/analise-mysql-mariadb.md) — auditoria estática de compatibilidade.
 - [Acessibilidade implementada](ACESSIBILIDADE_IMPLEMENTADA.md).
 - [Melhorias implementadas](MELHORIAS_IMPLEMENTADAS.md).
