@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** auditoria mobile de páginas públicas, autenticação, formulários, validações, anexos, detalhes e tabelas preenchidas, além da remoção de atrasos artificiais no Admin; nenhuma regressão visual foi encontrada e a suíte foi aprovada.
+> **Última validação:** padronização inicial da listagem de chamados do Admin, com filtros avançados responsivos, correção do filtro sem responsável e suíte completa aprovada.
 
 ## Sumário
 
@@ -60,7 +60,8 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 ### Atendimento administrativo
 
 - Lista de chamados e quadro Kanban.
-- Filtros por status, prioridade, categoria e responsável.
+- Filtros por status, prioridade, categoria, responsável, tag, período, chamados abertos e SLA vencido.
+- Painel de filtros avançados responsivo, com preservação dos parâmetros na URL e limpeza completa dos filtros.
 - Atribuição, escalação e alteração de status.
 - Mensagens públicas e notas internas.
 - Checklists de atendimento.
@@ -251,8 +252,8 @@ git diff --check
 
 A última suíte validada apresentou:
 
-- **159 testes aprovados**.
-- **735 asserções**.
+- **161 testes aprovados**.
+- **740 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.

@@ -19,7 +19,7 @@
         </div>
     </x-slot>
 
-    <div x-data="{ loaded: true }" class="py-8">
+    <div x-data="{ loaded: true, advancedFilters: {{ request()->hasAny(['priority', 'category', 'assigned_to', 'tag', 'date_from', 'date_to', 'sla_overdue', 'open_only']) ? 'true' : 'false' }} }" class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             
             {{-- SKELETON LOADER --}}
@@ -54,7 +54,8 @@
 
                 {{-- PAINEL DE CONTROLE (Filtros) --}}
                 <div class="sticky top-0 z-20 rounded-2xl bg-slate-900/90 backdrop-blur-xl border border-white/10 shadow-2xl p-2">
-                    <form method="GET" action="{{ route('admin.tickets.index') }}" class="flex flex-col md:flex-row gap-2">
+                    <form method="GET" action="{{ route('admin.tickets.index') }}" class="space-y-2">
+                        <div class="flex flex-col md:flex-row gap-2">
                         
                         {{-- Busca --}}
                         <div class="relative flex-1 group">
@@ -82,12 +83,88 @@
                             </select>
                         </div>
 
+                        {{-- Prioridade principal --}}
+                        <div class="relative w-full md:w-52 group">
+                            <label for="priority" class="sr-only">{{ __('tickets.ui.priority_filter') }}</label>
+                            <select id="priority" name="priority"
+                                    class="w-full px-3 py-2.5 rounded-xl bg-slate-950/50 border border-white/5 text-slate-200 focus:border-indigo-500/50 focus:bg-slate-900 focus:ring-2 focus:ring-indigo-500/20 outline-none transition cursor-pointer text-sm">
+                                <option value="" class="bg-slate-900">{{ __('tickets.ui.all_priorities') }}</option>
+                                @foreach($priorities as $priority)
+                                    <option value="{{ $priority->value }}" class="bg-slate-900" {{ request('priority') == $priority->value ? 'selected' : '' }}>
+                                        {{ $priority->label() }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <button type="button" @click="advancedFilters = !advancedFilters"
+                                :aria-expanded="advancedFilters.toString()"
+                                aria-controls="advanced-ticket-filters"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 transition text-sm font-semibold">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18m9-9H3" /></svg>
+                            <span>{{ __('tickets.ui.advanced_filters') }}</span>
+                        </button>
+
                         {{-- Botão Limpar --}}
-                        @if(request()->hasAny(['search', 'status']))
-                            <a href="{{ route('admin.tickets.index') }}" class="px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 hover:text-red-300 transition flex items-center justify-center" title="{{ __('tickets.ui.clear_filters') }}">
+                        @if(request()->hasAny(['search', 'status', 'priority', 'category', 'assigned_to', 'tag', 'date_from', 'date_to', 'sla_overdue', 'open_only']))
+                            <a href="{{ route('admin.tickets.index') }}" class="px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 hover:text-red-300 transition flex items-center justify-center" title="{{ __('tickets.ui.clear_filters') }}" aria-label="{{ __('tickets.ui.clear_filters') }}">
                                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                             </a>
                         @endif
+                        </div>
+
+                        <div id="advanced-ticket-filters" x-show="advancedFilters" x-cloak x-transition
+                             class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 border-t border-white/5 pt-3">
+                            <div>
+                                <label for="category" class="block text-xs font-semibold text-slate-400 mb-1">{{ __('tickets.ui.category') }}</label>
+                                <input id="category" type="text" name="category" value="{{ request('category') }}"
+                                       placeholder="{{ __('tickets.ui.category') }}"
+                                       class="w-full px-3 py-2 rounded-lg bg-slate-950/50 border border-white/5 text-slate-200 focus:border-indigo-500/50 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="assigned_to" class="block text-xs font-semibold text-slate-400 mb-1">{{ __('tickets.ui.assignee_filter') }}</label>
+                                <select id="assigned_to" name="assigned_to" class="w-full px-3 py-2 rounded-lg bg-slate-950/50 border border-white/5 text-slate-200 focus:border-indigo-500/50 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm">
+                                    <option value="">{{ __('tickets.ui.all_assignees') }}</option>
+                                    <option value="unassigned" {{ request('assigned_to') === 'unassigned' ? 'selected' : '' }}>{{ __('tickets.ui.unassigned') }}</option>
+                                    @foreach($admins as $admin)
+                                        <option value="{{ $admin->id }}" {{ (string) request('assigned_to') === (string) $admin->id ? 'selected' : '' }}>{{ $admin->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div>
+                                <label for="tag" class="block text-xs font-semibold text-slate-400 mb-1">{{ __('tickets.ui.tag_filter') }}</label>
+                                <select id="tag" name="tag" class="w-full px-3 py-2 rounded-lg bg-slate-950/50 border border-white/5 text-slate-200 focus:border-indigo-500/50 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm">
+                                    <option value="">{{ __('tickets.ui.all_tags') }}</option>
+                                    @foreach($tags as $tag)
+                                        <option value="{{ $tag->id }}" {{ (string) request('tag') === (string) $tag->id ? 'selected' : '' }}>{{ $tag->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label for="date_from" class="block text-xs font-semibold text-slate-400 mb-1">{{ __('tickets.ui.date_from') }}</label>
+                                    <input id="date_from" type="date" name="date_from" value="{{ request('date_from') }}" class="w-full px-2 py-2 rounded-lg bg-slate-950/50 border border-white/5 text-slate-200 focus:border-indigo-500/50 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="date_to" class="block text-xs font-semibold text-slate-400 mb-1">{{ __('tickets.ui.date_to') }}</label>
+                                    <input id="date_to" type="date" name="date_to" value="{{ request('date_to') }}" class="w-full px-2 py-2 rounded-lg bg-slate-950/50 border border-white/5 text-slate-200 focus:border-indigo-500/50 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm">
+                                </div>
+                            </div>
+                            <fieldset class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center gap-4">
+                                <legend class="sr-only">{{ __('tickets.ui.operational_filters') }}</legend>
+                                <label class="inline-flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
+                                    <input type="checkbox" name="open_only" value="1" {{ request()->boolean('open_only') ? 'checked' : '' }} class="rounded border-white/20 bg-slate-950 text-indigo-500 focus:ring-indigo-500/30">
+                                    {{ __('tickets.ui.open_only') }}
+                                </label>
+                                <label class="inline-flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
+                                    <input type="checkbox" name="sla_overdue" value="1" {{ request()->boolean('sla_overdue') ? 'checked' : '' }} class="rounded border-white/20 bg-slate-950 text-indigo-500 focus:ring-indigo-500/30">
+                                    {{ __('tickets.ui.sla_overdue') }}
+                                </label>
+                            </fieldset>
+                            <button type="submit" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white transition text-sm font-bold">
+                                {{ __('tickets.ui.apply_filters') }}
+                            </button>
+                        </div>
                     </form>
                 </div>
 
@@ -189,7 +266,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="6" class="px-6 py-12 text-center">
+                                        <td colspan="7" class="px-6 py-12 text-center">
                                             <div class="flex flex-col items-center justify-center">
                                                 <div class="h-16 w-16 bg-slate-800/50 rounded-full flex items-center justify-center mb-4 border border-white/5">
                                                     <svg class="w-8 h-8 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>

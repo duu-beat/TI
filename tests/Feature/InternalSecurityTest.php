@@ -163,6 +163,27 @@ class InternalSecurityTest extends TestCase
             ->assertDontSee($resolvedTicket->subject);
     }
 
+    public function test_admin_unassigned_filter_returns_only_tickets_without_assignee(): void
+    {
+        $admin = User::factory()->create([
+            'role' => User::ROLE_ADMIN,
+            'email_verified_at' => now(),
+        ]);
+        $client = User::factory()->create(['role' => User::ROLE_CLIENT]);
+        $agent = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $unassigned = $this->makeTicket($client, ['subject' => 'Chamado sem responsável']);
+        $assigned = $this->makeTicket($client, [
+            'subject' => 'Chamado com responsável',
+            'assigned_to' => $agent->id,
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.tickets.index', ['assigned_to' => 'unassigned']))
+            ->assertOk()
+            ->assertSee($unassigned->subject)
+            ->assertDontSee($assigned->subject);
+    }
+
     public function test_kanban_eager_loads_only_the_latest_message_and_attachments(): void
     {
         $admin = User::factory()->create([

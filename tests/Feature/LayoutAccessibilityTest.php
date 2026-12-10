@@ -88,8 +88,10 @@ class LayoutAccessibilityTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.tickets.index'))
             ->assertOk()
-            ->assertSee('x-data="{ loaded: true }"', false)
+            ->assertSee('x-data="{ loaded: true, advancedFilters:', false)
             ->assertSee('x-show="!loaded" x-cloak', false)
+            ->assertSee('id="advanced-ticket-filters"', false)
+            ->assertSee('colspan="7"', false)
             ->assertDontSee('setTimeout(() => loaded = true', false);
     }
 

@@ -173,7 +173,9 @@ class Ticket extends Model
 
         // Filtro por responsável
         $query->when($filters['assigned_to'] ?? null, function ($q, $assignedTo) {
-            $q->where('assigned_to', $assignedTo);
+            $assignedTo === 'unassigned'
+                ? $q->whereNull('assigned_to')
+                : $q->where('assigned_to', $assignedTo);
         });
 
         // Filtro por tags
