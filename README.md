@@ -55,6 +55,7 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - A gestão de usuários Master foi validada com tabela preenchida e modal de criação visível em 393 × 852 px e 768 × 1024 px.
 - As tabelas preenchidas de chamados, ativos e relatórios foram validadas nos mesmos viewports com rolagem horizontal interna controlada e sem overflow global; fornecedores e localizações permaneceram responsivos em cards.
 - Os modais de fornecedor, filial e setor exibem “Salvar”, enquanto o cadastro de ativos mantém “Salvar Ativo”. A tradução e as regressões correspondentes estão cobertas por testes.
+- O histórico de escalações do detalhe Admin permanece dentro do documento HTML e do painel operacional, com regressão automatizada para impedir que o bloco volte a ficar fora do layout.
 - Perfil, senha, sessões e autenticação em dois fatores quando aplicável.
 
 ### Atendimento administrativo

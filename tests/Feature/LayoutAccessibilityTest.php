@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Ticket;
+use App\Models\TicketEscalationEvent;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -72,6 +73,34 @@ class LayoutAccessibilityTest extends TestCase
             ->assertSee('Chamado #' . $ticket->id, false)
             ->assertSee('break-words text-lg font-bold text-white sm:text-xl', false)
             ->assertDontSee('tickets.ui.ticket_singular', false);
+    }
+
+    public function test_admin_ticket_details_render_escalation_history_inside_the_document(): void
+    {
+        $client = User::factory()->create(['role' => User::ROLE_CLIENT]);
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $ticket = Ticket::factory()->create(['user_id' => $client->id]);
+
+        TicketEscalationEvent::create([
+            'ticket_id' => $ticket->id,
+            'target_role' => 'master',
+            'trigger' => 'manual',
+            'recipient_count' => 1,
+            'recipient_snapshot' => [['name' => 'Equipe de Segurança']],
+            'rule_snapshot' => ['category' => 'Hardware', 'priority' => 'high'],
+            'triggered_at' => now(),
+        ]);
+
+        $content = $this->actingAs($admin)
+            ->get(route('admin.tickets.show', $ticket))
+            ->assertOk()
+            ->assertSee('ticket-escalation-history-title', false)
+            ->getContent();
+
+        $this->assertLessThan(
+            strpos($content, '</html>'),
+            strpos($content, 'Histórico de escalações')
+        );
     }
 
     public function test_admin_workspaces_do_not_add_an_artificial_loading_delay(): void

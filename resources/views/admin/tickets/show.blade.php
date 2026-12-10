@@ -143,6 +143,21 @@
                     </section>
 
                     <section class="rounded-3xl border border-white/10 bg-slate-900/65 p-5 shadow-xl shadow-slate-950/20 backdrop-blur-xl sm:p-6"><div class="border-b border-white/5 pb-4"><p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">{{ __('tickets.ui.context') }}</p><h2 class="mt-1 text-sm font-bold text-white">Histórico rápido</h2></div><dl class="mt-4 space-y-2 text-xs"><div class="flex justify-between gap-4"><dt class="text-slate-500">Criado em</dt><dd class="text-right text-slate-300">{{ $ticket->created_at->format('d/m/Y H:i') }}</dd></div><div class="flex justify-between gap-4"><dt class="text-slate-500">Última mensagem</dt><dd class="text-right text-slate-300">{{ $ticket->updated_at->diffForHumans() }}</dd></div>@if(isset($clientHistory['last_ticket']))<div class="mt-3 border-t border-white/5 pt-3"><dt class="mb-2 text-slate-500">Chamado anterior</dt><dd><a href="{{ route('admin.tickets.show', $clientHistory['last_ticket']) }}" class="flex items-center justify-between gap-2 rounded-xl border border-white/5 bg-slate-950/35 px-3 py-2.5 text-indigo-200 transition hover:border-indigo-400/25 hover:bg-indigo-500/[0.06]"><span class="font-mono text-[11px]">#{{ $clientHistory['last_ticket']->id }}</span><span class="min-w-0 flex-1 truncate text-right text-xs">{{ \Illuminate\Support\Str::limit($clientHistory['last_ticket']->subject, 24) }}</span></a></dd></div>@endif</dl></section>
+                    @if($ticket->escalationEvents->isNotEmpty())
+                        <section class="rounded-3xl border border-rose-400/20 bg-slate-900/65 p-5 shadow-xl shadow-slate-950/20 backdrop-blur-xl sm:p-6" aria-labelledby="ticket-escalation-history-title">
+                            <div class="border-b border-rose-400/15 pb-4"><p class="text-[10px] font-bold uppercase tracking-[0.16em] text-rose-300">Rastreabilidade</p><h2 id="ticket-escalation-history-title" class="mt-1 text-sm font-bold text-white">Histórico de escalações</h2></div>
+                            <div class="mt-4 space-y-4">
+                                @foreach($ticket->escalationEvents as $event)
+                                    @php($ruleSnapshot = $event->rule_snapshot ?? [])
+                                    <article class="rounded-2xl border border-white/5 bg-slate-950/35 p-3.5">
+                                        <div class="flex items-start justify-between gap-3"><div><p class="text-xs font-bold text-white">{{ $event->trigger_label }}</p><p class="mt-1 text-[10px] text-slate-500">{{ $event->triggered_at?->format('d/m/Y H:i') }}</p></div><span class="rounded-md border border-rose-400/20 bg-rose-500/10 px-2 py-1 text-[9px] font-bold text-rose-200">{{ $event->target_label }}</span></div>
+                                        <dl class="mt-3 space-y-1.5 text-[11px]"><div class="flex justify-between gap-3"><dt class="text-slate-500">Categoria</dt><dd class="text-right text-slate-300">{{ $ruleSnapshot['category'] ?? '' ?: 'Todas as categorias' }}</dd></div>@if(!empty($ruleSnapshot['priority']))<div class="flex justify-between gap-3"><dt class="text-slate-500">Prioridade</dt><dd class="text-right text-slate-300">{{ \App\Enums\TicketPriority::from($ruleSnapshot['priority'])->label() }}</dd></div>@endif@if(!empty($ruleSnapshot['escalate_after_minutes']))<div class="flex justify-between gap-3"><dt class="text-slate-500">Prazo configurado</dt><dd class="text-right text-slate-300">{{ $ruleSnapshot['escalate_after_minutes'] }} minutos</dd></div>@endif<div class="flex justify-between gap-3"><dt class="text-slate-500">Destinatários</dt><dd class="text-right text-slate-300">{{ $event->recipient_count }}</dd></div></dl>
+                                        @if(!empty($event->recipient_snapshot))<div class="mt-3 border-t border-white/5 pt-2 text-[10px] text-slate-500">@foreach($event->recipient_snapshot as $recipient)<span class="mr-2 inline-block">{{ $recipient['name'] ?? 'Usuário' }}</span>@endforeach</div>@endif
+                                    </article>
+                                @endforeach
+                            </div>
+                        </section>
+                    @endif
                 </aside>
             </div>
         </div>
@@ -224,18 +239,3 @@
         @endif
     </main>
 </x-app-layout>
-                    @if($ticket->escalationEvents->isNotEmpty())
-                        <section class="rounded-3xl border border-rose-400/20 bg-slate-900/65 p-5 shadow-xl shadow-slate-950/20 backdrop-blur-xl sm:p-6">
-                            <div class="border-b border-rose-400/15 pb-4"><p class="text-[10px] font-bold uppercase tracking-[0.16em] text-rose-300">Rastreabilidade</p><h2 class="mt-1 text-sm font-bold text-white">Histórico de escalações</h2></div>
-                            <div class="mt-4 space-y-4">
-                                @foreach($ticket->escalationEvents as $event)
-                                    @php($ruleSnapshot = $event->rule_snapshot ?? [])
-                                    <article class="rounded-2xl border border-white/5 bg-slate-950/35 p-3.5">
-                                        <div class="flex items-start justify-between gap-3"><div><p class="text-xs font-bold text-white">{{ $event->trigger_label }}</p><p class="mt-1 text-[10px] text-slate-500">{{ $event->triggered_at?->format('d/m/Y H:i') }}</p></div><span class="rounded-md border border-rose-400/20 bg-rose-500/10 px-2 py-1 text-[9px] font-bold text-rose-200">{{ $event->target_label }}</span></div>
-                                        <dl class="mt-3 space-y-1.5 text-[11px]"><div class="flex justify-between gap-3"><dt class="text-slate-500">Categoria</dt><dd class="text-right text-slate-300">{{ $ruleSnapshot['category'] ?? '' ?: 'Todas as categorias' }}</dd></div>@if(!empty($ruleSnapshot['priority']))<div class="flex justify-between gap-3"><dt class="text-slate-500">Prioridade</dt><dd class="text-right text-slate-300">{{ \App\Enums\TicketPriority::from($ruleSnapshot['priority'])->label() }}</dd></div>@endif@if(!empty($ruleSnapshot['escalate_after_minutes']))<div class="flex justify-between gap-3"><dt class="text-slate-500">Prazo configurado</dt><dd class="text-right text-slate-300">{{ $ruleSnapshot['escalate_after_minutes'] }} minutos</dd></div>@endif<div class="flex justify-between gap-3"><dt class="text-slate-500">Destinatários</dt><dd class="text-right text-slate-300">{{ $event->recipient_count }}</dd></div></dl>
-                                        @if(!empty($event->recipient_snapshot))<div class="mt-3 border-t border-white/5 pt-2 text-[10px] text-slate-500">@foreach($event->recipient_snapshot as $recipient)<span class="mr-2 inline-block">{{ $recipient['name'] ?? 'Usuário' }}</span>@endforeach</div>@endif
-                                    </article>
-                                @endforeach
-                            </div>
-                        </section>
-                    @endif

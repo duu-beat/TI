@@ -64,6 +64,7 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - As tabelas preenchidas de chamados, ativos e relatórios foram capturadas em 393 × 852 px e 768 × 1024 px; o overflow global permaneceu igual à viewport e a rolagem horizontal ficou restrita aos contêineres de tabela.
 - Os cards de chamados do Cliente, fornecedores e localizações permaneceram responsivos, e os filtros do relatório empilharam em 393 px sem perder acessibilidade.
 - Os modais de fornecedor, filial e setor passaram a usar a tradução genérica “Salvar”; “Salvar Ativo” continua reservado ao cadastro de ativos. Testes de localização e regressão foram adicionados.
+- O histórico de escalações da tela de detalhes do chamado Admin foi reposicionado para dentro do painel operacional e recebeu landmark acessível; antes, o bloco estava após o fechamento de `<x-app-layout>` e podia ficar fora do documento renderizado.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
