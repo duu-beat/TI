@@ -72,6 +72,9 @@ class LayoutAccessibilityTest extends TestCase
             ->assertOk()
             ->assertSee('Chamado #' . $ticket->id, false)
             ->assertSee('break-words text-lg font-bold text-white sm:text-xl', false)
+            ->assertSee('role="tablist" aria-label="Modo de resposta"', false)
+            ->assertSee('aria-label="Compositor de resposta"', false)
+            ->assertSee('max-h-[70vh] overflow-y-auto', false)
             ->assertDontSee('tickets.ui.ticket_singular', false);
     }
 

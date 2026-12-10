@@ -56,6 +56,7 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - As tabelas preenchidas de chamados, ativos e relatórios foram validadas nos mesmos viewports com rolagem horizontal interna controlada e sem overflow global; fornecedores e localizações permaneceram responsivos em cards.
 - Os modais de fornecedor, filial e setor exibem “Salvar”, enquanto o cadastro de ativos mantém “Salvar Ativo”. A tradução e as regressões correspondentes estão cobertas por testes.
 - O histórico de escalações do detalhe Admin permanece dentro do documento HTML e do painel operacional, com regressão automatizada para impedir que o bloco volte a ficar fora do layout.
+- O compositor de respostas do detalhe Admin limita a altura no mobile, usa rolagem interna para anexos e sugestões, e expõe abas, região, erros e campos com semântica acessível.
 - Perfil, senha, sessões e autenticação em dois fatores quando aplicável.
 
 ### Atendimento administrativo
@@ -253,8 +254,8 @@ git diff --check
 
 A última suíte validada apresentou:
 
-- **161 testes aprovados**.
-- **740 asserções**.
+- **162 testes aprovados**.
+- **746 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.
