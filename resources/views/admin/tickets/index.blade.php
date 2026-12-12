@@ -12,7 +12,9 @@
             
             {{-- Botão Relatório --}}
             <a href="{{ route('admin.tickets.report') }}" target="_blank"
-               class="group flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-white/10 rounded-xl text-sm font-bold text-white transition hover:shadow-lg">
+               rel="noopener noreferrer"
+               class="group flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-white/10 rounded-xl text-sm font-bold text-white transition hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+               aria-label="{{ __('tickets.ui.report') }} (abre em nova aba)">
                 <svg class="w-4 h-4 text-slate-400 group-hover:text-white transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                 <span>{{ __('tickets.ui.report') }}</span>
             </a>
@@ -62,17 +64,21 @@
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500 group-focus-within:text-indigo-400 transition">
                                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                             </div>
-                            <input type="text" name="search" value="{{ request('search') }}" 
+                            <label for="admin-ticket-search" class="sr-only">{{ __('tickets.ui.search_admin_placeholder') }}</label>
+                            <input id="admin-ticket-search" type="text" name="search" value="{{ request('search') }}"
                                    placeholder="{{ __('tickets.ui.search_admin_placeholder') }}"
+                                   autocomplete="off"
                                    class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/50 border border-white/5 text-slate-200 focus:border-indigo-500/50 focus:bg-slate-900 focus:ring-2 focus:ring-indigo-500/20 outline-none transition placeholder-slate-600 text-sm">
                         </div>
 
                         {{-- Filtro Status --}}
                         <div class="relative w-full md:w-56 group">
+                            <label for="status" class="sr-only">{{ __('tickets.ui.status_label') }}</label>
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500 group-focus-within:text-indigo-400 transition">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
                             </div>
                             <select name="status" onchange="this.form.submit()" 
+                                    id="status"
                                     class="w-full pl-10 pr-8 py-2.5 rounded-xl bg-slate-950/50 border border-white/5 text-slate-200 focus:border-indigo-500/50 focus:bg-slate-900 focus:ring-2 focus:ring-indigo-500/20 outline-none transition cursor-pointer appearance-none text-sm">
                                 <option value="" class="bg-slate-900">{{ __('tickets.ui.all_statuses') }}</option>
                                 @foreach(\App\Enums\TicketStatus::cases() as $status)
@@ -100,14 +106,14 @@
                         <button type="button" @click="advancedFilters = !advancedFilters"
                                 :aria-expanded="advancedFilters.toString()"
                                 aria-controls="advanced-ticket-filters"
-                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 transition text-sm font-semibold">
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 transition text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18m9-9H3" /></svg>
                             <span>{{ __('tickets.ui.advanced_filters') }}</span>
                         </button>
 
                         {{-- Botão Limpar --}}
                         @if(request()->hasAny(['search', 'status', 'priority', 'category', 'assigned_to', 'tag', 'date_from', 'date_to', 'sla_overdue', 'open_only']))
-                            <a href="{{ route('admin.tickets.index') }}" class="px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 hover:text-red-300 transition flex items-center justify-center" title="{{ __('tickets.ui.clear_filters') }}" aria-label="{{ __('tickets.ui.clear_filters') }}">
+                            <a href="{{ route('admin.tickets.index') }}" class="px-4 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 hover:text-red-300 transition flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300" title="{{ __('tickets.ui.clear_filters') }}" aria-label="{{ __('tickets.ui.clear_filters') }}">
                                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                             </a>
                         @endif
@@ -161,7 +167,7 @@
                                     {{ __('tickets.ui.sla_overdue') }}
                                 </label>
                             </fieldset>
-                            <button type="submit" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white transition text-sm font-bold">
+                            <button type="submit" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white transition text-sm font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300">
                                 {{ __('tickets.ui.apply_filters') }}
                             </button>
                         </div>
@@ -172,15 +178,16 @@
                 <div class="rounded-2xl border border-white/10 bg-slate-900/60 overflow-hidden shadow-xl">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
+                            <caption class="sr-only">{{ __('tickets.ui.manage') }}</caption>
                             <thead>
                                 <tr class="bg-white/5 border-b border-white/5 text-xs uppercase tracking-wider text-slate-400 font-bold">
-                                    <th class="px-6 py-4 w-20">ID</th>
-                                    <th class="px-6 py-4">{{ __('tickets.ui.requester') }}</th>
-                                    <th class="px-6 py-4">{{ __('tickets.ui.subject') }}</th>
-                                    <th class="px-6 py-4">{{ __('tickets.ui.priority_label') }}</th>
-                                    <th class="px-6 py-4">{{ __('tickets.ui.status_label') }}</th>
-                                    <th class="px-6 py-4">{{ __('tickets.ui.sla') }}</th>
-                                    <th class="px-6 py-4 text-right">{{ __('tickets.ui.actions') }}</th>
+                                    <th scope="col" class="px-6 py-4 w-20">ID</th>
+                                    <th scope="col" class="px-6 py-4">{{ __('tickets.ui.requester') }}</th>
+                                    <th scope="col" class="px-6 py-4">{{ __('tickets.ui.subject') }}</th>
+                                    <th scope="col" class="px-6 py-4">{{ __('tickets.ui.priority_label') }}</th>
+                                    <th scope="col" class="px-6 py-4">{{ __('tickets.ui.status_label') }}</th>
+                                    <th scope="col" class="px-6 py-4">{{ __('tickets.ui.sla') }}</th>
+                                    <th scope="col" class="px-6 py-4 text-right">{{ __('tickets.ui.actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-white/5 text-sm">
@@ -258,7 +265,8 @@
                                         {{-- Ações --}}
                                         <td class="px-6 py-4 text-right">
                                             <a href="{{ route('admin.tickets.show', $ticket) }}" 
-                                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500 text-indigo-400 hover:text-white border border-indigo-500/20 transition-all text-xs font-bold uppercase tracking-wide">
+                                               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500 text-indigo-400 hover:text-white border border-indigo-500/20 transition-all text-xs font-bold uppercase tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+                                               aria-label="{{ __('tickets.ui.manage_action') }} chamado #{{ $ticket->id }}">
                                                 <span>{{ __('tickets.ui.manage_action') }}</span>
                                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                                             </a>

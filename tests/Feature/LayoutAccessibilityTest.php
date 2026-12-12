@@ -131,6 +131,12 @@ class LayoutAccessibilityTest extends TestCase
             ->assertSee('x-show="!loaded" x-cloak', false)
             ->assertSee('id="advanced-ticket-filters"', false)
             ->assertSee('colspan="7"', false)
+            ->assertSee('id="admin-ticket-search"', false)
+            ->assertSee('id="status"', false)
+            ->assertSee('<caption class="sr-only">Gerenciar Chamados</caption>', false)
+            ->assertSee('scope="col"', false)
+            ->assertSee('rel="noopener noreferrer"', false)
+            ->assertSee('focus-visible:ring-2 focus-visible:ring-indigo-300', false)
             ->assertDontSee('setTimeout(() => loaded = true', false);
     }
 
