@@ -68,6 +68,7 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - O compositor de respostas do detalhe Admin passou a ter limite de altura e rolagem interna no mobile, abas pública/interna com semântica de tab, região nomeada, mensagens de erro anunciadas e campos de mensagem/anexo com rótulos acessíveis.
 - O painel lateral de operação recebeu hierarquia semântica, título associado, menu de mesclagem com `aria-expanded`, fechamento por Escape e limite de largura no mobile; o modal de tags passou a declarar `role="dialog"`, `aria-modal` e título associado.
 - A timeline de mensagens do detalhe Admin deixou de usar `x-html` para conteúdo enviado pelos usuários; as mensagens agora são renderizadas com `x-text`, preservando quebras de linha e evitando interpretação de HTML/scripts. Itens e anexos receberam rótulos acessíveis e quebra de palavras no mobile.
+- A timeline do portal do Cliente recebeu a mesma proteção: mensagens públicas usam `x-text`, preservam quebras de linha, aceitam textos longos no mobile e anexos possuem rótulos acessíveis. O fluxo de resposta e o Echo foram preservados.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -103,7 +104,7 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - `php artisan test --filter=PublicPrivacyPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicTermsPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicSlaPageTest`: 1 teste aprovado e 19 asserções.
-- `php artisan test`: 162 testes aprovados, 7 ignorados e 753 asserções.
+- `php artisan test`: 162 testes aprovados, 7 ignorados e 756 asserções.
 - `php artisan view:cache` concluído após a correção dos modais.
 - `npm run build` concluído; o único aviso foi a versão desatualizada do `caniuse-lite`.
 - `git diff --check` aprovado.

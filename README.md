@@ -59,6 +59,7 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - O compositor de respostas do detalhe Admin limita a altura no mobile, usa rolagem interna para anexos e sugestões, e expõe abas, região, erros e campos com semântica acessível.
 - O painel lateral do detalhe Admin possui hierarquia semântica, menu de mesclagem acessível e limitado à viewport, além de modal de tags identificado para tecnologias assistivas.
 - A timeline do detalhe Admin renderiza mensagens com texto seguro, preserva quebras de linha e impede que HTML/scripts enviados no conteúdo sejam interpretados; anexos e itens têm rótulos acessíveis.
+- A timeline do portal do Cliente segue o mesmo padrão seguro e responsivo, com `x-text`, preservação de quebras de linha, suporte a textos longos e rótulos acessíveis nos anexos.
 - Perfil, senha, sessões e autenticação em dois fatores quando aplicável.
 
 ### Atendimento administrativo
@@ -257,7 +258,7 @@ git diff --check
 A última suíte validada apresentou:
 
 - **162 testes aprovados**.
-- **753 asserções**.
+- **756 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.

@@ -162,7 +162,10 @@ class TicketAttachmentExperienceTest extends TestCase
             ->assertOk()
             ->assertSee('Resumo do chamado')
             ->assertSee('Atualizações do atendimento')
-            ->assertSee('Adicionar atualização');
+            ->assertSee('Adicionar atualização')
+            ->assertSee('whitespace-pre-line break-words text-sm leading-6', false)
+            ->assertSee(':aria-label="message.user_id ==', false)
+            ->assertDontSee('x-html="message.message.replace', false);
     }
 
     public function test_administrator_can_view_the_rebranded_ticket_workspace(): void
