@@ -66,6 +66,7 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - Os modais de fornecedor, filial e setor passaram a usar a tradução genérica “Salvar”; “Salvar Ativo” continua reservado ao cadastro de ativos. Testes de localização e regressão foram adicionados.
 - O histórico de escalações da tela de detalhes do chamado Admin foi reposicionado para dentro do painel operacional e recebeu landmark acessível; antes, o bloco estava após o fechamento de `<x-app-layout>` e podia ficar fora do documento renderizado.
 - O compositor de respostas do detalhe Admin passou a ter limite de altura e rolagem interna no mobile, abas pública/interna com semântica de tab, região nomeada, mensagens de erro anunciadas e campos de mensagem/anexo com rótulos acessíveis.
+- O painel lateral de operação recebeu hierarquia semântica, título associado, menu de mesclagem com `aria-expanded`, fechamento por Escape e limite de largura no mobile; o modal de tags passou a declarar `role="dialog"`, `aria-modal` e título associado.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -101,7 +102,7 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - `php artisan test --filter=PublicPrivacyPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicTermsPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicSlaPageTest`: 1 teste aprovado e 19 asserções.
-- `php artisan test`: 162 testes aprovados, 7 ignorados e 746 asserções.
+- `php artisan test`: 162 testes aprovados, 7 ignorados e 750 asserções.
 - `php artisan view:cache` concluído após a correção dos modais.
 - `npm run build` concluído; o único aviso foi a versão desatualizada do `caniuse-lite`.
 - `git diff --check` aprovado.

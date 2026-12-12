@@ -75,6 +75,10 @@ class LayoutAccessibilityTest extends TestCase
             ->assertSee('role="tablist" aria-label="Modo de resposta"', false)
             ->assertSee('aria-label="Compositor de resposta"', false)
             ->assertSee('max-h-[70vh] overflow-y-auto', false)
+            ->assertSee('aria-labelledby="ticket-operation-panel-title"', false)
+            ->assertSee('aria-controls="ticket-merge-panel"', false)
+            ->assertSee('max-w-[calc(100vw-2rem)]', false)
+            ->assertSee('aria-modal="true"', false)
             ->assertDontSee('tickets.ui.ticket_singular', false);
     }
 
