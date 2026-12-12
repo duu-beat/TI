@@ -1,8 +1,8 @@
 # Estado atual do projeto
 
-**Atualizado em:** 10 de dezembro de 2026
+**Atualizado em:** 12 de dezembro de 2026
 **Branch:** `main`  
-**Último avanço validado:** padronização inicial dos filtros da listagem de chamados do Admin
+**Último avanço validado:** acessibilidade operacional do Dashboard Admin
 
 ## Resumo
 
@@ -69,6 +69,9 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - O painel lateral de operação recebeu hierarquia semântica, título associado, menu de mesclagem com `aria-expanded`, fechamento por Escape e limite de largura no mobile; o modal de tags passou a declarar `role="dialog"`, `aria-modal` e título associado.
 - A timeline de mensagens do detalhe Admin deixou de usar `x-html` para conteúdo enviado pelos usuários; as mensagens agora são renderizadas com `x-text`, preservando quebras de linha e evitando interpretação de HTML/scripts. Itens e anexos receberam rótulos acessíveis e quebra de palavras no mobile.
 - A timeline do portal do Cliente recebeu a mesma proteção: mensagens públicas usam `x-text`, preservam quebras de linha, aceitam textos longos no mobile e anexos possuem rótulos acessíveis. O fluxo de resposta e o Echo foram preservados.
+- O Dashboard Admin passou a identificar semanticamente o alerta de chamados de alta prioridade com `role="alert"` e título associado, além de oferecer foco visível nos links de alta prioridade, chamados sem responsável, chamados recentes e listagem completa.
+- Os gráficos de volume semanal e distribuição por categoria passaram a expor rótulos semânticos via `role="img"` e `aria-label`, sem alterar a inicialização do Chart.js ou os dados fornecidos pelo serviço.
+- O teste de segurança interna ganhou regressões para o alerta e os dois gráficos acessíveis; a validação direcionada passou em 22 testes e 104 asserções.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -104,10 +107,11 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - `php artisan test --filter=PublicPrivacyPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicTermsPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicSlaPageTest`: 1 teste aprovado e 19 asserções.
-- `php artisan test`: 162 testes aprovados, 7 ignorados e 756 asserções.
+- `php artisan test`: 162 testes aprovados, 7 ignorados e 759 asserções.
 - `php artisan view:cache` concluído após a correção dos modais.
 - `npm run build` concluído; o único aviso foi a versão desatualizada do `caniuse-lite`.
 - `git diff --check` aprovado.
+- A suíte completa foi executada novamente após a revisão do Dashboard Admin; não houve falhas.
 - O Kanban carrega somente a mensagem mais recente e seus anexos por chamado, evitando carregar todo o histórico em memória.
 - Relatórios administrativos não carregam mais a relação de tags, que não é utilizada nas telas nem nas exportações.
 - Exportação CSV utiliza `lazy(500)` e grava os registros em fluxo, reduzindo o uso de memória em bases maiores.

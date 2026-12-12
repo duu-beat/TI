@@ -60,7 +60,7 @@
 
             {{-- 1. 🚨 ALERTA DE PRIORIDADE (Efeito de Crise) --}}
             @if(isset($priorityStats['high']) && $priorityStats['high'] > 0)
-                <div class="relative overflow-hidden rounded-2xl bg-red-500/10 border border-red-500/30 p-1 shadow-[0_0_30px_rgba(239,68,68,0.2)] animate-pulse-slow">
+                <div class="relative overflow-hidden rounded-2xl bg-red-500/10 border border-red-500/30 p-1 shadow-[0_0_30px_rgba(239,68,68,0.2)] animate-pulse-slow" role="alert" aria-labelledby="priority-alert-title">
                     <div class="absolute inset-0 bg-gradient-to-r from-red-600/10 to-transparent pointer-events-none"></div>
                     
                     <div class="relative flex flex-col md:flex-row items-center justify-between gap-6 p-6 bg-slate-950/40 backdrop-blur-sm rounded-xl">
@@ -73,7 +73,7 @@
                                 </span>
                             </div>
                             <div>
-                                <h3 class="text-lg font-bold text-white tracking-wide">{{ __('messages.navigation.immediate_action') }}</h3>
+                                <h3 id="priority-alert-title" class="text-lg font-bold text-white tracking-wide">{{ __('messages.navigation.immediate_action') }}</h3>
                                 <p class="text-red-200/80 text-sm mt-1">
                                     Existem <strong class="text-red-400 text-lg border-b border-red-500/50">{{ $priorityStats['high'] ?? 0 }}</strong> chamados marcados como <strong>Alta Prioridade</strong> na fila.
                                 </p>
@@ -81,7 +81,7 @@
                         </div>
                         
                         <a href="{{ route('admin.tickets.index', ['priority' => 'high', 'open_only' => 1]) }}"
-                           class="group whitespace-nowrap px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold transition-all shadow-lg shadow-red-900/40 hover:shadow-red-600/40 hover:-translate-y-0.5 flex items-center gap-2">
+                           aria-label="{{ __('messages.navigation.resolve_now') }}: chamados de alta prioridade abertos" class="group whitespace-nowrap rounded-xl bg-red-600 px-6 py-2.5 font-bold text-white transition-all shadow-lg shadow-red-900/40 hover:bg-red-500 hover:shadow-red-600/40 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-red-300/70 focus:ring-offset-2 focus:ring-offset-slate-950 flex items-center gap-2">
                             <span>{{ __('messages.navigation.resolve_now') }}</span>
                             <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                         </a>
@@ -101,7 +101,7 @@
                                 <p class="mt-1 text-sm text-amber-200/80">{{ __('messages.navigation.assign_agent_hint') }}</p>
                             </div>
                         </div>
-                        <a href="{{ route('admin.tickets.index', ['assigned_to' => 'unassigned']) }}" class="inline-flex w-fit items-center justify-center rounded-lg bg-amber-600 px-6 py-2 text-sm font-bold text-white transition hover:bg-amber-500">Ver chamados</a>
+                        <a href="{{ route('admin.tickets.index', ['assigned_to' => 'unassigned']) }}" class="inline-flex w-fit items-center justify-center rounded-lg bg-amber-600 px-6 py-2 text-sm font-bold text-white transition hover:bg-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-300/70 focus:ring-offset-2 focus:ring-offset-slate-950" aria-label="Ver chamados sem responsável">Ver chamados</a>
                     </div>
                 </section>
             @endif
@@ -257,7 +257,7 @@
                         
                         <div class="relative w-full p-4 sm:p-6 rounded-3xl bg-slate-900/80 border border-white/10 shadow-xl">
                             <div class="h-80 w-full relative z-10">
-                                <canvas id="weeklyChart"></canvas>
+                                <canvas id="weeklyChart" role="img" aria-label="Volume de chamados nos últimos sete dias"></canvas>
                             </div>
                         </div>
                     </div>
@@ -268,7 +268,7 @@
                         <div class="flex flex-col gap-4">
                             <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest px-1">Volume por Categoria</h3>
                             <div class="p-6 rounded-3xl bg-slate-900/80 border border-white/10 shadow-xl h-64">
-                                <canvas id="categoryChart"></canvas>
+                                <canvas id="categoryChart" role="img" aria-label="Distribuição de chamados por categoria"></canvas>
                             </div>
                         </div>
 
@@ -305,14 +305,14 @@
                             <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                             Últimos Chamados
                         </h3>
-                        <a href="{{ route('admin.tickets.index') }}" class="text-xs font-medium text-slate-400 hover:text-white transition">Ver todos &rarr;</a>
+                        <a href="{{ route('admin.tickets.index') }}" class="text-xs font-medium text-slate-400 transition hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400/70 focus:ring-offset-2 focus:ring-offset-slate-950">Ver todos &rarr;</a>
                     </div>
 
                     <div class="space-y-3">
                         @if(isset($latestTickets) && count($latestTickets) > 0)
                             @foreach($latestTickets as $ticket)
                                 <a href="{{ route('admin.tickets.show', $ticket) }}" 
-                                   class="group block p-4 rounded-2xl bg-slate-900/60 border border-white/5 hover:bg-slate-800 hover:border-indigo-500/30 transition-all duration-300 hover:shadow-lg">
+                                   class="group block rounded-2xl bg-slate-900/60 p-4 border border-white/5 transition-all duration-300 hover:bg-slate-800 hover:border-indigo-500/30 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-400/70 focus:ring-offset-2 focus:ring-offset-slate-950" aria-label="Abrir chamado #{{ $ticket->id }}: {{ $ticket->subject }}">
                                     
                                     <div class="flex justify-between items-start gap-3 mb-2">
                                         <div class="flex items-center gap-2">

@@ -129,6 +129,9 @@ class InternalSecurityTest extends TestCase
         $response->assertOk()
             ->assertSee('sem responsável')
             ->assertSee('Top agentes')
+            ->assertSee('role="alert" aria-labelledby="priority-alert-title"', false)
+            ->assertSee('id="weeklyChart" role="img"', false)
+            ->assertSee('id="categoryChart" role="img"', false)
             ->assertSee('priority=high&amp;open_only=1', false);
 
         $content = $response->getContent();
