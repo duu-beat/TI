@@ -205,6 +205,22 @@ class LayoutAccessibilityTest extends TestCase
             ->assertSee('prefers-reduced-motion', false);
     }
 
+    public function test_admin_kanban_renders_without_artificial_delay_and_exposes_accessible_board_controls(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.tickets.kanban'))
+            ->assertOk()
+            ->assertSee('x-data="{ loaded: true }"', false)
+            ->assertSee('id="kanban-board"', false)
+            ->assertSee('role="region"', false)
+            ->assertSee('aria-label="Quadro de Gestão"', false)
+            ->assertSee('focus-visible:ring-2 focus-visible:ring-indigo-300', false)
+            ->assertSee('aria-label="Ver lista"', false)
+            ->assertDontSee('setTimeout(() => loaded = true', false);
+    }
+
     public function test_standalone_ticket_report_has_skeleton_loader(): void
     {
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);

@@ -2,7 +2,7 @@
 
 **Atualizado em:** 12 de dezembro de 2026
 **Branch:** `main`  
-**Último avanço validado:** acessibilidade operacional do Dashboard Admin
+**Último avanço validado:** acessibilidade e fluidez do Kanban Admin
 
 ## Resumo
 
@@ -72,6 +72,9 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - O Dashboard Admin passou a identificar semanticamente o alerta de chamados de alta prioridade com `role="alert"` e título associado, além de oferecer foco visível nos links de alta prioridade, chamados sem responsável, chamados recentes e listagem completa.
 - Os gráficos de volume semanal e distribuição por categoria passaram a expor rótulos semânticos via `role="img"` e `aria-label`, sem alterar a inicialização do Chart.js ou os dados fornecidos pelo serviço.
 - O teste de segurança interna ganhou regressões para o alerta e os dois gráficos acessíveis; a validação direcionada passou em 22 testes e 104 asserções.
+- O Kanban Admin deixou de aguardar 500 ms artificialmente antes de exibir os chamados já renderizados no servidor; o markup do skeleton permanece disponível, mas não bloqueia a primeira pintura.
+- O quadro Kanban recebeu landmark de região, nomes acessíveis para o quadro e colunas, contagem semântica por coluna, foco visível nos controles e overlay de ações disponível também por teclado.
+- O teste `LayoutAccessibilityTest` ganhou regressão específica para impedir o atraso artificial e preservar os controles acessíveis do Kanban; a validação direcionada passou em 23 testes e 112 asserções.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -107,7 +110,7 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - `php artisan test --filter=PublicPrivacyPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicTermsPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicSlaPageTest`: 1 teste aprovado e 19 asserções.
-- `php artisan test`: 162 testes aprovados, 7 ignorados e 759 asserções.
+- `php artisan test`: 163 testes aprovados, 7 ignorados e 767 asserções.
 - `php artisan view:cache` concluído após a correção dos modais.
 - `npm run build` concluído; o único aviso foi a versão desatualizada do `caniuse-lite`.
 - `git diff --check` aprovado.

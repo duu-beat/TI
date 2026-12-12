@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** revisão de acessibilidade do Dashboard Admin, com alertas e links operacionais focáveis, gráficos semanticamente identificados e suíte completa aprovada.
+> **Última validação:** revisão de acessibilidade e fluidez do Kanban Admin, com remoção de atraso artificial, quadro semanticamente identificado e suíte completa aprovada.
 
 ## Sumário
 
@@ -74,6 +74,7 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - Visitas técnicas.
 - SLA, indicadores operacionais e escalonamento.
 - Dashboard com alerta de alta prioridade, atalhos para filas operacionais e gráficos com rótulos acessíveis.
+- Kanban com carregamento imediato, rolagem horizontal controlada, colunas identificadas para tecnologias assistivas e ações com foco visível.
 - Busca global de chamados e usuários.
 - Relatórios de chamados em PDF e CSV.
 
@@ -258,8 +259,8 @@ git diff --check
 
 A última suíte validada apresentou:
 
-- **162 testes aprovados**.
-- **759 asserções**.
+- **163 testes aprovados**.
+- **767 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.
@@ -269,6 +270,7 @@ A última suíte validada apresentou:
 - PHP lint executado nos arquivos alterados.
 - `git diff --check` aprovado.
 - O Dashboard Admin foi validado com alerta semântico, foco visível nos atalhos operacionais e rótulos acessíveis nos gráficos semanal e por categoria.
+- O Kanban Admin foi validado sem atraso artificial, com landmark acessível, colunas nomeadas e ações operacionais focáveis por teclado.
 
 O build registra apenas um aviso não bloqueante sobre a versão do `caniuse-lite`.
 

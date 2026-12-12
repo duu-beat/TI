@@ -14,10 +14,10 @@
             {{-- Controles --}}
             <div class="flex items-center gap-3">
                 <div class="h-6 w-px bg-white/10 mx-1"></div>
-                <a href="{{ route('admin.tickets.index') }}" class="p-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-lg transition border border-white/5" title="{{ __('tickets.ui.view_list') }}">
+                <a href="{{ route('admin.tickets.index') }}" class="p-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-lg transition border border-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300" title="{{ __('tickets.ui.view_list') }}" aria-label="{{ __('tickets.ui.view_list') }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
                 </a>
-                <button disabled class="p-2 bg-indigo-600 text-white rounded-lg shadow-lg shadow-indigo-500/20 cursor-default" title="{{ __('tickets.ui.active_kanban') }}">
+                <button type="button" disabled aria-current="page" class="p-2 bg-indigo-600 text-white rounded-lg shadow-lg shadow-indigo-500/20 cursor-default" title="{{ __('tickets.ui.active_kanban') }}" aria-label="{{ __('tickets.ui.active_kanban') }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                 </button>
             </div>
@@ -26,13 +26,12 @@
 
     {{-- ✅ WRAPPER ALPINE ADICIONADO --}}
     <div class="py-6 h-[calc(100vh-140px)] overflow-hidden" 
-         x-data="{ loaded: false }" 
-         x-init="setTimeout(() => loaded = true, 500)">
+         x-data="{ loaded: true }">
         
         <div class="h-full px-4 sm:px-6 lg:px-8 overflow-x-auto custom-scrollbar">
             
             {{-- 💀 SKELETON LOADER (Simula as colunas) --}}
-            <div x-show="!loaded" class="inline-flex h-full gap-6 pb-4 min-w-full animate-pulse">
+            <div x-show="!loaded" x-cloak class="inline-flex h-full gap-6 pb-4 min-w-full animate-pulse" aria-hidden="true">
                 @for($i = 0; $i < 4; $i++)
                 <div class="w-80 flex flex-col shrink-0 rounded-2xl border border-white/5 bg-slate-800/50">
                     {{-- Header Skeleton --}}
@@ -54,9 +53,11 @@
             </div>
 
             {{-- ✅ CONTEÚDO REAL --}}
-            <div x-show="loaded" style="display: none;" 
+            <div x-show="loaded" x-cloak
                  class="inline-flex h-full gap-6 pb-4 min-w-full" 
                  id="kanban-board"
+                 role="region"
+                 aria-label="{{ __('tickets.ui.kanban') }}"
                  x-transition:enter="transition ease-out duration-500"
                  x-transition:enter-start="opacity-0 translate-y-4"
                  x-transition:enter-end="opacity-100 translate-y-0">
@@ -74,15 +75,15 @@
                     @endphp
 
                     {{-- Coluna --}}
-                    <div class="w-80 flex flex-col shrink-0 rounded-2xl border {{ $colors['border'] }} {{ $colors['bg'] }} backdrop-blur-md transition-colors duration-300">
+                    <div class="w-80 flex flex-col shrink-0 rounded-2xl border {{ $colors['border'] }} {{ $colors['bg'] }} backdrop-blur-md transition-colors duration-300" role="region" aria-labelledby="kanban-column-{{ $status->value }}-title">
                         
                         {{-- Cabeçalho --}}
                         <div class="p-4 border-b border-white/5 flex items-center justify-between sticky top-0 z-10">
                             <div class="flex items-center gap-2">
                                 <div class="w-2 h-2 rounded-full {{ $colors['dot'] }} shadow-[0_0_10px_rgba(0,0,0,0.5)] shadow-{{ explode('-', $colors['text'])[1] }}-500/50"></div>
-                                <span class="font-bold text-sm text-white tracking-wide">{{ $status->label() }}</span>
+                                <span id="kanban-column-{{ $status->value }}-title" class="font-bold text-sm text-white tracking-wide">{{ $status->label() }}</span>
                             </div>
-                            <span class="bg-slate-900/60 text-slate-400 text-[10px] px-2.5 py-1 rounded-lg border border-white/5 font-mono">
+                            <span class="bg-slate-900/60 text-slate-400 text-[10px] px-2.5 py-1 rounded-lg border border-white/5 font-mono" aria-label="{{ $tickets->count() }} chamados">
                                 {{ $tickets->count() }}
                             </span>
                         </div>
@@ -106,12 +107,12 @@
                                      data-id="{{ $ticket->id }}">
                                     
                                     {{-- OVERLAY DE AÇÕES --}}
-                                    <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-2 rounded-xl z-20"
+                                    <div class="absolute inset-0 bg-slate-900/80 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-2 rounded-xl z-20"
                                          onclick="if(event.target === this) window.location='{{ route('admin.tickets.show', $ticket) }}'">
                                          
                                          <a href="{{ route('admin.tickets.show', $ticket) }}" 
-                                            class="p-2 bg-white/10 hover:bg-white/20 text-white rounded-lg backdrop-blur-md transition transform hover:scale-110 border border-white/10" 
-                                            title="{{ __('tickets.ui.open_ticket') }}">
+                                            class="p-2 bg-white/10 hover:bg-white/20 text-white rounded-lg backdrop-blur-md transition transform hover:scale-110 border border-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+                                            title="{{ __('tickets.ui.open_ticket') }}" aria-label="{{ __('tickets.ui.open_ticket') }} #{{ $ticket->id }}">
                                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                                          </a>
 
@@ -120,8 +121,8 @@
                                                 @csrf @method('PATCH')
                                                 <input type="hidden" name="assigned_to" value="{{ auth()->id() }}">
                                                 <button type="submit" 
-                                                        class="p-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg shadow-lg shadow-indigo-500/30 transition transform hover:scale-110 border border-white/10"
-                                                        title="{{ __('tickets.ui.assign_to_me') }}">
+                                                        class="p-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg shadow-lg shadow-indigo-500/30 transition transform hover:scale-110 border border-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+                                                        title="{{ __('tickets.ui.assign_to_me') }}" aria-label="{{ __('tickets.ui.assign_to_me') }} #{{ $ticket->id }}">
                                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
                                                 </button>
                                              </form>
