@@ -79,6 +79,9 @@ class LayoutAccessibilityTest extends TestCase
             ->assertSee('aria-controls="ticket-merge-panel"', false)
             ->assertSee('max-w-[calc(100vw-2rem)]', false)
             ->assertSee('aria-modal="true"', false)
+            ->assertSee('whitespace-pre-line break-words text-sm leading-6', false)
+            ->assertSee(':aria-label="message.is_internal ?', false)
+            ->assertDontSee('x-html="message.message.replace', false)
             ->assertDontSee('tickets.ui.ticket_singular', false);
     }
 
