@@ -2,7 +2,7 @@
 
 **Atualizado em:** 12 de dezembro de 2026
 **Branch:** `main`  
-**Último avanço validado:** acessibilidade da listagem administrativa de chamados
+**Último avanço validado:** acessibilidade e fluidez da listagem de ativos
 
 ## Resumo
 
@@ -78,6 +78,9 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - A listagem administrativa passou a ter rótulos explícitos para busca e status, caption semântico, cabeçalhos de tabela com `scope="col"` e foco visível nos filtros, limpeza, relatório e ações por chamado.
 - O relatório aberto em nova aba recebeu `rel="noopener noreferrer"`; os parâmetros GET, filtros avançados, paginação e consultas do backend permaneceram inalterados.
 - Os testes direcionados das áreas de layout e segurança passaram em 23 testes e 118 asserções; a suíte completa foi executada sem falhas.
+- A listagem administrativa de ativos deixou de aguardar 300 ms artificialmente antes de exibir os dados já renderizados pelo servidor; o skeleton permanece disponível sem bloquear a primeira pintura.
+- Os filtros de busca e tipo receberam rótulos explícitos, a tabela ganhou `caption` e cabeçalhos com `scope="col"`, e os atalhos de dashboard, exportação, importação, cadastro, limpeza e ações por ativo receberam foco visível e rótulos acessíveis.
+- A imagem do responsável passou a ter texto alternativo; rotas, filtros GET, paginação e operações de exclusão foram preservados.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -113,7 +116,7 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - `php artisan test --filter=PublicPrivacyPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicTermsPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicSlaPageTest`: 1 teste aprovado e 19 asserções.
-- `php artisan test`: 163 testes aprovados, 7 ignorados e 773 asserções.
+- `php artisan test`: 164 testes aprovados, 7 ignorados e 781 asserções.
 - `php artisan view:cache` concluído após a correção dos modais.
 - `npm run build` concluído; o único aviso foi a versão desatualizada do `caniuse-lite`.
 - `git diff --check` aprovado.

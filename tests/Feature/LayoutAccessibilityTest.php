@@ -227,6 +227,22 @@ class LayoutAccessibilityTest extends TestCase
             ->assertDontSee('setTimeout(() => loaded = true', false);
     }
 
+    public function test_admin_asset_index_renders_without_artificial_delay_and_exposes_accessible_controls(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.assets.index'))
+            ->assertOk()
+            ->assertSee('x-data="{ loaded: true }"', false)
+            ->assertSee('id="asset-search"', false)
+            ->assertSee('id="asset-type"', false)
+            ->assertSee('<caption class="sr-only">' . __('assets.ui.inventory') . '</caption>', false)
+            ->assertSee('scope="col"', false)
+            ->assertSee('focus-visible:ring-2 focus-visible:ring-cyan-300', false)
+            ->assertDontSee('setTimeout(() => loaded = true', false);
+    }
+
     public function test_standalone_ticket_report_has_skeleton_loader(): void
     {
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
