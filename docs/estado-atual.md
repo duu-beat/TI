@@ -2,7 +2,7 @@
 
 **Atualizado em:** 14 de dezembro de 2026
 **Branch:** `main`  
-**Último avanço validado:** acessibilidade e fluidez dos modais de filiais, setores e fornecedores
+**Último avanço validado:** revisão visual, responsiva e acessível da página de importação CSV
 
 ## Resumo
 
@@ -10,8 +10,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 
 ## Validações do último avanço
 
-- 165 testes aprovados.
-- 807 asserções executadas.
+- 166 testes aprovados.
+- 814 asserções executadas.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação.
 - Views Blade compiladas com sucesso.
@@ -87,6 +87,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - Os modais de filiais e setores passaram a declarar `role="dialog"`, `aria-modal` e títulos associados, com labels reais, foco inicial, fechamento por Escape e foco visível nos controles.
 - O modal compartilhado de fornecedores recebeu a mesma semântica acessível, labels associados, foco inicial, fechamento por Escape e adaptação dos controles para telas estreitas.
 - As regressões de localizações e fornecedores confirmam a presença dos contratos Alpine, sem alteração de rotas, policies, controllers ou regras de negócio.
+- A página de importação CSV foi reorganizada com cabeçalho responsivo, instruções separadas do envio, área de upload mais clara, mensagens de validação anunciadas e ações adaptadas para telas estreitas.
+- O contrato multipart, o campo `file`, o endpoint de importação, os formatos aceitos e o processamento atômico do CSV foram preservados.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -122,7 +124,7 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - `php artisan test --filter=PublicPrivacyPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicTermsPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicSlaPageTest`: 1 teste aprovado e 19 asserções.
-- `php artisan test`: 165 testes aprovados, 7 ignorados e 807 asserções.
+- `php artisan test`: 166 testes aprovados, 7 ignorados e 814 asserções.
 - `php artisan view:cache` concluído após a correção dos modais.
 - `npm run build` concluído; o único aviso foi a versão desatualizada do `caniuse-lite`.
 - `git diff --check` aprovado.

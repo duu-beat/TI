@@ -309,6 +309,21 @@ class AssetLocationTest extends TestCase
         $this->actingAs($client)->get(route('admin.assets.import.create'))->assertForbidden();
     }
 
+    public function test_admin_import_page_exposes_accessible_csv_form(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.assets.import.create'))
+            ->assertOk()
+            ->assertSee(__('assets.import.title'))
+            ->assertSee('enctype="multipart/form-data"', false)
+            ->assertSee('id="asset-import-file"', false)
+            ->assertSee('aria-describedby="asset-import-help', false)
+            ->assertSee('focus-visible:ring-2', false)
+            ->assertSee(__('assets.import.submit'));
+    }
+
     public function test_admin_can_view_inventory_dashboard_with_aggregated_metrics(): void
     {
         \Illuminate\Support\Facades\Cache::forget(\App\Services\InventoryDashboardService::CACHE_KEY);
