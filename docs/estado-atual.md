@@ -2,7 +2,7 @@
 
 **Atualizado em:** 12 de dezembro de 2026
 **Branch:** `main`  
-**Último avanço validado:** acessibilidade e fluidez da listagem de ativos
+**Último avanço validado:** acessibilidade e fluidez dos formulários de ativos
 
 ## Resumo
 
@@ -81,6 +81,9 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - A listagem administrativa de ativos deixou de aguardar 300 ms artificialmente antes de exibir os dados já renderizados pelo servidor; o skeleton permanece disponível sem bloquear a primeira pintura.
 - Os filtros de busca e tipo receberam rótulos explícitos, a tabela ganhou `caption` e cabeçalhos com `scope="col"`, e os atalhos de dashboard, exportação, importação, cadastro, limpeza e ações por ativo receberam foco visível e rótulos acessíveis.
 - A imagem do responsável passou a ter texto alternativo; rotas, filtros GET, paginação e operações de exclusão foram preservados.
+- Os formulários de criação e edição de ativos passaram a associar labels e IDs aos campos, preservar valores com `old()` na criação e oferecer foco visível nos botões de navegação, cancelamento, salvamento e limpeza da assinatura.
+- A tela de edição deixou de aguardar 300 ms artificialmente, e suas abas de detalhes/histórico receberam semântica de tabs, painéis associados e rótulos acessíveis para a assinatura digital.
+- As regras de validação, nomes de campos, endpoints, seleção de filial/setor/fornecedor e valor de `warranty_expiration` foram preservados; a validação direcionada passou em 43 testes e 245 asserções.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -116,7 +119,7 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - `php artisan test --filter=PublicPrivacyPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicTermsPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicSlaPageTest`: 1 teste aprovado e 19 asserções.
-- `php artisan test`: 164 testes aprovados, 7 ignorados e 781 asserções.
+- `php artisan test`: 165 testes aprovados, 7 ignorados e 795 asserções.
 - `php artisan view:cache` concluído após a correção dos modais.
 - `npm run build` concluído; o único aviso foi a versão desatualizada do `caniuse-lite`.
 - `git diff --check` aprovado.

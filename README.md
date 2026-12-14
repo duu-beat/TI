@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** revisão de acessibilidade e fluidez da listagem de ativos, com filtros e tabela semanticamente identificados e suíte completa aprovada.
+> **Última validação:** revisão de acessibilidade e fluidez dos formulários de ativos, com campos associados, abas semânticas e suíte completa aprovada.
 
 ## Sumário
 
@@ -77,6 +77,7 @@ O locale de desenvolvimento é preservado conforme a configuração atual do amb
 - Kanban com carregamento imediato, rolagem horizontal controlada, colunas identificadas para tecnologias assistivas e ações com foco visível.
 - Listagem administrativa com filtros avançados, tabela responsiva, rótulos semânticos, cabeçalhos identificados e foco visível nas ações.
 - Inventário de ativos com carregamento imediato, filtros rotulados, tabela acessível e ações operacionais com foco visível.
+- Formulários de ativos com labels associados, preservação de valores após validação, abas acessíveis na edição e assinatura digital identificada.
 - Busca global de chamados e usuários.
 - Relatórios de chamados em PDF e CSV.
 
@@ -261,8 +262,8 @@ git diff --check
 
 A última suíte validada apresentou:
 
-- **164 testes aprovados**.
-- **781 asserções**.
+- **165 testes aprovados**.
+- **795 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.
@@ -275,6 +276,7 @@ A última suíte validada apresentou:
 - O Kanban Admin foi validado sem atraso artificial, com landmark acessível, colunas nomeadas e ações operacionais focáveis por teclado.
 - A listagem Admin foi validada com busca/status rotulados, tabela com caption e `scope`, relatório seguro em nova aba e ações focáveis.
 - A listagem de ativos foi validada sem atraso artificial, com filtros rotulados, tabela com caption e `scope`, imagens com texto alternativo e ações focáveis.
+- Os formulários de criação e edição de ativos foram validados com campos associados, foco visível, abas semânticas, assinatura digital identificada e preservação dos contratos existentes.
 
 O build registra apenas um aviso não bloqueante sobre a versão do `caniuse-lite`.
 

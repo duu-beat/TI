@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Ticket;
 use App\Models\TicketEscalationEvent;
+use App\Models\Asset;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -240,6 +241,32 @@ class LayoutAccessibilityTest extends TestCase
             ->assertSee('<caption class="sr-only">' . __('assets.ui.inventory') . '</caption>', false)
             ->assertSee('scope="col"', false)
             ->assertSee('focus-visible:ring-2 focus-visible:ring-cyan-300', false)
+            ->assertDontSee('setTimeout(() => loaded = true', false);
+    }
+
+    public function test_admin_asset_forms_expose_associated_labels_and_accessible_edit_tabs(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $asset = Asset::factory()->create(['name' => 'Ativo de acessibilidade']);
+
+        $this->actingAs($admin)
+            ->get(route('admin.assets.create'))
+            ->assertOk()
+            ->assertSee('aria-label="Novo Equipamento"', false)
+            ->assertSee('for="asset-name"', false)
+            ->assertSee('id="asset-branch"', false)
+            ->assertSee('id="asset-sector"', false)
+            ->assertSee('focus-visible:ring-2 focus-visible:ring-indigo-300', false);
+
+        $this->actingAs($admin)
+            ->get(route('admin.assets.edit', $asset))
+            ->assertOk()
+            ->assertSee('x-data="{ loaded: true, tab: \'details\' }"', false)
+            ->assertSee('role="tablist"', false)
+            ->assertSee('role="tab"', false)
+            ->assertSee('id="asset-details-panel"', false)
+            ->assertSee('id="asset-history-panel"', false)
+            ->assertSee('id="asset-signature"', false)
             ->assertDontSee('setTimeout(() => loaded = true', false);
     }
 
