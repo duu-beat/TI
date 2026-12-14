@@ -1,8 +1,8 @@
 # Estado atual do projeto
 
-**Atualizado em:** 12 de dezembro de 2026
+**Atualizado em:** 14 de dezembro de 2026
 **Branch:** `main`  
-**Último avanço validado:** acessibilidade e fluidez dos formulários de ativos
+**Último avanço validado:** acessibilidade e fluidez dos modais de filiais, setores e fornecedores
 
 ## Resumo
 
@@ -10,8 +10,8 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 
 ## Validações do último avanço
 
-- 162 testes aprovados.
-- 746 asserções executadas.
+- 165 testes aprovados.
+- 807 asserções executadas.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação.
 - Views Blade compiladas com sucesso.
@@ -84,6 +84,9 @@ O sistema está em fase de **estabilização técnica**, com os principais fluxo
 - Os formulários de criação e edição de ativos passaram a associar labels e IDs aos campos, preservar valores com `old()` na criação e oferecer foco visível nos botões de navegação, cancelamento, salvamento e limpeza da assinatura.
 - A tela de edição deixou de aguardar 300 ms artificialmente, e suas abas de detalhes/histórico receberam semântica de tabs, painéis associados e rótulos acessíveis para a assinatura digital.
 - As regras de validação, nomes de campos, endpoints, seleção de filial/setor/fornecedor e valor de `warranty_expiration` foram preservados; a validação direcionada passou em 43 testes e 245 asserções.
+- Os modais de filiais e setores passaram a declarar `role="dialog"`, `aria-modal` e títulos associados, com labels reais, foco inicial, fechamento por Escape e foco visível nos controles.
+- O modal compartilhado de fornecedores recebeu a mesma semântica acessível, labels associados, foco inicial, fechamento por Escape e adaptação dos controles para telas estreitas.
+- As regressões de localizações e fornecedores confirmam a presença dos contratos Alpine, sem alteração de rotas, policies, controllers ou regras de negócio.
 
 O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do `caniuse-lite`.
 
@@ -119,7 +122,7 @@ O build exibiu apenas um aviso não bloqueante sobre a versão desatualizada do 
 - `php artisan test --filter=PublicPrivacyPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicTermsPageTest`: 1 teste aprovado e 13 asserções.
 - `php artisan test --filter=PublicSlaPageTest`: 1 teste aprovado e 19 asserções.
-- `php artisan test`: 165 testes aprovados, 7 ignorados e 795 asserções.
+- `php artisan test`: 165 testes aprovados, 7 ignorados e 807 asserções.
 - `php artisan view:cache` concluído após a correção dos modais.
 - `npm run build` concluído; o único aviso foi a versão desatualizada do `caniuse-lite`.
 - `git diff --check` aprovado.

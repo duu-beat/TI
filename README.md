@@ -4,7 +4,7 @@ Sistema web de suporte técnico, gestão de chamados e inventário de ativos des
 
 > **Status atual:** em estabilização técnica, com os principais módulos funcionais implementados.
 >
-> **Última validação:** revisão de acessibilidade e fluidez dos formulários de ativos, com campos associados, abas semânticas e suíte completa aprovada.
+> **Última validação:** revisão de acessibilidade e fluidez dos modais de filiais, setores e fornecedores, com suíte completa aprovada.
 
 ## Sumário
 
@@ -263,7 +263,7 @@ git diff --check
 A última suíte validada apresentou:
 
 - **165 testes aprovados**.
-- **795 asserções**.
+- **807 asserções**.
 - 7 testes ignorados por funcionalidades opcionais desabilitadas no ambiente de teste.
 - Nenhuma falha, warning ou depreciação; os testes foram executados com SQLite em memória.
 - O ambiente local de teste usa `.env` ignorado pelo Git, contendo apenas `APP_KEY` e `APP_URL`; o locale não foi alterado.
@@ -277,6 +277,7 @@ A última suíte validada apresentou:
 - A listagem Admin foi validada com busca/status rotulados, tabela com caption e `scope`, relatório seguro em nova aba e ações focáveis.
 - A listagem de ativos foi validada sem atraso artificial, com filtros rotulados, tabela com caption e `scope`, imagens com texto alternativo e ações focáveis.
 - Os formulários de criação e edição de ativos foram validados com campos associados, foco visível, abas semânticas, assinatura digital identificada e preservação dos contratos existentes.
+- Os modais de filiais, setores e fornecedores foram validados com `role="dialog"`, `aria-modal`, títulos associados, labels reais, foco inicial, fechamento por Escape e foco visível nos controles.
 
 O build registra apenas um aviso não bloqueante sobre a versão do `caniuse-lite`.
 

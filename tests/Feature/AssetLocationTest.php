@@ -122,8 +122,15 @@ class AssetLocationTest extends TestCase
             ->assertOk()
             ->assertSee("\$dispatch('open-branch-form')", false)
             ->assertSee("\$dispatch('open-sector-form')", false)
-            ->assertSee('@open-branch-form.window="showBranchForm = true"', false)
-            ->assertSee('@open-sector-form.window="showSectorForm = true"', false)
+            ->assertSee('@open-branch-form.window="showBranchForm = true; $nextTick(() => $refs.branchName.focus())"', false)
+            ->assertSee('@open-sector-form.window="showSectorForm = true; $nextTick(() => $refs.sectorBranch.focus())"', false)
+            ->assertSee('role="dialog"', false)
+            ->assertSee('aria-modal="true"', false)
+            ->assertSee('aria-labelledby="branch-form-title"', false)
+            ->assertSee('aria-labelledby="sector-form-title"', false)
+            ->assertSee('@keydown.escape.window', false)
+            ->assertSee('id="branch-name"', false)
+            ->assertSee('id="sector-branch"', false)
             ->assertSee('Salvar', false)
             ->assertDontSee('Salvar Ativo', false);
 

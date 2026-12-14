@@ -21,7 +21,12 @@ class SupplierManagementTest extends TestCase
             ->assertOk()
             ->assertSee(__('assets.suppliers.title'))
             ->assertSee("\$dispatch('open-supplier-form')", false)
-            ->assertSee('@open-supplier-form.window="showForm = true"', false)
+            ->assertSee('@open-supplier-form.window="showForm = true; $nextTick(() => $refs.name.focus())"', false)
+            ->assertSee('role="dialog"', false)
+            ->assertSee('aria-modal="true"', false)
+            ->assertSee('aria-labelledby="supplier-form-title"', false)
+            ->assertSee('@keydown.escape.window', false)
+            ->assertSee('id="supplier-name"', false)
             ->assertSee('Salvar', false)
             ->assertDontSee('Salvar Ativo', false);
 
